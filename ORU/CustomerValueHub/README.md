@@ -20,4 +20,5 @@ Publish to Power Apps (Clara Fortuna Dev, solution "Customer Value Hub"):
     pac code push --solutionName CustomerValueHub
 
 Inside Power Apps the portal saves to Dataverse (`ptrl_request`,
-`ptrl_attachment`, `ptrl_idea`, `ptrl_usecase`) and four flows send the emails.
+`ptrl_attachment`, `ptrl_idea`, `ptrl_usecase`, `ptrl_worknote`,
+`ptrl_workfile`) and four flows send the emails.

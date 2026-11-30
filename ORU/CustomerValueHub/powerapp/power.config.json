@@ -28,6 +28,14 @@
         "usecases": {
           "entitySetName": "ptrl_usecases",
           "logicalName": "ptrl_usecase"
+        },
+        "worknotes": {
+          "entitySetName": "ptrl_worknotes",
+          "logicalName": "ptrl_worknote"
+        },
+        "workfiles": {
+          "entitySetName": "ptrl_workfiles",
+          "logicalName": "ptrl_workfile"
         }
       },
       "environmentVariableName": ""

@@ -35,6 +35,11 @@ call external services or submit forms to a server from inside Power Apps.
   Answers are kept in `ptrl_answers` (JSON) in the original form's wording; the
   Use Case Pipeline exports them in the original order.
 - `ptrl_idea`: Share an Idea submissions.
+- `ptrl_worknote` / `ptrl_workfile`: Work Documentation on a request (how it is
+  being worked, what was found, links and files), keyed by `ptrl_requestkey`.
+  Shown only to the team working requests; the portal hides it from requesters.
+- `ptrl_request.ptrl_reference` (JSON): set when a request is saved to the
+  Reference Library, the admin tab of requests kept for when an issue comes back.
 - Flows: "Customer Value Hub - New request emails", "- Request stage emails",
   "- New idea emails" (`dataverse/portal-flows.js`; `node portal-flows.js preview`
   writes an HTML preview). Only @clarafortuna.com addresses receive mail; anything

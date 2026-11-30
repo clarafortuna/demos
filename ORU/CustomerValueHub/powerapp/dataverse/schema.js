@@ -4,6 +4,8 @@
 //   ptrl_attachment  one row per file attached to a request (File column)
 //   ptrl_usecase  one row per proposed use case (answers to the 40 intake questions)
 //   ptrl_idea     one row per Share an Idea submission
+//   ptrl_worknote one row per work documentation entry on a request (team only)
+//   ptrl_workfile one row per file on a work documentation entry (File column)
 const { dv, L } = require('./dv');
 const SOL = 'CustomerValueHub';
 
@@ -29,7 +31,7 @@ const TABLES = [
       str('ptrl_AlsoInvolved', 'Also Involved', 400), str('ptrl_Resolution', 'Resolution', 200),
       str('ptrl_Blocked', 'Blocked Reason', 400), str('ptrl_Initiative', 'Initiative', 20),
       memo('ptrl_Contradiction', 'Source Contradiction', 4000), memo('ptrl_Attachments', 'Attachments (JSON)', 20000),
-      memo('ptrl_Notes', 'Notes (JSON)', 100000)
+      memo('ptrl_Notes', 'Notes (JSON)', 100000), memo('ptrl_Reference', 'Reference Library (JSON)', 4000)
     ] },
   { schema: 'ptrl_Attachment', label: 'Attachment', plural: 'Attachments', primary: ['ptrl_Name', 'File Name', 400],
     description: 'Files attached to an intake request (screenshots, Excel, PDF, Word).',
@@ -46,7 +48,16 @@ const TABLES = [
   { schema: 'ptrl_Idea', label: 'Idea', plural: 'Ideas', primary: ['ptrl_Name', 'Summary', 200],
     description: 'Ideas shared on the Share an Idea page.',
     columns: [str('ptrl_SubmitterName', 'Submitted By', 200), str('ptrl_SubmitterEmail', 'Submitter Email', 200),
-      memo('ptrl_Idea', 'Idea', 20000), str('ptrl_Status', 'Status', 50)] }
+      memo('ptrl_Idea', 'Idea', 20000), str('ptrl_Status', 'Status', 50)] },
+  { schema: 'ptrl_WorkNote', label: 'Work Note', plural: 'Work Notes', primary: ['ptrl_Name', 'Summary', 200],
+    description: 'Work documentation on a request: how it is being worked and what was found. Seen by the team working requests only.',
+    columns: [str('ptrl_RequestKey', 'Request Key', 20), str('ptrl_AuthorId', 'Author Id', 100), str('ptrl_AuthorName', 'Author', 200),
+      memo('ptrl_Body', 'Documentation', 100000), memo('ptrl_Links', 'Links (JSON)', 20000)] },
+  { schema: 'ptrl_WorkFile', label: 'Work File', plural: 'Work Files', primary: ['ptrl_Name', 'File Name', 400],
+    description: 'Screenshots and files on a work documentation entry. Seen by the team working requests only.',
+    columns: [str('ptrl_RequestKey', 'Request Key', 20), str('ptrl_WorkNoteId', 'Work Note Id', 50),
+      str('ptrl_ContentType', 'Content Type', 200), int('ptrl_Size', 'Size (bytes)'),
+      { '@odata.type': 'Microsoft.Dynamics.CRM.FileAttributeMetadata', SchemaName: 'ptrl_File', DisplayName: L('File'), RequiredLevel: { Value: 'None' }, MaxSizeInKB: 32768 }] }
 ];
 
 const has = async p => { try { await dv('GET', p); return true; } catch (e) { if (e.status === 404) return false; throw e; } };

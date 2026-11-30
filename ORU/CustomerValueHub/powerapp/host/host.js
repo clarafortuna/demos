@@ -29,6 +29,7 @@ if (inPlayer()) {
     context: getContext(),
     list: (table, options) => client.retrieveMultipleRecordsAsync(table, options).then(unwrap),
     create: (table, record) => client.createRecordAsync(table, record).then(unwrap),
+    remove: (table, id) => client.deleteRecordAsync(table, id).then(unwrap),
     update: (table, id, changes) => client.updateRecordAsync(table, id, changes).then(unwrap),
     // File columns: data is a File, Blob, ArrayBuffer or Uint8Array; a
     // download resolves to the bytes as a Uint8Array.

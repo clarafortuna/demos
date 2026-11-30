@@ -2184,6 +2184,34 @@ main.report, main:has(.rp) { padding: 24px 32px 64px; }
 .nk-files { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .nk-files li { display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 12px; border: 1px solid var(--line); border-radius: 8px; font-size: 12.5px; }
 .nk-fname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.wd-lock { display: inline-flex; align-items: center; gap: 5px; margin-left: 8px; padding: 3px 9px; border-radius: 999px; background: var(--watch-tint); color: var(--watch); font-size: 11px; font-weight: 600; letter-spacing: 0; text-transform: none; vertical-align: middle; }
+.wd-lock svg { width: 12px; height: 12px; }
+.wd-box { margin: 4px 0 22px; }
+.wd-box > summary { font-size: 13.5px; color: var(--ink); padding: 11px 13px; }
+.wd-box > summary .wd-lock { margin-left: 4px; }
+.wd-compose { padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); }
+.wd-compose textarea { min-height: 84px; resize: vertical; }
+.wd-entry { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.wd-entry:last-child { border-bottom: 0; }
+.wd-entry .fmeta { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.wd-entry .fname { font-size: 12.5px; font-weight: 600; }
+.wd-entry .ftime { font-size: 11.5px; color: var(--ink-3); }
+.wd-text { font-size: 13px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.wd-links { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.wd-links li { display: flex; align-items: center; gap: 7px; font-size: 12.5px; min-width: 0; }
+.wd-links svg { width: 14px; height: 14px; flex: none; color: var(--ink-3); }
+.wd-links a { color: var(--brand-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wd-thumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.wd-thumb { width: 120px; height: 84px; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); overflow: hidden; cursor: pointer; }
+.wd-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lib-note { margin-bottom: 16px; padding: 11px 13px; border: 1px solid var(--brand-line); border-left: 3px solid var(--brand); border-radius: 8px; background: var(--brand-tint); font-size: 13px; line-height: 1.55; }
+.lib-note b { display: inline-flex; align-items: center; gap: 6px; }
+.lib-note svg { width: 14px; height: 14px; }
+.lib-form { margin-bottom: 16px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); }
+.lib-form textarea { min-height: 70px; resize: vertical; }
+.lib-why { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; margin-top: 3px; white-space: pre-wrap; }
+.btn.on-lib { border-color: var(--brand-line); color: var(--brand-ink); background: var(--brand-tint); }
+.wd-confirm { display: flex; align-items: center; gap: 8px; margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: var(--risk-tint); font-size: 12.5px; }
 .nk-prio { margin: 16px 0 0; padding: 12px 14px 14px; border: 1px dashed var(--line-2); border-radius: 10px; opacity: .75; }
 .nk-prio legend { float: none; width: auto; padding: 0 6px; margin: 0; font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
 .nk-sla-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
@@ -2317,6 +2345,8 @@ var I = {
   dash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 12h12"/></svg>',
   robot:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4.5V8M9 13.2v.01M15 13.2v.01M9.5 16.2h5"/><circle cx="12" cy="3.4" r="1.2"/></svg>',
   doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 3v5h5"/><path d="M19 8v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7Z"/></svg>',
+  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>',
+  bookmark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4.2-6.5 4.2v-16a1 1 0 0 1 1-1z"/></svg>',
   eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>',
   chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20 15a2 2 0 0 1-2 2H8l-4 3.5V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2Z"/></svg>',
   bolt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M13 2 4 13.5h6L11 22l9-11.5h-6Z"/></svg>',
@@ -4089,6 +4119,7 @@ var S = {
   bd: { q:'', sys:'all', fn:'all', assignee:'all', group:'none', allDone:false,
         qf:{ mine:false, aged:false, blocked:false, unassigned:false, linked:false } },
   qv: { q:'', col:'all', sys:'all', fn:'all', sort:'created', dir:-1, page:1 },
+  lib: { q:'', sys:'all' }, refEdit: null,
   open: null, openKind: null, act: 'comments'
 };
 var PAGE = 15;
@@ -4526,7 +4557,10 @@ function ticketDrawer(key){
         '<div class="row gap-8 wrap" style="margin-bottom:20px">' +
           (ini ? '<button class="btn btn-ghost btn-sm" data-open="' + ini.c + '">' + I.spark + 'Open ' + ini.c + '</button>' : '') +
           (S.as === 'user' ? '' : '<button class="btn btn-ghost btn-sm" data-export="one:' + t.key + '">' + I.dl + 'Export Row</button>') +
+          (S.as === 'user' ? '' : '<button class="btn btn-ghost btn-sm' + (t.ref ? ' on-lib' : '') + '" data-ref-edit="' + t.key + '">' + I.bookmark +
+            (t.ref ? 'In the Reference Library' : 'Save for Reference') + '</button>') +
         '</div>' +
+        (S.as === 'user' ? '' : refBlock(t)) +
 
         (t.contra ? '<div class="note" style="border-left-color:var(--risk);background:var(--risk-tint);margin-bottom:16px">' +
           '<b>The source row contradicts itself.</b> ' + esc(t.contra) +
@@ -4552,6 +4586,8 @@ function ticketDrawer(key){
         '</div>' : '') +
 
         '<div class="dsec"><h3>Attachments</h3><div id="attList">' + attachmentList(t) + '</div></div>' +
+
+        (S.as === 'user' ? '' : workDocSection(t)) +
 
         '<div class="dsec"><h3>Subtasks and Linked Work</h3>' +
           '<p class="small muted" style="line-height:1.6">The tracker has no subtask or issue link column, so nothing is shown here. ' +
@@ -4955,21 +4991,22 @@ function hasFiles(e){ return e.dataTransfer && Array.prototype.indexOf.call(e.da
 document.addEventListener('dragover', function(e){
   if (!hasFiles(e)) return;
   e.preventDefault();   /* a file let go anywhere must not replace the page */
-  var zone = e.target.closest && e.target.closest('#nkDrop');
+  var zone = e.target.closest && e.target.closest('#nkDrop, #wdDrop');
   e.dataTransfer.dropEffect = zone ? 'copy' : 'none';
   if (zone) zone.classList.add('over');
 });
 document.addEventListener('dragleave', function(e){
-  var zone = e.target.closest && e.target.closest('#nkDrop');
+  var zone = e.target.closest && e.target.closest('#nkDrop, #wdDrop');
   if (zone && !zone.contains(e.relatedTarget)) zone.classList.remove('over');
 });
 document.addEventListener('drop', function(e){
   if (!hasFiles(e)) return;
   e.preventDefault();
-  var zone = e.target.closest && e.target.closest('#nkDrop');
+  var zone = e.target.closest && e.target.closest('#nkDrop, #wdDrop');
   if (!zone) return;
   zone.classList.remove('over');
-  addIntakeFiles(e.dataTransfer.files);
+  if (zone.id === 'wdDrop') addWorkFiles(e.dataTransfer.files);
+  else addIntakeFiles(e.dataTransfer.files);
 });
 
 function fileList(){
@@ -5107,6 +5144,92 @@ function viewMine(){
     '</tbody></table></div></section>' :
     '<section class="panel pad"><div class="empty" style="padding:30px">You have not raised a request yet. ' +
       '<button class="btn btn-primary btn-sm" data-go="intake" style="margin-left:8px">' + I.plus + 'Raise One</button></div></section>');
+}
+
+/* ===========================================================================
+   VIEW: REFERENCE LIBRARY
+   Requests the team keeps for when the same issue, or one like it, comes
+   back: saved from the request, with a line on why it is worth keeping, and
+   searched here by that line, the title, the status note and the system.
+   Kept on the request row (ptrl_reference) as { by, byName, at, why }.
+   =========================================================================== */
+function refBlock(t){
+  if (S.refEdit === t.key){
+    return '<div class="lib-form">' +
+      '<label class="lbl">Why keep it' + (t.ref ? '' : ' (Optional)') + '</label>' +
+      '<textarea class="field" id="refWhy" placeholder="The issue it solves, how to recognise it next time, what fixed it">' + esc(t.ref ? t.ref.why : '') + '</textarea>' +
+      '<div class="row gap-8" style="margin-top:9px;align-items:center">' +
+        (t.ref ? '<button class="btn btn-quiet btn-sm" data-ref-remove="' + t.key + '">Remove from the Library</button>' : '') +
+        '<button class="btn btn-quiet btn-sm" data-ref-cancel style="margin-left:auto">Cancel</button>' +
+        '<button class="btn btn-primary btn-sm" data-ref-save="' + t.key + '">' + I.bookmark + (t.ref ? 'Save' : 'Save for Reference') + '</button>' +
+      '</div></div>';
+  }
+  if (!t.ref) return '';
+  return '<div class="lib-note"><b>' + I.bookmark + 'In the Reference Library</b>' +
+    '<span class="tiny faint"> Saved by ' + esc(t.ref.byName || pname(t.ref.by) || 'the team') + (t.ref.at ? ', ' + fmtDate(t.ref.at) : '') + '</span>' +
+    (t.ref.why ? '<div class="lib-why">' + esc(t.ref.why) + '</div>' : '') + '</div>';
+}
+
+function saveRef(key, keep){
+  var t = TBY[key]; if (!t) return;
+  var before = t.ref || null;
+  if (keep){
+    var why = ((document.getElementById('refWhy') || {}).value || '').trim();
+    t.ref = { by:(before && before.by) || ME, byName:(before && before.byName) || pname(ME), at:(before && before.at) || new Date().toISOString(), why:why };
+  } else t.ref = null;
+  S.refEdit = null;
+  render(); renderDrawer();
+  var said = keep ? (before ? key + ' updated in the Reference Library' : key + ' saved to the Reference Library') : key + ' removed from the Reference Library';
+  if (!PH){ toast(said + ', in this session only'); return; }
+  saveTicket(t).then(function(){ toast(said); }, function(err){
+    t.ref = before; render(); renderDrawer();
+    toast(key + ' could not be saved. Try again in a moment');
+    if (window.console) console.error(err);
+  });
+}
+
+function libFiltered(){
+  var q = S.lib.q.toLowerCase().trim();
+  return TICKETS.filter(function(t){
+    if (!t.ref) return false;
+    if (S.lib.sys !== 'all' && t.sys !== S.lib.sys) return false;
+    if (q && (t.key + ' ' + t.title + ' ' + (t.ref.why || '') + ' ' + (t.statusText || '') + ' ' + (t.statusCode || '') + ' ' +
+              (t.resolution || '') + ' ' + (SYSTEMS[t.sys] ? SYSTEMS[t.sys].label : '')).toLowerCase().indexOf(q) < 0) return false;
+    return true;
+  }).sort(function(a, b){ return (b.ref.at || '') < (a.ref.at || '') ? -1 : 1; });
+}
+
+function viewLibrary(){
+  var all = TICKETS.filter(function(t){ return t.ref; }), rows = libFiltered();
+  return '<div style="margin-bottom:16px"><h1>Reference Library</h1>' +
+      '<p class="small muted">Requests the team kept for when the same issue, or one like it, comes back. ' +
+      'Save one from its detail with Save for Reference; its notes and work documentation come with it.</p></div>' +
+    (!all.length ?
+      '<section class="panel pad"><div class="empty" style="padding:30px">Nothing saved yet. Open a request and choose ' +
+        '<b>Save for Reference</b> to keep it here.</div></section>' :
+    '<div class="row gap-10 wrap" style="margin-bottom:12px">' +
+      '<input class="field" id="libq" placeholder="Search by the issue, a word in the title or why it was kept" value="' + esc(S.lib.q) + '" style="flex:1;min-width:240px">' +
+      '<select class="field" id="libsys" style="width:auto"><option value="all">All Systems</option>' +
+        SYS_KEYS.filter(function(k){ return all.some(function(t){ return t.sys === k; }); }).map(function(k){
+          return '<option value="' + k + '"' + (S.lib.sys === k ? ' selected' : '') + '>' + esc(SYSTEMS[k].label) + '</option>';
+        }).join('') + '</select>' +
+    '</div>' +
+    (rows.length ?
+    '<section class="panel"><div class="tablewrap"><table><thead><tr>' +
+      '<th>Number</th><th>Request and Why It Was Kept</th><th>System</th><th>Status</th><th>Saved By</th><th class="n">Saved</th>' +
+    '</tr></thead><tbody>' +
+    rows.map(function(t){
+      return '<tr class="clickable" data-open-t="' + t.key + '">' +
+        '<td><span class="mono tiny' + (t.done ? ' done' : '') + '">' + t.key + '</span></td>' +
+        '<td style="min-width:300px"><div style="font-weight:500">' + esc(capFirst(t.title)) + '</div>' +
+          (t.ref.why ? '<div class="lib-why">' + esc(t.ref.why) + '</div>' : '') + '</td>' +
+        '<td class="tiny">' + esc(SYSTEMS[t.sys] ? SYSTEMS[t.sys].label : (t.sys || '')) + '</td>' +
+        '<td><span class="tag">' + esc(COL[t.col].label) + '</span></td>' +
+        '<td class="tiny">' + esc(t.ref.byName || pname(t.ref.by)) + '</td>' +
+        '<td class="n num tiny">' + (t.ref.at ? fmtDate(t.ref.at) : '') + '</td></tr>';
+    }).join('') +
+    '</tbody></table></div></section>' :
+    '<section class="panel pad"><div class="empty" style="padding:30px">No saved request matches. Try fewer words.</div></section>'));
 }
 
 /* ===========================================================================
@@ -5783,6 +5906,7 @@ var NAV = [
   { k:'team',      label:'Team Workspace',      icon:'users',  roles:['exec','admin','member'] },
   { k:'board',     label:'Board',               icon:'board',  roles:['exec','admin','member'], count:function(){ return TICKETS.filter(function(t){ return !t.done; }).length; } },
   { k:'queue',     label:'Request Queue',       icon:'list',   roles:['admin','member'] },
+  { k:'library',   label:'Reference Library',   icon:'bookmark', roles:['exec','admin','member'], count:function(){ return TICKETS.filter(function(t){ return t.ref; }).length; } },
   { k:'intake',    label:'Intake Requests',     icon:'plus',   roles:['exec','admin','member','user'] },
   { k:'mine',      label:'My Requests',         icon:'list',   roles:['user'] },
   { group:'Evidence' },
@@ -5797,6 +5921,7 @@ var TITLES = {
   team:['Team Workspace','The team\u2019s work in one view'],
   board:['Board','Reporting requests in flow'],
   queue:['Request Queue','The board as a list'],
+  library:['Reference Library','Requests kept for when the issue comes back'],
   intake:['Intake Requests','Where everything starts'],
   mine:['My Requests','What you have raised, and where it is'],
   usecase:['Submit a New Initiative','Five steps, the Customer Operations intake'],
@@ -6158,7 +6283,7 @@ document.addEventListener('keydown', function(e){
 });
 
 var VIEWS = { exec:viewExec, portfolio:viewPortfolio, board:viewBoard,
-              queue:viewQueue, intake:viewIntake, mine:viewMine, usecase:viewUseCase, pipeline:viewPipeline, team:viewTeam, demand:viewDemand, admin:viewAdmin, ds:viewDS };
+              queue:viewQueue, library:viewLibrary, intake:viewIntake, mine:viewMine, usecase:viewUseCase, pipeline:viewPipeline, team:viewTeam, demand:viewDemand, admin:viewAdmin, ds:viewDS };
 
 /* Reveal on scroll for the report layout. Re-wired after every render,
    because the view is rebuilt from scratch each time and the previous
@@ -6281,9 +6406,11 @@ function renderDrawer(){
   dr.classList.add('on'); sc.classList.add('on');
   wireCharts(dr);
   if (S.openKind === 't') loadAttachments(S.open);
+  if (S.openKind === 't' && S.as !== 'user'){ loadWorkDocs(S.open); wdPreviews(S.open); }
 }
 function openIni(code){ S.open = code; S.openKind = 'i'; renderDrawer(); }
-function openTicket(key){ S.open = key; S.openKind = 't'; S.act = 'comments'; renderDrawer(); }
+function openTicket(key){ S.open = key; S.openKind = 't'; S.act = 'comments'; S.refEdit = null; S.wdOpen = false; renderDrawer(); }
+document.addEventListener('toggle', function(e){ if (e.target.id === 'wdBox') S.wdOpen = e.target.open; }, true);
 function closeDrawer(){ S.open = null; S.openKind = null; renderDrawer(); }
 
 /* ===========================================================================
@@ -6305,6 +6432,18 @@ document.addEventListener('click', function(e){
     return;
   }
   if ((el = e.target.closest('[data-dl-att]'))){ downloadAttachment(el.getAttribute('data-dl-att')); return; }
+  if ((el = e.target.closest('[data-ref-edit]'))){ S.refEdit = S.refEdit ? null : el.getAttribute('data-ref-edit'); renderDrawer(); return; }
+  if (e.target.closest('[data-ref-cancel]')){ S.refEdit = null; renderDrawer(); return; }
+  if ((el = e.target.closest('[data-ref-save]'))){ saveRef(el.getAttribute('data-ref-save'), true); return; }
+  if ((el = e.target.closest('[data-ref-remove]'))){ saveRef(el.getAttribute('data-ref-remove'), false); return; }
+  if ((el = e.target.closest('[data-dl-wd]'))){ downloadWorkFile(el.getAttribute('data-dl-wd')); return; }
+  if (e.target.closest('[data-wd-addlink]')){ addWorkLink(); return; }
+  if ((el = e.target.closest('[data-wd-unlink]'))){ WDD.links.splice(+el.getAttribute('data-wd-unlink'), 1); paintDraft(); return; }
+  if ((el = e.target.closest('[data-wd-unfile]'))){ WDD.files.splice(+el.getAttribute('data-wd-unfile'), 1); paintDraft(); return; }
+  if ((el = e.target.closest('[data-wd-save]'))){ saveWorkDoc(el.getAttribute('data-wd-save')); return; }
+  if ((el = e.target.closest('[data-wd-del]'))){ WDDEL = el.getAttribute('data-wd-del'); paintWorkDocs(S.open); return; }
+  if (e.target.closest('[data-wd-keep]')){ WDDEL = null; paintWorkDocs(S.open); return; }
+  if ((el = e.target.closest('[data-wd-delok]'))){ deleteWorkDoc(S.open, el.getAttribute('data-wd-delok')); return; }
   if ((el = e.target.closest('[data-open-t]'))){ openTicket(el.getAttribute('data-open-t')); return; }
   if ((el = e.target.closest('[data-open]'))){ openIni(el.getAttribute('data-open')); return; }
   if ((el = e.target.closest('[data-fn]'))){
@@ -6361,6 +6500,8 @@ document.addEventListener('input', function(e){
   else if (id === 'bdq'){ S.bd.q = v; softRender('bdq'); }
   else if (id === 'qvq'){ S.qv.q = v; S.qv.page = 1; softRender('qvq'); }
   else if (id === 'gq'){ globalSearch(v); }
+  else if (id === 'wdBody'){ WDD.text = v; }
+  else if (id === 'libq'){ S.lib.q = v; softRender('libq'); }
 });
 
 document.addEventListener('change', function(e){
@@ -6368,6 +6509,10 @@ document.addEventListener('change', function(e){
   if (id === 'nkType'){ document.getElementById('nkSla').innerHTML = slaHint(v); return; }
   if (id === 'nkFile'){
     addIntakeFiles(e.target.files);
+    e.target.value = ''; return;
+  }
+  if (id === 'wdFile'){
+    addWorkFiles(e.target.files);
     e.target.value = ''; return;
   }
   if (id === 'pffn'){ S.pf.fn = v; render(); }
@@ -6381,6 +6526,7 @@ document.addEventListener('change', function(e){
   else if (id === 'bdgroup'){ S.bd.group = v; render(); }
   else if (id === 'qvcol'){ S.qv.col = v; S.qv.page = 1; render(); }
   else if (id === 'qvsys'){ S.qv.sys = v; S.qv.page = 1; render(); }
+  else if (id === 'libsys'){ S.lib.sys = v; render(); }
   else if (id === 'qvfn'){ S.qv.fn = v; S.qv.page = 1; render(); }
   else if (id === 'viewas'){ S.as = v; closeDrawer(); render(); toast('Viewing as ' + VIEWS_AS.filter(function(x){ return x.key === v; })[0].label); }
   else if (id === 'tstatus' && S.open && S.openKind === 't' && S.as !== 'user'){ moveTicket(S.open, v, true); }
@@ -6391,6 +6537,7 @@ document.addEventListener('change', function(e){
 
 document.addEventListener('keydown', function(e){
   if (e.key === 'Escape' && S.open) closeDrawer();
+  if (e.key === 'Enter' && e.target.id === 'wdLink'){ e.preventDefault(); addWorkLink(); }
 });
 
 /* Keeping focus and caret position through a filter keystroke. Re-rendering
@@ -6618,6 +6765,7 @@ function rowFromTicket(t){
     ptrl_statusnote: t.statusText || '', ptrl_statuscode: t.statusCode || '', ptrl_alsoinvolved: t.additional || '',
     ptrl_resolution: t.resolution || '', ptrl_blocked: t.blocked || '', ptrl_initiative: t.ini || '',
     ptrl_contradiction: t.contra || '',
+    ptrl_reference: t.ref ? JSON.stringify(t.ref) : '',
     ptrl_attachments: JSON.stringify(t.attachments || []),
     ptrl_notes: JSON.stringify(notesFor(t.key))
   };
@@ -6639,6 +6787,7 @@ function ticketFromRow(r){
     orNull(r.ptrl_resolution), orNull(r.ptrl_blocked), orNull(r.ptrl_initiative), orNull(r.ptrl_contradiction));
   if (r.ptrl_requesttype) t.reqType = r.ptrl_requesttype;
   if (r.ptrl_department) t.dept = r.ptrl_department;
+  if (r.ptrl_reference){ try { t.ref = JSON.parse(r.ptrl_reference); } catch(err){} }
   try { t.attachments = JSON.parse(r.ptrl_attachments || '[]'); } catch(err){ t.attachments = []; }
   try { JSON.parse(r.ptrl_notes || '[]').forEach(function(c){ COMMENTS.push(c); }); } catch(err){}
   ROW_ID[t.key] = r.ptrl_requestid;
@@ -6734,6 +6883,273 @@ function downloadAttachment(id){
     a.href = url; a.download = row.ptrl_name;
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+  }, function(err){ toast('The file could not be downloaded'); if (window.console) console.error(err); });
+}
+
+/* Work documentation: how a request is being worked. What was tried, what was
+   found, links, screenshots and files, added by whoever works it if they
+   choose to. Team only: the requester never sees the section, and the section
+   says so. Kept apart from the request's own attachments, in ptrl_worknote
+   (one row per entry, links as JSON) and ptrl_workfile (one row per file, the
+   bytes in ptrl_file), so nothing in it can surface in the requester's list.
+   For now the portal role hides it; Dataverse security roles are what would
+   make it private at the data level. */
+var DV_WNOTE = 'ptrl_worknotes', DV_WFILE = 'ptrl_workfiles';
+var WD = {};        /* request key -> its entries, newest first, once read */
+var WDLOAD = {};    /* request key -> true while a read is in flight */
+var WDBLOB = {};    /* file id -> the File, for files added in this session */
+var WDIMG = {};     /* file id -> object URL of an image, for its preview */
+var WDDEL = null;   /* the entry waiting for its delete to be confirmed */
+var WDD = { key:null, text:'', links:[], files:[] };   /* the entry being written */
+var WD_IMG = /\.(png|jpe?g|gif|webp|bmp)$/i;
+
+function wdDraft(key){ if (WDD.key !== key) WDD = { key:key, text:'', links:[], files:[] }; return WDD; }
+function wdKb(n){ return Math.max(1, Math.round((n || 0) / 1024)) + ' KB'; }
+function wdWhen(iso){
+  var d = iso ? new Date(iso) : null;
+  if (!d || isNaN(d)) return '';
+  return fmtDate(iso) + ', ' + d.toLocaleTimeString('en-US', { hour:'numeric', minute:'2-digit' });
+}
+
+function workDocSection(t){
+  var d = wdDraft(t.key);
+  /* Closed by default; stays as the reader left it while the request is open. */
+  return '<details class="detbox wd-box" id="wdBox"' + (S.wdOpen ? ' open' : '') + '><summary><span class="caret">' + I.caret + '</span>' +
+      'Work Documentation<span class="wd-lock">' + I.lock + 'Team only</span>' +
+      '<span class="sum" id="wdCount">' + wdCount(t.key) + '</span></summary>' +
+    '<div class="dcontent" style="padding-top:12px">' +
+    '<p class="tiny faint" style="margin:0 0 10px;line-height:1.55">Visible only to the team working requests. ' +
+      'The requester does not see this section, its links or its files.</p>' +
+    '<div class="wd-compose">' +
+      '<textarea class="field" id="wdBody" placeholder="How you are working it, what you tried, what you found">' + esc(d.text) + '</textarea>' +
+      '<div class="row gap-8" style="margin-top:8px">' +
+        '<input class="field" id="wdLink" placeholder="Paste a link: a query, a dashboard, a SharePoint file" style="flex:1;min-width:0">' +
+        '<button class="btn btn-ghost btn-sm" data-wd-addlink>' + I.link + 'Add Link</button></div>' +
+      '<div id="wdDraftLinks">' + draftLinks() + '</div>' +
+      '<label class="nk-drop" for="wdFile" id="wdDrop" style="margin-top:8px">' + I.doc +
+        '<span><b>Drag screenshots or files here, or click to choose</b><span class="tiny faint">Several at once, any type, up to 32 MB each</span></span>' +
+        '<input type="file" id="wdFile" multiple></label>' +
+      '<div id="wdDraftFiles">' + draftFiles() + '</div>' +
+      '<div class="row gap-8" style="margin-top:10px;align-items:center">' +
+        '<span class="tiny faint">' + (PH ? 'Saved with the request, for the team only.' : 'Entries added here stay in this browser session.') + '</span>' +
+        '<button class="btn btn-primary btn-sm" data-wd-save="' + t.key + '" style="margin-left:auto">Add to Documentation</button></div>' +
+    '</div>' +
+    '<div id="wdList">' + workDocList(t.key) + '</div></div></details>';
+}
+function wdCount(key){
+  var list = WD[key];
+  if (!list || list.failed) return '';
+  return list.length ? list.length + (list.length === 1 ? ' entry' : ' entries') : 'None yet';
+}
+
+function draftLinks(){
+  if (!WDD.links.length) return '';
+  return '<ul class="wd-links">' + WDD.links.map(function(l, i){
+    return '<li>' + I.link + '<a href="' + esc(l) + '" target="_blank" rel="noopener noreferrer">' + esc(l) + '</a>' +
+      '<button class="btn btn-quiet btn-sm" data-wd-unlink="' + i + '" aria-label="Remove this link" style="margin-left:auto">' + I.x + '</button></li>';
+  }).join('') + '</ul>';
+}
+function draftFiles(){
+  if (!WDD.files.length) return '';
+  return '<ul class="nk-files">' + WDD.files.map(function(f, i){
+    return '<li><span class="nk-fname">' + esc(f.name) + '</span><span class="tiny faint">' + wdKb(f.size) + '</span>' +
+      '<button class="btn btn-quiet btn-sm" data-wd-unfile="' + i + '" aria-label="Remove ' + esc(f.name) + '">' + I.x + '</button></li>';
+  }).join('') + '</ul>';
+}
+function paintDraft(){
+  var a = document.getElementById('wdDraftLinks'), b = document.getElementById('wdDraftFiles');
+  if (a) a.innerHTML = draftLinks();
+  if (b) b.innerHTML = draftFiles();
+}
+
+function workDocList(key){
+  var list = WD[key];
+  var say = function(m){ return '<p class="small muted" style="margin-top:12px">' + m + '</p>'; };
+  if (!list) return say('Loading the documentation.');
+  if (list.failed) return say('The documentation could not be loaded. Close the request and open it again to retry.');
+  if (!list.length) return say('Nothing documented yet.');
+  return '<div style="margin-top:6px">' + list.map(function(en){
+    var imgs = en.files.filter(function(x){ return WD_IMG.test(x.name); });
+    var docs = en.files.filter(function(x){ return !WD_IMG.test(x.name); });
+    return '<div class="wd-entry">' +
+      '<div class="fmeta">' + avatar(person(en.author), 'xs') +
+        '<span class="fname">' + esc(en.authorName || pname(en.author) || 'Someone on the team') + '</span>' +
+        '<span class="ftime">' + wdWhen(en.at) + '</span>' +
+        (en.author === ME && WDDEL !== en.id ? '<button class="btn btn-quiet btn-sm" data-wd-del="' + esc(en.id) + '" style="margin-left:auto">Delete</button>' : '') +
+      '</div>' +
+      (WDDEL === en.id ? '<div class="wd-confirm">Delete this entry and its files? This cannot be undone.' +
+        '<button class="btn btn-quiet btn-sm" data-wd-keep style="margin-left:auto">Keep</button>' +
+        '<button class="btn btn-primary btn-sm" data-wd-delok="' + esc(en.id) + '">Delete</button></div>' : '') +
+      (en.text ? '<div class="wd-text">' + esc(en.text) + '</div>' : '') +
+      (en.links.length ? '<ul class="wd-links">' + en.links.map(function(l){
+        return '<li>' + I.link + '<a href="' + esc(l) + '" target="_blank" rel="noopener noreferrer">' + esc(l) + '</a></li>';
+      }).join('') + '</ul>' : '') +
+      (imgs.length ? '<div class="wd-thumbs">' + imgs.map(function(x){
+        return '<button class="wd-thumb" data-dl-wd="' + esc(x.id) + '" title="Download ' + esc(x.name) + '">' +
+          '<img data-wd-img="' + esc(x.id) + '" alt="' + esc(x.name) + '"' + (WDIMG[x.id] ? ' src="' + WDIMG[x.id] + '"' : '') + '></button>';
+      }).join('') + '</div>' : '') +
+      (docs.length ? '<ul class="nk-files">' + docs.map(function(x){
+        return '<li><span class="nk-fname">' + esc(x.name) + '</span><span class="tiny faint">' + wdKb(x.size) + '</span>' +
+          '<button class="btn btn-ghost btn-sm" data-dl-wd="' + esc(x.id) + '">' + I.dl + 'Download</button></li>';
+      }).join('') + '</ul>' : '') +
+    '</div>';
+  }).join('') + '</div>';
+}
+
+function paintWorkDocs(key){
+  var box = document.getElementById('wdList');
+  if (!box || S.open !== key) return;
+  box.innerHTML = workDocList(key);
+  var n = document.getElementById('wdCount');
+  if (n) n.textContent = wdCount(key);
+  wdPreviews(key);
+}
+
+function loadWorkDocs(key){
+  if (WD[key] || WDLOAD[key]) return;
+  if (!PH){ WD[key] = []; paintWorkDocs(key); return; }
+  WDLOAD[key] = true;
+  var filter = "ptrl_requestkey eq '" + key + "'";
+  Promise.all([
+    PH.list(DV_WNOTE, { filter:filter, select:['ptrl_worknoteid', 'ptrl_authorid', 'ptrl_authorname', 'ptrl_body', 'ptrl_links', 'createdon'] }),
+    PH.list(DV_WFILE, { filter:filter, select:['ptrl_workfileid', 'ptrl_worknoteid', 'ptrl_name', 'ptrl_size', 'ptrl_contenttype'] })
+  ]).then(function(res){
+    var files = res[1] || [];
+    WD[key] = (res[0] || []).map(function(r){
+      var links = [];
+      try { links = JSON.parse(r.ptrl_links || '[]'); } catch(err){}
+      return { id:r.ptrl_worknoteid, author:r.ptrl_authorid, authorName:r.ptrl_authorname, at:r.createdon,
+        text:r.ptrl_body || '', links:links,
+        files:files.filter(function(x){ return x.ptrl_worknoteid === r.ptrl_worknoteid; }).map(function(x){
+          return { id:x.ptrl_workfileid, name:x.ptrl_name, size:x.ptrl_size, type:x.ptrl_contenttype };
+        }) };
+    }).sort(function(a, b){ return a.at < b.at ? 1 : -1; });
+    delete WDLOAD[key];
+    paintWorkDocs(key);
+  }, function(err){
+    delete WDLOAD[key];
+    WD[key] = []; WD[key].failed = true;
+    paintWorkDocs(key);
+    if (window.console) console.error(err);
+  });
+}
+
+/* Image previews: the bytes of each picture, read once per session. */
+function wdPreviews(key){
+  (WD[key] || []).forEach(function(en){
+    en.files.forEach(function(x){
+      if (!WD_IMG.test(x.name) || WDIMG[x.id] === false || WDIMG[x.id]) return;
+      var show = function(blob){
+        WDIMG[x.id] = URL.createObjectURL(blob);
+        var img = document.querySelector('img[data-wd-img="' + x.id + '"]');
+        if (img) img.src = WDIMG[x.id];
+      };
+      if (WDBLOB[x.id]){ show(WDBLOB[x.id]); return; }
+      if (!PH) return;
+      WDIMG[x.id] = false;
+      PH.downloadFile(DV_WFILE, x.id, 'ptrl_file').then(function(bytes){
+        show(new Blob([bytes], { type:x.type || 'image/png' }));
+      }, function(err){ if (window.console) console.error(err); });
+    });
+  });
+}
+
+function addWorkLink(){
+  var box = document.getElementById('wdLink');
+  var v = box ? box.value.trim() : '';
+  if (!v) return;
+  if (!/^[a-z][a-z0-9+.-]*:/i.test(v)) v = 'https://' + v;
+  var ok = false;
+  try { ok = /^https?:$/.test(new URL(v).protocol); } catch(err){}
+  if (!ok){ toast('That does not look like a web link'); return; }
+  if (WDD.links.indexOf(v) < 0) WDD.links.push(v);
+  box.value = '';
+  paintDraft();
+}
+
+function addWorkFiles(list){
+  var big = [];
+  Array.prototype.forEach.call(list || [], function(file){
+    if (file.size > ATTACH_MAX){ big.push(file.name); return; }
+    if (WDD.files.some(function(x){ return x.name === file.name && x.size === file.size; })) return;
+    WDD.files.push(file);
+  });
+  paintDraft();
+  if (big.length) toast(big.length === 1 ? big[0] + ' was not added: files can be up to 32 MB' : big.length + ' files were not added: files can be up to 32 MB');
+}
+
+function saveWorkDoc(key){
+  var d = wdDraft(key), body = document.getElementById('wdBody');
+  if (body) d.text = body.value;
+  if ((document.getElementById('wdLink') || {}).value) addWorkLink();
+  if (!d.text.trim() && !d.links.length && !d.files.length){ toast('Write what you did, add a link or attach a file first'); return; }
+  var en = { id:null, author:ME, authorName:pname(ME), at:new Date().toISOString(), text:d.text.trim(), links:d.links.slice(), files:[] };
+  var files = d.files.slice();
+  var add = function(){ if (!WD[key] || WD[key].failed) WD[key] = []; WD[key].unshift(en); };
+  WDD = { key:key, text:'', links:[], files:[] };
+
+  if (!PH){
+    en.id = 'local-' + Date.now();
+    en.files = files.map(function(file, i){
+      var id = en.id + '-' + i; WDBLOB[id] = file;
+      return { id:id, name:file.name, size:file.size, type:file.type };
+    });
+    add(); renderDrawer();
+    toast('Documentation added to ' + key + ', in this session only');
+    return;
+  }
+  renderDrawer();
+  toast(files.length ? 'Saving the documentation and ' + files.length + (files.length === 1 ? ' file' : ' files') : 'Saving the documentation');
+  PH.create(DV_WNOTE, { ptrl_name:(en.text || en.links[0] || files[0].name).slice(0, 200), ptrl_requestkey:key,
+      ptrl_authorid:ME, ptrl_authorname:en.authorName, ptrl_body:en.text, ptrl_links:JSON.stringify(en.links) })
+  .then(function(row){
+    en.id = row.ptrl_worknoteid;
+    return files.reduce(function(prev, file){
+      return prev.then(function(){
+        return PH.create(DV_WFILE, { ptrl_name:file.name.slice(0, 400), ptrl_requestkey:key, ptrl_worknoteid:en.id,
+            ptrl_contenttype:file.type || '', ptrl_size:file.size })
+        .then(function(fr){
+          WDBLOB[fr.ptrl_workfileid] = file;
+          en.files.push({ id:fr.ptrl_workfileid, name:file.name, size:file.size, type:file.type });
+          return PH.uploadFile(DV_WFILE, fr.ptrl_workfileid, 'ptrl_file', file.name, file);
+        });
+      });
+    }, Promise.resolve());
+  })
+  .then(function(){ add(); paintWorkDocs(key); toast('Documentation added to ' + key); },
+    function(err){
+      if (window.console) console.error(err);
+      if (!en.id){ WDD = d; if (S.open === key) renderDrawer(); toast('The documentation could not be saved. Your text is still there'); return; }
+      add(); paintWorkDocs(key); toast('The entry was saved, but a file could not be uploaded');
+    });
+}
+
+function deleteWorkDoc(key, id){
+  var list = WD[key] || [], en = list.filter(function(x){ return x.id === id; })[0];
+  WDDEL = null;
+  if (!en || en.author !== ME) return;
+  var drop = function(){ WD[key] = list.filter(function(x){ return x !== en; }); paintWorkDocs(key); };
+  if (!PH){ drop(); toast('Entry deleted'); return; }
+  en.files.reduce(function(prev, x){ return prev.then(function(){ return PH.remove(DV_WFILE, x.id); }); }, Promise.resolve())
+  .then(function(){ return PH.remove(DV_WNOTE, id); })
+  .then(function(){ drop(); toast('Entry deleted'); },
+    function(err){ if (window.console) console.error(err); delete WD[key]; loadWorkDocs(key); toast('The entry could not be deleted'); });
+}
+
+function downloadWorkFile(id){
+  var x = null;
+  Object.keys(WD).forEach(function(k){ (WD[k] || []).forEach(function(en){ en.files.forEach(function(y){ if (y.id === id) x = y; }); }); });
+  if (!x) return;
+  var save = function(blob){
+    var url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = x.name;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+  };
+  if (WDBLOB[id]){ save(WDBLOB[id]); return; }
+  if (!PH) return;
+  PH.downloadFile(DV_WFILE, id, 'ptrl_file').then(function(bytes){
+    save(new Blob([bytes], { type:x.type || 'application/octet-stream' }));
   }, function(err){ toast('The file could not be downloaded'); if (window.console) console.error(err); });
 }
 
