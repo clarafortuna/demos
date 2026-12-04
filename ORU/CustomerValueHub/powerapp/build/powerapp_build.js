@@ -94,7 +94,9 @@ for (const out of [...walk(OUT, '.css'), ...walk(OUT, '.html')]) {
     if (!pick) return block;
     if (!USED_FONTS.includes(path.basename(pick).replace(/\.(woff2|woff)$/, ''))) return '';
     const prop = name => ((block.match(new RegExp(name + '\s*:\s*([^;]+);')) || [])[1] || '').trim().replace(/^["']|["']$/g, '');
-    faces.push({ family: prop('font-family'), weight: prop('font-weight') || 'normal', style: prop('font-style') || 'normal',
+    // FontFace rejects descriptors CSS would ignore (IcoFont declares font-style: Regular).
+    const style = /^(normal|italic|oblique)/i.test(prop('font-style')) ? prop('font-style') : 'normal';
+    faces.push({ family: prop('font-family'), weight: prop('font-weight') || 'normal', style,
       file: path.resolve(srcDir, pick) });
     return '';
   });

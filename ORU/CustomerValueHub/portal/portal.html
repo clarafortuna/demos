@@ -1702,6 +1702,9 @@ main.enter .kcard { animation: aiRise .5s var(--ease-out) both; animation-delay:
 .rp-card { border-radius: 8px; padding: 1rem 1.05rem; }
 .rp-card > .rp-sub { margin-bottom: .6rem; }
 .rp-g2 { gap: .8rem; }
+.rp-kpis.k4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1100px){ .rp-kpis.k4 { grid-template-columns: 1fr 1fr } }
+@media (max-width: 620px){ .rp-kpis.k4 { grid-template-columns: 1fr } }
 .rp-kpis { gap: .6rem; }
 .rp-kpi { border-radius: 8px; padding: 1rem 1.05rem; }
 .ve2 { border-radius: 8px; padding: 1.1rem 1.15rem .9rem; }
@@ -2104,7 +2107,7 @@ tbody tr:hover, tbody tr.clickable:hover { background: color-mix(in oklab, var(-
 .gridline { stroke: var(--line); stroke-dasharray: 4 4; }
 .axis-line { stroke: var(--line); }
 .axis-txt { font-size: 11px; fill: var(--ink-3); }
-.chartbox rect.mark { rx: 3px; }
+.chartbox rect.mark { rx: 0; }
 .legend span, .mini-legend span { font-size: 12px; color: var(--ink-2); }
 .legend i, .mini-legend i { border-radius: 50%; width: 9px; height: 9px; }
 .tip { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--ex-shadow-lg); padding: 10px 12px; font-size: 12px; }
@@ -2214,6 +2217,15 @@ main.report, main:has(.rp) { padding: 24px 32px 64px; }
 .wd-confirm { display: flex; align-items: center; gap: 8px; margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: var(--risk-tint); font-size: 12.5px; }
 .nk-prio { margin: 16px 0 0; padding: 12px 14px 14px; border: 1px dashed var(--line-2); border-radius: 10px; opacity: .75; }
 .nk-prio legend { float: none; width: auto; padding: 0 6px; margin: 0; font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
+.nk-sla:empty { display: none; }
+.nk-gempty { padding: 12px 0; }
+.nk-gi { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.nk-gi:last-child { border-bottom: 0; }
+.nk-gi .lbl { display: block; margin-bottom: 3px; }
+.nk-gt { font-weight: 600; font-size: 14px; color: var(--ink); margin-bottom: 3px; }
+.nk-gi p { line-height: 1.55; }
+.nk-gx { margin-top: 8px; font-size: 11.5px; font-weight: 600; color: var(--ink-3); }
+.nk-gl { margin: 4px 0 0; padding-left: 18px; font-size: 12.5px; color: var(--ink-2); line-height: 1.6; }
 .nk-sla-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
 .nk-sla-table th { text-align: left; font-size: 11px; font-weight: 700; color: var(--ink-3); padding: 6px 8px; border-bottom: 1px solid var(--line); }
 .nk-sla-table td { padding: 7px 8px; border-bottom: 1px solid var(--line); color: var(--ink-2); }
@@ -2252,13 +2264,14 @@ main.report, main:has(.rp) { padding: 24px 32px 64px; }
         <li><a href="training.html">Training</a></li>
         <li><a href="share.html">Share an Idea</a></li>
         <li data-v="intake"><a href="intake.html">Intake Requests</a></li>
+        <li><a href="lab.html">Lab</a></li>
         <li class="sn-portal"><a href="#exec">Admin Portal</a></li>
       </ul>
     </nav>
     <button class="sn-burger" id="sn-burger" type="button" aria-expanded="false" aria-controls="sn-mob" aria-label="Open menu"><span></span><span></span><span></span></button>
   </div>
   <nav class="sn-mob" id="sn-mob" aria-label="Site" hidden>
-    <a href="index.html">Home</a><a href="initiatives.html">Initiatives</a><a href="training.html">Training</a><a href="share.html">Share an Idea</a><a data-v="intake" href="intake.html">Intake Requests</a>
+    <a href="index.html">Home</a><a href="initiatives.html">Initiatives</a><a href="training.html">Training</a><a href="share.html">Share an Idea</a><a data-v="intake" href="intake.html">Intake Requests</a><a href="lab.html">Lab</a>
     <a class="sn-portal" href="#exec">Admin Portal</a>
   </nav>
 </header>
@@ -3201,7 +3214,7 @@ function hBars(rows, opts){
   rows.forEach(function(r, i){
     var y = i * rowH, bw = Math.max(0.4, (r.v / max) * (100 - lab - valW));
     var c = r.color || color;
-    out.push('<rect class="mark cm gx" style="--i:' + i + '" x="' + lab + '" y="' + (y + (rowH-gap-8)/2) + '" width="' + bw + '" height="8" rx="2.2" fill="' + c + '" ' +
+    out.push('<rect class="mark cm gx" style="--i:' + i + '" x="' + lab + '" y="' + (y + (rowH-gap-8)/2) + '" width="' + bw + '" height="8" fill="' + c + '" ' +
       'data-tip="' + esc(tipRows(r.k, [[opts.unit||'Value', r.label || nfmt(r.v)]].concat(r.extra||[]))) + '"></rect>');
   });
   out.push('</svg><div style="position:absolute;inset:0;display:grid;grid-template-rows:repeat(' + rows.length + ',1fr);pointer-events:none">');
@@ -3250,7 +3263,7 @@ function colChart(cats, series, opts){
     series.forEach(function(s, j){
       var v = s.v[i] || 0, bh = (v/max)*plotH;
       var x = cx - (n*bw + (n-1)*2)/2 + j*(bw+2);
-      if (bh > 0) out.push('<rect class="mark cm gy" style="--i:' + i + '" x="' + x + '" y="' + (padT+plotH-bh) + '" width="' + bw + '" height="' + bh + '" rx="3" fill="' + s.color + '"' +
+      if (bh > 0) out.push('<rect class="mark cm gy" style="--i:' + i + '" x="' + x + '" y="' + (padT+plotH-bh) + '" width="' + bw + '" height="' + bh + '" fill="' + s.color + '"' +
         (s.hatch ? ' fill-opacity=".45" stroke="' + s.color + '" stroke-width="1" stroke-dasharray="3 2"' : '') +
         ' data-tip="' + esc(tipRows(c, [[s.k, opts.fmt ? opts.fmt(v) : nfmt(v)]])) + '"></rect>');
     });
@@ -3882,6 +3895,189 @@ function veStage(items){
      1. No figure without the reference value it should be judged against.
      2. No dollars anywhere. The initiative records carry none.
    =========================================================================== */
+/* The reporting desk as the person running it reads it: flow, pipeline, age,
+   people, systems and the rows that need a hand today. Opens the executive
+   landscape, ahead of the register, because it is where the work is.
+
+   Same rules as the rest of the page: every figure is a count of tracker rows,
+   every number sits beside the one it should be read against, and nothing
+   the tracker does not record (priority, effort, cost) is shown. */
+function deskBand(d, kpi, tag){
+  var open = TICKETS.filter(function(t){ return !t.done; });
+  var at = function(iso){ return iso ? asDate(iso).getTime() : null; };
+  var within = function(iso, from, to){ var x = at(iso); return x != null && x >= from && x < to; };
+  var WIN = 30 * DAY, end = NOW + DAY;
+
+  var raised30 = TICKETS.filter(function(t){ return within(t.created, NOW - WIN, end); }).length;
+  var raisedPrev = TICKETS.filter(function(t){ return within(t.created, NOW - 2*WIN, NOW - WIN); }).length;
+  var closed30 = TICKETS.filter(function(t){ return t.done && within(t.completedAt, NOW - WIN, end); }).length;
+  var closedPrev = TICKETS.filter(function(t){ return t.done && within(t.completedAt, NOW - 2*WIN, NOW - WIN); }).length;
+  var net = raised30 - closed30;
+  var lastRaised = TICKETS.reduce(function(a, t){ return (!a || (t.created && t.created > a)) ? t.created : a; }, null);
+  var oldest = open.reduce(function(a, t){ return Math.max(a, t.ageDays || 0); }, 0);
+  var stageOf = function(k){ return open.filter(function(t){ return t.col === k; }).length; };
+  var before = stageOf('intake') + stageOf('discovery') + stageOf('ready');
+  var build = stageOf('dev') + stageOf('uat') + stageOf('deploy');
+
+  /* ---- headline numbers ------------------------------------------------- */
+  var kpis =
+  '<div class="rp-kpis k4 rp-stag">' +
+    kpi(d.open, 'Open Requests', '<b>' + before + '</b> not started, <b>' + build + '</b> in build, <b>' + stageOf('released') + '</b> released, not closed') +
+    kpi(raised30, 'Raised, Last 30 Days', '<b>' + raisedPrev + '</b> the 30 days before' + (lastRaised ? '. Last one ' + fmtDate(lastRaised) : '')) +
+    kpi(closed30, 'Completed, Last 30 Days', '<b>' + closedPrev + '</b> the 30 days before') +
+    kpi((net > 0 ? '+' : '') + net, 'Net Flow, 30 Days', net > 0 ? 'Raised faster than completed: the backlog is <b>growing</b>' :
+      net < 0 ? 'Completed faster than raised: the backlog is <b>shrinking</b>' :
+      raised30 ? 'Raised and completed in step' : 'Nothing raised or completed in the last 30 days') +
+    kpi(d.medianCycle == null ? 'n/a' : d.medianCycle, 'Median Days to Complete',
+      (d.p90Cycle == null ? '' : '9 in 10 finish within <b>' + d.p90Cycle + '</b> days. ') + 'Across <b>' + d.measuredCycle + '</b> rows with both dates') +
+    kpi(d.aged, 'Open Over ' + AGED_DAYS + ' Days', '<b>' + (d.open ? Math.round(d.aged / d.open * 100) : 0) + '%</b> of open work. Oldest <b>' + oldest + '</b> days') +
+    kpi(d.blocked, 'Blocked', d.blocked ? 'Open with a blocker recorded' : 'Nothing recorded as blocked') +
+    kpi(d.unassigned, 'Unassigned', d.unassigned ? 'Open with no analyst yet' : 'Every open request has an analyst') +
+  '</div>';
+
+  /* ---- flow over twelve months ------------------------------------------ */
+  var months = [], raisedM = [], closedM = [], backlogM = [], now = new Date(NOW);
+  for (var m = 11; m >= 0; m--){
+    var s = new Date(now.getFullYear(), now.getMonth() - m, 1).getTime();
+    var e = new Date(now.getFullYear(), now.getMonth() - m + 1, 1).getTime();
+    months.push(new Date(s).toLocaleDateString('en-US', { month:'short' }));
+    raisedM.push(TICKETS.filter(function(t){ return within(t.created, s, e); }).length);
+    closedM.push(TICKETS.filter(function(t){ return t.done && within(t.completedAt, s, e); }).length);
+    /* Open at the end of the month. A closed row with no completion date
+       counts as closed from the day it was raised, the only date it has. */
+    backlogM.push(TICKETS.filter(function(t){
+      var c = at(t.created); if (c == null || c >= e) return false;
+      if (!t.done) return true;
+      var p = at(t.completedAt); return p != null && p >= e;
+    }).length);
+  }
+  var flow =
+  '<div class="rp-g2 wide rp-up">' +
+    '<div class="rp-card"><h4>Raised Against Completed</h4>' +
+      '<div class="rp-sub">Requests raised and requests completed each month, twelve months. When the first column is taller, work is arriving faster than it leaves.</div>' +
+      colChart(months, [{ k:'Raised', v:raisedM, color:'var(--s2)' }, { k:'Completed', v:closedM, color:'var(--s1)' }], { aria:'Requests raised and completed per month', h:210 }) + '</div>' +
+    '<div class="rp-card"><h4>Open Backlog</h4>' +
+      '<div class="rp-sub">Requests still open at the end of each month' + (d.noCompletionDate ? '. <b>' + d.noCompletionDate + '</b> closed rows carry no completion date and count as closed from the day they were raised' : '') + '.</div>' +
+      lineChart(months, [{ k:'Open at month end', v:backlogM, color:'var(--navy)', area:true }], { aria:'Open backlog at month end', h:210 }) + '</div>' +
+  '</div>';
+
+  /* ---- pipeline and age -------------------------------------------------- */
+  var pipeRows = COLUMNS.filter(function(c){ return !c.done; }).map(function(c){
+    var here = open.filter(function(t){ return t.col === c.key; });
+    var over = c.wip && here.length > c.wip;
+    return { k:c.label, v:here.length, label: here.length + (c.wip ? ' / ' + c.wip : ''),
+             color: over ? 'var(--risk)' : 'var(--navy)',
+             extra:[['WIP limit', c.wip || 'None'], ['Open over ' + AGED_DAYS + ' days', here.filter(function(t){ return t.aged; }).length],
+                    ['Blocked', here.filter(function(t){ return t.blocked; }).length]] };
+  });
+  var overWip = pipeRows.filter(function(r){ return r.color === 'var(--risk)'; });
+  var BUCKETS = [['Under 15 days', 0, 15, 'var(--o2)'], ['15 to 30 days', 15, 31, 'var(--o3)'], ['31 to 60 days', 31, AGED_DAYS + 1, 'var(--o4)'],
+                 ['61 to 90 days', AGED_DAYS + 1, 91, 'var(--watch)'], ['Over 90 days', 91, 1e9, 'var(--risk)']];
+  var ageRows = BUCKETS.map(function(b){
+    var n = open.filter(function(t){ return t.ageDays != null && t.ageDays >= b[1] && t.ageDays < b[2]; }).length;
+    return { k:b[0], v:n, color:b[3], extra:[['Share of open', (d.open ? Math.round(n / d.open * 100) : 0) + '%']] };
+  });
+  var pipe =
+  '<div class="rp-g2 rp-up">' +
+    '<div class="rp-card"><h4>Pipeline by Stage</h4>' +
+      '<div class="rp-sub">Open requests in each stage against its work in progress limit. ' +
+        (overWip.length ? '<b>' + overWip.map(function(r){ return esc(r.k); }).join(', ') + '</b> ' + (overWip.length > 1 ? 'are' : 'is') + ' over the limit, in red.' : 'Every stage is within its limit.') + '</div>' +
+      hBars(pipeRows, { labelW:30, valueW:14, unit:'Open', aria:'Open requests by stage' }) + '</div>' +
+    '<div class="rp-card"><h4>Age of Open Work</h4>' +
+      '<div class="rp-sub">How long the open requests have been waiting since they were raised. Past ' + AGED_DAYS + ' days a request counts as aged, a portal convention rather than a promise to anyone.</div>' +
+      hBars(ageRows, { labelW:30, valueW:12, unit:'Open', aria:'Open requests by age' }) + '</div>' +
+  '</div>';
+
+  /* ---- people and systems ------------------------------------------------ */
+  var analysts = Object.keys(d.byAnalyst).map(function(id){
+    var mine = TICKETS.filter(function(t){ return t.assignee === id; });
+    var mineOpen = mine.filter(function(t){ return !t.done; });
+    var cyc = mine.filter(function(t){ return t.cycleDays != null; }).map(function(t){ return t.cycleDays; }).sort(function(a,b){ return a-b; });
+    return { k: pname(id) || id, v: mineOpen.length, color:'var(--navy)',
+             extra:[['Open over ' + AGED_DAYS + ' days', mineOpen.filter(function(t){ return t.aged; }).length],
+                    ['Blocked', mineOpen.filter(function(t){ return t.blocked; }).length],
+                    ['Completed, last 30 days', mine.filter(function(t){ return t.done && within(t.completedAt, NOW - WIN, end); }).length],
+                    ['Completed, all time', mine.length - mineOpen.length],
+                    ['Median days to complete', cyc.length ? cyc[Math.floor(cyc.length / 2)] : 'n/a']] };
+  }).filter(function(r){ return r.v > 0; }).sort(desc('v'));
+  if (d.unassigned) analysts.push({ k:'Unassigned', v:d.unassigned, color:'var(--watch)', extra:[['Open with no analyst', d.unassigned]] });
+
+  var systems = SYS_KEYS.map(function(k){
+    var all = TICKETS.filter(function(t){ return t.sys === k; });
+    var o = all.filter(function(t){ return !t.done; });
+    var cyc = all.filter(function(t){ return t.cycleDays != null; }).map(function(t){ return t.cycleDays; }).sort(function(a,b){ return a-b; });
+    return { k:SYSTEMS[k].label, v:o.length, label:o.length + ' / ' + all.length, color:SYSTEMS[k].color,
+             extra:[['All requests', all.length], ['Open over ' + AGED_DAYS + ' days', o.filter(function(t){ return t.aged; }).length],
+                    ['Median days to complete', cyc.length ? cyc[Math.floor(cyc.length / 2)] + ' (' + cyc.length + ' rows)' : 'n/a']] };
+  }).filter(function(r){ return r.label !== '0 / 0'; }).sort(desc('v'));
+
+  var people =
+  '<div class="rp-g2 rp-up">' +
+    '<div class="rp-card"><h4>Analyst Workload</h4>' +
+      '<div class="rp-sub">Open requests per analyst. Hover a bar for what is aged, blocked and completed in the last 30 days.</div>' +
+      (analysts.length ? hBars(analysts, { labelW:34, valueW:10, unit:'Open', aria:'Open requests per analyst' }) : '<div class="empty">No open requests.</div>') + '</div>' +
+    '<div class="rp-card"><h4>Open Work by System</h4>' +
+      '<div class="rp-sub">Open requests against all requests for each system, with the median days to complete on hover.</div>' +
+      hBars(systems, { labelW:24, valueW:14, unit:'Open / all', aria:'Open requests by system' }) + '</div>' +
+  '</div>';
+
+  /* ---- status codes and who is asking ------------------------------------ */
+  var codes = groupCount(open, function(t){ return t.statusCode || 'No code'; });
+  var codeRows = Object.keys(codes).map(function(k){ return { k:k, v:codes[k], color: k === 'No code' ? 'var(--ink-3)' : 'var(--s7)' }; }).sort(desc('v'));
+  var asks = groupCount(open.filter(function(t){ return t.reporter; }), function(t){ return t.reporter; });
+  var askRows = Object.keys(asks).map(function(id){
+    return { k: pname(id) || id, v:asks[id], color:'var(--s2)',
+             extra:[['All requests raised', TICKETS.filter(function(t){ return t.reporter === id; }).length]] };
+  }).sort(desc('v')).slice(0, 8);
+  var who =
+  '<div class="rp-g2 rp-up">' +
+    '<div class="rp-card"><h4>Status Codes on Open Work</h4>' +
+      '<div class="rp-sub">The status code the team set on each open request. Requests with no code are the first to tidy.</div>' +
+      hBars(codeRows, { labelW:38, valueW:10, unit:'Open', aria:'Open requests by status code' }) + '</div>' +
+    '<div class="rp-card"><h4>Who Is Waiting</h4>' +
+      '<div class="rp-sub">The people with the most open requests, the ones to keep informed first.</div>' +
+      (askRows.length ? hBars(askRows, { labelW:38, valueW:10, unit:'Open', aria:'Open requests by requester' }) : '<div class="empty">No requester recorded on open work.</div>') + '</div>' +
+  '</div>';
+
+  /* ---- needs attention ---------------------------------------------------- */
+  var flagged = open.map(function(t){
+    var f = [];
+    if (t.blocked) f.push(['risk', 'Blocked']);
+    if (t.aged) f.push(['watch', 'Aged']);
+    if (!t.assignee) f.push(['watch', 'Unassigned']);
+    if (!t.statusCode) f.push(['mute', 'No code']);
+    return { t:t, f:f, rank:(t.blocked ? 1000 : 0) + (!t.assignee ? 500 : 0) + (t.ageDays || 0) };
+  }).filter(function(x){ return x.f.length && x.f.some(function(y){ return y[1] !== 'No code'; }); }).sort(desc('rank'));
+  var SHOW = 12;
+  var attention =
+  '<div class="rp-card rp-up"><h4>Needs Attention</h4>' +
+    '<div class="rp-sub">Open requests that are blocked, unassigned or open over ' + AGED_DAYS + ' days, blocked first, then the oldest. Click a row to open it.</div>' +
+    (flagged.length ?
+    '<div class="tablewrap"><table><thead><tr><th>Request</th><th>Stage</th><th>Analyst</th><th>Status Code</th><th>Flags</th><th class="n">Age</th></tr></thead><tbody>' +
+    flagged.slice(0, SHOW).map(function(x){
+      var t = x.t;
+      return '<tr class="clickable" data-open-t="' + t.key + '">' +
+        '<td style="min-width:260px"><span class="mono tiny faint">' + t.key + '</span> <span style="font-weight:500">' + esc(capFirst(t.title)) + '</span>' +
+          (t.blocked ? '<div class="tiny" style="color:var(--risk);margin-top:2px">' + esc(t.blocked) + '</div>' : '') + '</td>' +
+        '<td class="tiny">' + esc(COL[t.col].label) + '</td>' +
+        '<td class="tiny">' + (t.assignee ? esc(pname(t.assignee)) : '<span class="unassigned">Unassigned</span>') + '</td>' +
+        '<td>' + (t.statusCode ? '<span class="tag">' + esc(t.statusCode) + '</span>' : '<span class="tiny faint">None</span>') + '</td>' +
+        '<td><div class="row gap-4 wrap">' + x.f.map(function(y){ return '<span class="pill ' + y[0] + '">' + y[1] + '</span>'; }).join('') + '</div></td>' +
+        '<td class="n">' + ageChip(t) + '</td></tr>';
+    }).join('') + '</tbody></table></div>' +
+    (flagged.length > SHOW ? '<p class="rp-note" style="margin-top:.8rem">' + (flagged.length - SHOW) + ' more in the ' +
+      '<button class="fadd" data-go="queue" style="background:none;border:0;padding:0;color:var(--brand-ink);font-weight:600;cursor:pointer">Request Queue</button>.</p>' : '')
+    : '<div class="empty">Nothing is blocked, unassigned or aged.</div>') +
+  '</div>';
+
+  return '<section class="rp-sec" id="desk"><div class="rp-band">' +
+    '<div class="rp-up">' + tag('Reporting Desk') +
+      '<div class="rp-h2">Delivery at a Glance</div>' +
+      '<p class="rp-p">Everything the desk is carrying: what came in and what went out, where the open work sits, how long it has waited, who holds it and which requests need a hand today. Every figure is a count of tracker rows.</p></div>' +
+    kpis + flow + pipe + people + who + attention +
+  '</div></section>';
+}
+
 function viewExec(){
   var r = rollup(), d = deskRollup(), ex = exceptions();
   var sig = demandSignals();
@@ -3905,10 +4101,10 @@ function viewExec(){
       '<h1>Unified Innovation<br><em class="ai-text">and Intake Portal</em></h1>' +
       '<p>The initiatives and the reporting request intake in one place, so the work being proposed can be read against the work being asked for.</p>' +
       '<div class="rp-hstats">' +
-        '<div class="rp-hstat"><div class="n" data-count="' + r.total + '">' + r.total + '</div><div class="l">Initiatives</div></div>' +
-        '<div class="rp-hstat"><div class="n" data-count="' + r.users + '">' + nfmt(r.users) + '</div><div class="l">People Reached</div></div>' +
         '<div class="rp-hstat"><div class="n" data-count="' + TICKETS.length + '">' + TICKETS.length + '</div><div class="l">Reporting Requests</div></div>' +
+        '<div class="rp-hstat"><div class="n" data-count="' + d.open + '">' + d.open + '</div><div class="l">Still Open</div></div>' +
         '<div class="rp-hstat"><div class="n" data-count="' + d.aged + '">' + d.aged + '</div><div class="l">Open Over ' + AGED_DAYS + ' Days</div></div>' +
+        '<div class="rp-hstat"><div class="n" data-count="' + r.total + '">' + r.total + '</div><div class="l">Initiatives</div></div>' +
       '</div>' +
     '</div>' +
     '<div class="rp-scroll">Scroll</div>' +
@@ -4033,30 +4229,16 @@ function viewExec(){
       '<p class="rp-p">Every figure in this band is a count of rows in the reporting tracker, not an estimate. Only <b>' + r.evidenceRows + ' of ' + TICKETS.length +
       '</b> of those requests name work that an initiative also names, which leaves ' + (TICKETS.length - r.evidenceRows) +
       ' asking for something with nothing on the register behind it.</p></div>' +
-    '<div class="rp-kpis rp-stag">' +
-      kpi(TICKETS.length, 'Requests Logged', 'Between ' + fmtDate(TICKETS.reduce(function(a,t){ return (!a || (t.created && t.created < a)) ? t.created : a; }, null)) +
-        ' and ' + fmtDate(TICKETS.reduce(function(a,t){ return (!a || (t.created && t.created > a)) ? t.created : a; }, null))) +
-      kpi(d.open, 'Still Open', '<b>' + d.aged + '</b> of them open over ' + AGED_DAYS + ' days') +
-      kpi(d.medianCycle == null ? 'n/a' : d.medianCycle, 'Median Days to Complete', 'Across the <b>' + d.measuredCycle + '</b> rows carrying both dates') +
-    '</div>' +
     '<div class="rp-card rp-up"><h4>Business Area Ledger</h4>' +
       '<div class="rp-sub">One row per unit of Customer Service Operations, from the org chart, so the register and the counted demand can be compared side by side. Which unit a request belongs to is read from its text. A unit with no requests means none could be placed there from the text, not that it raised none.</div>' +
       '<div class="tablewrap"><table><thead><tr><th>Business Area</th><th>Initiatives by Value</th>' +
       '<th class="n">People Reached</th><th class="n">Requests</th><th>Over 13 Months</th><th class="n">Named as Evidence</th></tr></thead>' +
       '<tbody>' + ledgerRows + '</tbody></table></div></div>' +
-    '<div class="rp-g2 rp-up">' +
+    '<div class="rp-up">' +
       '<div class="rp-card"><h4>Demand Against Coverage</h4>' +
         '<div class="rp-sub">Share of tracker requests on the left, share of the register on the right.</div>' + '<div class="ch" style="--ch-step:90ms">' + divRows + '</div>' +
         '<p class="rp-note" style="margin-top:.9rem">' + esc(worst.label) + ' raised <b>' + Math.round(worst.demandShare) +
         ' percent</b> of the requests placed in a unit and holds <b>' + worst.initiatives + ' of ' + r.total + '</b> initiatives. Coverage is counted in initiatives, never in money.</p></div>' +
-      '<div class="rp-card"><h4>Desk Workload</h4>' +
-        '<div class="rp-sub">Requests per analyst, counted from the tracker.</div>' +
-        hBars(Object.keys(d.byAnalyst).map(function(id){
-          var pp = person(id), mine = TICKETS.filter(function(t){ return t.assignee === id; });
-          return { k: pp ? pp.name : id, v: mine.length, color:'var(--navy)',
-                   extra:[['Still open', mine.filter(function(t){ return !t.done; }).length],
-                          ['Open over ' + AGED_DAYS + ' days', mine.filter(function(t){ return t.aged; }).length]] };
-        }).sort(desc('v')), { labelW:40, valueW:13, unit:'Requests', aria:'Requests per analyst' }) + '</div>' +
     '</div>' +
   '</div></section>';
 
@@ -4094,7 +4276,7 @@ function viewExec(){
       '<button class="fadd" data-go="admin" style="background:none;border:0;padding:0;color:var(--brand-accent)">How These Numbers Are Built</button></div>' +
   '</div>';
 
-  return '<div class="rp">' + hero + band1 + breakBand + band2 + band3 + foot + '</div>';
+  return '<div class="rp">' + hero + deskBand(d, kpi, tag) + breakBand + band2 + band1 + band3 + foot + '</div>';
 }
 
 /* ===========================================================================
@@ -4118,7 +4300,7 @@ var S = {
   pf: { q:'', fn:'all', value:'all', effort:'all', status:'all', mode:'cards', sort:'leverage' },
   bd: { q:'', sys:'all', fn:'all', assignee:'all', group:'none', allDone:false,
         qf:{ mine:false, aged:false, blocked:false, unassigned:false, linked:false } },
-  qv: { q:'', col:'all', sys:'all', fn:'all', sort:'created', dir:-1, page:1 },
+  qv: { q:'', col:'all', st:'all', who:'all', req:'all', sys:'all', fn:'all', sort:'created', dir:-1, page:1 },
   lib: { q:'', sys:'all' }, refEdit: null,
   open: null, openKind: null, act: 'comments'
 };
@@ -4401,13 +4583,33 @@ function viewBoard(){
 /* ===========================================================================
    19. VIEW: QUEUE
    =========================================================================== */
+/* The status filter: where a request stands (open, closed, blocked, aged,
+   unassigned) or the status code the team set on it ("code:" and the code). */
+function qvStatusOk(t, st){
+  if (st === 'all') return true;
+  if (st === 'open') return !t.done;
+  if (st === 'done') return t.done;
+  if (st === 'blocked') return !t.done && !!t.blocked;
+  if (st === 'aged') return !!t.aged;
+  if (st === 'unassigned') return !t.done && !t.assignee;
+  if (st.indexOf('code:') === 0) return (t.statusCode || '') === st.slice(5);
+  return true;
+}
+/* The people on the rows, in one role, by name: the analyst and requester filters. */
+function qvPeople(role){
+  return TICKETS.map(function(t){ return t[role]; }).filter(function(id, i, a){ return id && a.indexOf(id) === i; })
+    .sort(function(a, b){ return (pname(a) || a).localeCompare(pname(b) || b); });
+}
 function qvFiltered(){
   var f = S.qv, q = f.q.toLowerCase().trim();
   var out = TICKETS.filter(function(t){
     if (f.col !== 'all' && t.col !== f.col) return false;
+    if (!qvStatusOk(t, f.st)) return false;
+    if (f.who !== 'all' && (t.assignee || 'none') !== f.who) return false;
+    if (f.req !== 'all' && (t.reporter || 'none') !== f.req) return false;
     if (f.sys !== 'all' && t.sys !== f.sys) return false;
     if (f.fn !== 'all' && (t.fn || 'none') !== f.fn) return false;
-    if (q && (t.key + ' ' + t.title + ' ' + t.sys + ' ' + (t.statusText||'')).toLowerCase().indexOf(q) < 0) return false;
+    if (q && (t.key + ' ' + t.title + ' ' + t.sys + ' ' + (t.statusText||'') + ' ' + (t.statusCode||'')).toLowerCase().indexOf(q) < 0) return false;
     return true;
   });
   var s = f.sort, dir = f.dir;
@@ -4448,16 +4650,26 @@ function viewQueue(){
         '<input class="field" id="qvq" placeholder="Search requests" value="' + esc(f.q) + '"></label>' +
       '<select class="field" id="qvcol" style="width:auto">' + opt('all','All Columns',f.col) +
         COL_KEYS.map(function(k){ return opt(k, COL[k].label, f.col); }).join('') + '</select>' +
+      '<select class="field" id="qvst" style="width:auto">' + opt('all','All Statuses',f.st) +
+        opt('open','Open',f.st) + opt('done','Closed',f.st) + opt('blocked','Blocked',f.st) +
+        opt('aged','Open Over ' + AGED_DAYS + ' Days',f.st) + opt('unassigned','Unassigned',f.st) +
+        '<optgroup label="Status Code">' + CODE_PICK.concat(TICKETS.map(function(t){ return t.statusCode; }).filter(function(c, i, a){
+            return c && CODE_PICK.indexOf(c) < 0 && a.indexOf(c) === i; }).sort())
+          .map(function(c){ return opt('code:' + c, capFirst(c), f.st); }).join('') + opt('code:', 'No Status Code', f.st) + '</optgroup></select>' +
+      '<select class="field" id="qvwho" style="width:auto">' + opt('all','All Analysts',f.who) +
+        qvPeople('assignee').map(function(id){ return opt(id, pname(id) || id, f.who); }).join('') + opt('none','Unassigned',f.who) + '</select>' +
+      '<select class="field" id="qvreq" style="width:auto">' + opt('all','All Requesters',f.req) +
+        qvPeople('reporter').map(function(id){ return opt(id, pname(id) || id, f.req); }).join('') + opt('none','No Requester Recorded',f.req) + '</select>' +
       '<select class="field" id="qvsys" style="width:auto">' + opt('all','All Systems',f.sys) +
         SYS_KEYS.map(function(k){ return opt(k, SYSTEMS[k].label, f.sys); }).join('') + '</select>' +
       '<select class="field" id="qvfn" style="width:auto">' + opt('all','All Business Areas',f.fn) +
         FUNC_KEYS.map(function(k){ return opt(k, FUNCS[k].label, f.fn); }).join('') + opt('none','Not Classified',f.fn) + '</select>' +
-      (f.q || f.col !== 'all' || f.sys !== 'all' || f.fn !== 'all' ?
+      (f.q || f.col !== 'all' || f.st !== 'all' || f.who !== 'all' || f.req !== 'all' || f.sys !== 'all' || f.fn !== 'all' ?
         '<button class="btn btn-ghost btn-sm" id="qvclear">Clear Filters</button>' : '') +
     '</div>' +
     '<section class="panel"><div class="tablewrap"><table><thead><tr>' +
       th('n','Number') + '<th>Request</th>' + th('sys','System') + '<th>Business Area</th>' +
-      '<th>Analyst</th><th>Requester</th>' + th('col','Column') + th('age','Age','n') +
+      '<th>Analyst</th><th>Requester</th>' + th('col','Column') + '<th>Status Code</th>' + th('age','Age','n') +
       th('cycle','Days to Complete','n') + th('created','Raised','n') +
     '</tr></thead><tbody>' +
     (slice.length ? slice.map(function(t){
@@ -4473,12 +4685,13 @@ function viewQueue(){
         '<td>' + personChip(t.reporter) + '</td>' +
         '<td><span class="tag">' + esc(COL[t.col].label) + '</span>' +
           (t.resolution && t.resolution !== 'Complete' ? '<div class="tiny faint">' + esc(t.resolution) + '</div>' : '') + '</td>' +
+        '<td>' + (t.statusCode ? '<span class="tag">' + esc(t.statusCode) + '</span>' : '<span class="faint">&#183;</span>') + '</td>' +
         '<td class="n num">' + (t.done ? '<span class="tiny faint">Closed</span>' :
           '<span class="pill ' + t.ageTone + '" style="font-size:11px"><i class="dot"></i>' + t.ageDays + 'd</span>') + '</td>' +
         '<td class="n num">' + (t.cycleDays == null ? '<span class="faint">&#183;</span>' : t.cycleDays) + '</td>' +
         '<td class="n tiny faint nowrap">' + fmtDate(t.created) + '</td>' +
       '</tr>';
-    }).join('') : '<tr><td colspan="10" class="empty">No request matches these filters.</td></tr>') +
+    }).join('') : '<tr><td colspan="11" class="empty">No request matches these filters.</td></tr>') +
     '</tbody></table></div>' +
     '<div class="row between pad-sm" style="border-top:1px solid var(--line)">' +
       '<span class="tiny faint num">' + (rows.length ? 'Showing ' + ((f.page-1)*PAGE + 1) + ' to ' +
@@ -4944,31 +5157,82 @@ function viewDemand(){
    The form asks for exactly the columns the tracker has, plus the one derived
    field the portal needs. Nothing is asked for that the tracker cannot store.
    =========================================================================== */
-/* Request types route the work and set the response target the requester
-   is told about. The targets are placeholders: response times per category
-   are being agreed with Angel and Many. Regulatory requests always go to the
-   top of the queue. */
+/* Request types route the work. Each carries a short description and a few
+   examples, shown on the intake form when the type is chosen so people can
+   tell which one fits. The targets are placeholders, being agreed with Angel
+   and Many, and are shown only in the Team Workspace. Regulatory requests
+   always go to the top of the queue. */
 var REQUEST_TYPES = [
-  { k:'regulatory', label:'Regulatory',                    priority:'highest', pLabel:'Highest', target:'Same business day',      route:'Reporting desk lead, top of the queue' },
-  { k:'executive',  label:'Officer or Executive Request',  priority:'high',    pLabel:'High',    target:'Within 1 business day',  route:'Reporting desk lead' },
-  { k:'defect',     label:'Defect',                        priority:'medium',  pLabel:'Standard', target:'24 to 48 hours',        route:'Development team' },
-  { k:'pcr',        label:'PCR (Project Change Request)',  priority:'medium',  pLabel:'Standard', target:'24 to 48 hours',        route:'Project team' },
-  { k:'report',     label:'Report or Dashboard',           priority:'medium',  pLabel:'Standard', target:'24 to 48 hours',        route:'Reporting desk' },
-  { k:'data',       label:'Data Request',                  priority:'medium',  pLabel:'Standard', target:'24 to 48 hours',        route:'Reporting desk' },
-  { k:'other',      label:'Other',                         priority:'medium',  pLabel:'Standard', target:'24 to 48 hours',        route:'Reporting desk, for triage' }
+  { k:'regulatory', label:'Regulatory',                    priority:'highest', pLabel:'Highest', target:'Same business day',      route:'Reporting desk lead, top of the queue',
+    about:'Data or reports owed to a regulator or an auditor, often against a filing date. These go to the top of the queue.',
+    examples:['Management audit data pulls', 'A compliance report or filing for the PSC or BPU', 'Figures that answer a regulator\u2019s question'] },
+  { k:'executive',  label:'Officer or Executive Request',  priority:'high',    pLabel:'High',    target:'Within 1 business day',  route:'Reporting desk lead',
+    about:'Asked for by an officer or executive, usually for a meeting, a briefing or a decision that is coming up.',
+    examples:['Numbers for a leadership briefing', 'A one off view to answer an officer\u2019s question', 'Follow up actions from an executive review'] },
+  { k:'defect',     label:'Defect',                        priority:'medium',  pLabel:'Standard', target:'24 to 48 hours',        route:'Development team',
+    about:'Something that worked before and is wrong now: a report, dashboard or query with bad numbers, missing rows, or one that fails to run.',
+    examples:['A dashboard showing blanks instead of zeros', 'A scheduled report that stopped arriving', 'Totals that no longer match the source system'] },
+  { k:'pcr',        label:'PCR (Project Change Request)',  priority:'medium',  pLabel:'Standard', target:'24 to 48 hours',        route:'Project team',
+    about:'A change to the scope, timing or design of a project that is already underway.',
+    examples:['Adding a field or a screen to a project in flight', 'Moving an agreed go live date', 'Changing a requirement that was already signed off'] },
+  { k:'report',     label:'Report or Dashboard',           priority:'medium',  pLabel:'Standard', target:'24 to 48 hours',        route:'Reporting desk',
+    about:'A new report or dashboard, or a change to one that exists: new columns, filters, rates or a new view of the data.',
+    examples:['Adding rates to the customer record dashboard', 'A new monthly report for a program', 'Changing the filters or layout of an existing dashboard'] },
+  { k:'data',       label:'Data Request',                  priority:'medium',  pLabel:'Standard', target:'24 to 48 hours',        route:'Reporting desk',
+    about:'A one time extract or list pulled from a system, for analysis, an audit sample or an outreach list.',
+    examples:['Customers with a pending severance but service off', 'EV time of use consumption and rate history', 'Account contact details for a mailing'] },
+  { k:'other',      label:'Other',                         priority:'medium',  pLabel:'Standard', target:'24 to 48 hours',        route:'Reporting desk, for triage',
+    about:'Anything that does not fit the types above. The desk reads it and routes it, so describe what you need in plain words.',
+    examples:['Access to a report or a dashboard', 'A question about where a number comes from', 'Not sure which type fits'] }
 ];
 var RT = {}; REQUEST_TYPES.forEach(function(t){ RT[t.k] = t; });
 /* Departments: one today. Others join this list as the portal grows to
    areas that do not have their own IT team. */
 var DEPARTMENTS = ['Customer Service Operations', 'Other (say which in the note)'];
+var DEPT_ABOUT = ['The Customer Service Operations team and its five units.',
+  'Another part of O&R. Say which one in the Status Note, so the desk can route it.'];
+/* What each system holds, for the intake form. */
+var SYS_ABOUT = {
+  'CCB':     'Billing and accounts: bills, payments, payment arrangements, severance and reconnection. Most account and billing questions start here.',
+  'CCB-CIC': 'Customer Care and Billing data that the CIC team works with. Choose it when the request belongs with CIC.',
+  'DBM':     'The dashboards and business metrics the business reads every day, and the data behind them.',
+  'CIMS':    'Customer information records, including the historical data used for audits and multi year pulls.',
+  'NYSERDA': 'Reporting for NYSERDA and the energy programs it funds.',
+  'Ad hoc':  'One off work that does not sit in a single system. Pick it when you are not sure, and say why in the note.'
+};
 var ATTACH_ACCEPT = '.png,.jpg,.jpeg,.gif,.pdf,.xlsx,.xls,.csv,.docx';
 var nkFiles = [];
 
-function slaHint(k){
+/* The fields the person has chosen on this form. A description appears only
+   once its field has been chosen, not for the values the form starts with. */
+var NK_CHOSEN = {};
+function typeHint(k){
   var t = RT[k];
-  if (!t) return '<span class="muted">Choose a type to see who picks it up and when.</span>';
-  return '<b>' + esc(t.target) + '</b> for a first response · ' + esc(t.route) +
-    (t.k === 'regulatory' ? ' · <span class="chip highest">Highest priority</span>' : '');
+  if (!t) return '';
+  return '<b>' + esc(t.label) + ':</b> ' + esc(t.about) +
+    (t.k === 'regulatory' ? ' <span class="chip highest">Highest priority</span>' : '');
+}
+/* The side panel: one block per choice made so far, read from the form. */
+function intakeGuide(){
+  var val = function(id){ var el = document.getElementById(id); return el ? el.value : ''; };
+  var block = function(kind, title, text, list){
+    return '<div class="nk-gi"><div class="lbl">' + kind + '</div><div class="nk-gt">' + esc(title) + '</div>' +
+      '<p class="small muted">' + esc(text) + '</p>' +
+      (list && list.length ? '<div class="nk-gx">Good for</div><ul class="nk-gl">' + list.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') + '</div>';
+  };
+  var ty = NK_CHOSEN.nkType && RT[val('nkType')], sys = NK_CHOSEN.nkSys && val('nkSys'),
+      dept = NK_CHOSEN.nkDept ? DEPARTMENTS.indexOf(val('nkDept')) : -1, fn = val('nkFn');
+  var out = (ty ? block('Request Type', ty.label, ty.about, ty.examples) : '') +
+    (SYSTEMS[sys] ? block('System', SYSTEMS[sys].label + ', ' + SYSTEMS[sys].full, SYS_ABOUT[sys] || '') : '') +
+    (!NK_CHOSEN.nkFn ? '' : FUNCS[fn] ? block('Business Area', FUNCS[fn].label, FUNCS[fn].scope + ' Led by ' + FUNCS[fn].leader + ', ' + FUNCS[fn].leaderTitle + '.') :
+      block('Business Area', 'Not Sure', 'That is fine. The desk places the request in one of the five Customer Service Operations units from what you write.')) +
+    (dept >= 0 ? block('Department', DEPARTMENTS[dept], DEPT_ABOUT[dept] || '') : '');
+  return out || '<p class="small muted nk-gempty">Choose a request type, a system or a business area and a short description of it appears here.</p>';
+}
+function paintIntakeGuide(){
+  var g = document.getElementById('nkGuide'), h = document.getElementById('nkSla'), ty = document.getElementById('nkType');
+  if (g) g.innerHTML = intakeGuide();
+  if (h && ty) h.innerHTML = typeHint(ty.value);
 }
 /* Files chosen in the picker (several at once) or dropped on the drop zone.
    Only the accepted types are kept, up to 32 MB each (the ptrl_file column),
@@ -5019,8 +5283,9 @@ function fileList(){
 
 function viewIntake(){
   if (S.ack) return intakeAck(S.ack);
+  NK_CHOSEN = {};   /* a freshly drawn form starts with nothing chosen */
   return '<div style="margin-bottom:16px"><h1>Intake Requests</h1>' +
-    '<p class="small muted">Tell us what you need. You will see when to expect a first response as soon as you raise it. ' +
+    '<p class="small muted">Tell us what you need. As you choose a type, a system and an area, the panel on the right explains each one. ' +
       (PH ? 'You will get a confirmation by email, and another each time it moves.' : 'Anything raised here stays in this browser session.') + '</p></div>' +
     '<div class="grid g32">' +
       '<section class="panel pad">' +
@@ -5034,7 +5299,7 @@ function viewIntake(){
             '<select class="field" id="nkDept">' + DEPARTMENTS.map(function(d, i){
               return '<option' + (i === 0 ? ' selected' : '') + '>' + esc(d) + '</option>'; }).join('') + '</select></div>' +
         '</div>' +
-        '<div class="nk-sla" id="nkSla">' + slaHint('') + '</div>' +
+        '<div class="nk-sla" id="nkSla">' + typeHint('') + '</div>' +
         '<div class="row gap-12 wrap" style="margin-top:12px">' +
           '<div style="flex:1;min-width:150px"><label class="lbl">System</label>' +
             '<select class="field" id="nkSys">' + SYS_KEYS.map(function(k){
@@ -5070,15 +5335,12 @@ function viewIntake(){
         '</div>' +
       '</section>' +
       '<section class="panel pad">' +
-        '<h3 style="margin-bottom:9px">Response Times</h3>' +
-        '<p class="small muted" style="margin-bottom:10px">When to expect a first response, by request type.</p>' +
-        '<table class="nk-sla-table"><tbody>' + REQUEST_TYPES.map(function(t){
-          return '<tr><td>' + esc(t.label) + '</td><td>' + esc(t.target) + '</td></tr>'; }).join('') + '</tbody></table>' +
-        '<div class="note brand" style="margin-top:12px">Placeholder targets. Response times per category are being agreed with Angel and Many. ' +
-          'Regulatory requests always go to the top of the queue, and officer and executive requests are picked up first after them.</div>' +
+        '<h3 style="margin-bottom:4px">About Your Request</h3>' +
+        '<p class="small muted" style="margin-bottom:4px">What each choice on the form means. It changes as you choose.</p>' +
+        '<div id="nkGuide">' + intakeGuide() + '</div>' +
         '<h3 style="margin:18px 0 9px">Next Steps</h3>' +
         '<div class="col gap-12">' +
-          [['Acknowledgement','You get a request number and the response target for its type straight away, so nothing disappears into an inbox.'],
+          [['Acknowledgement','You get a request number straight away, so nothing disappears into an inbox.'],
            ['Routing','The request type decides who picks it up: the reporting desk, the development team or the project team.'],
            ['Classification','The request is placed in one of the five Customer Service Operations units, so the demand it represents can be compared with the initiatives pointed at that unit.'],
            ['Evidence','When several requests describe the same friction, they are the case for funding an initiative rather than a set of separate reports.']].map(function(st, i){
@@ -5101,7 +5363,7 @@ function intakeAck(k){
       '<div class="nk-ack-grid">' +
         '<div class="tile"><div class="k">Request Type</div><div class="v" style="font-size:17px">' + esc(ty.label) + '</div>' +
           (ty.k === 'regulatory' ? '<div class="sub"><span class="chip highest">Highest priority</span></div>' : '<div class="sub">Priority: ' + esc(ty.pLabel) + '</div>') + '</div>' +
-        '<div class="tile"><div class="k">First Response</div><div class="v" style="font-size:17px">' + esc(ty.target) + '</div><div class="sub">Placeholder target</div></div>' +
+        '<div class="tile"><div class="k">System</div><div class="v" style="font-size:17px">' + esc(t ? t.sysDef.label : '') + '</div><div class="sub">' + esc(t ? t.sysDef.full : '') + '</div></div>' +
         '<div class="tile"><div class="k">Routed To</div><div class="v" style="font-size:17px">' + esc(ty.route) + '</div>' +
           '<div class="sub">' + (k.files ? k.files + ' attachment' + (k.files === 1 ? '' : 's') + ' included' : 'No attachments') + '</div></div>' +
       '</div>' +
@@ -6392,9 +6654,12 @@ function render(){
   decoratePageHead(main);
   syncSiteNav();
   renderDrawer();
+  /* The guide reads the form, so it is filled once the form is on the page. */
+  if (S.view === 'intake') paintIntakeGuide();
   if (S.view === 'intake' && pendingType && document.getElementById('nkType')){
     document.getElementById('nkType').value = pendingType;
-    document.getElementById('nkSla').innerHTML = slaHint(pendingType);
+    NK_CHOSEN.nkType = true;
+    paintIntakeGuide();
   }
   pendingType = null;
 }
@@ -6476,7 +6741,7 @@ document.addEventListener('click', function(e){
   }
   if ((el = e.target.closest('[data-alldone]'))){ S.bd.allDone = el.getAttribute('data-alldone') === '1'; render(); return; }
   if ((el = e.target.closest('[data-export]'))){ exportCsv(el.getAttribute('data-export')); return; }
-  if (e.target.closest('#qvclear')){ S.qv.q = ''; S.qv.col = 'all'; S.qv.sys = 'all'; S.qv.fn = 'all'; render(); return; }
+  if (e.target.closest('#qvclear')){ S.qv.q = ''; S.qv.col = 'all'; S.qv.st = 'all'; S.qv.who = 'all'; S.qv.req = 'all'; S.qv.sys = 'all'; S.qv.fn = 'all'; render(); return; }
   if (e.target.closest('#theme')){
     var root = document.documentElement;
     var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
@@ -6506,7 +6771,7 @@ document.addEventListener('input', function(e){
 
 document.addEventListener('change', function(e){
   var id = e.target.id, v = e.target.value, el;
-  if (id === 'nkType'){ document.getElementById('nkSla').innerHTML = slaHint(v); return; }
+  if (id === 'nkType' || id === 'nkSys' || id === 'nkFn' || id === 'nkDept'){ NK_CHOSEN[id] = true; paintIntakeGuide(); return; }
   if (id === 'nkFile'){
     addIntakeFiles(e.target.files);
     e.target.value = ''; return;
@@ -6525,6 +6790,9 @@ document.addEventListener('change', function(e){
   else if (id === 'bdas'){ S.bd.assignee = v; render(); }
   else if (id === 'bdgroup'){ S.bd.group = v; render(); }
   else if (id === 'qvcol'){ S.qv.col = v; S.qv.page = 1; render(); }
+  else if (id === 'qvst'){ S.qv.st = v; S.qv.page = 1; render(); }
+  else if (id === 'qvwho'){ S.qv.who = v; S.qv.page = 1; render(); }
+  else if (id === 'qvreq'){ S.qv.req = v; S.qv.page = 1; render(); }
   else if (id === 'qvsys'){ S.qv.sys = v; S.qv.page = 1; render(); }
   else if (id === 'libsys'){ S.lib.sys = v; render(); }
   else if (id === 'qvfn'){ S.qv.fn = v; S.qv.page = 1; render(); }

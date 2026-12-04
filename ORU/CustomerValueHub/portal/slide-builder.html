@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en" data-site-page="Slide Expert Builder">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slide Expert Builder | O&amp;R Innovation Hub</title>
+<!-- Slide Expert Builder: the Lab's report, opened as an editable deck on the
+     Orange & Rockland template. A working preview: text, colours, slide order
+     and notes can be changed, and the deck prints to PDF. Everything stays in
+     the browser. -->
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { font-family: Arial, Helvetica, sans-serif; color: #2A2A2A; background: #E6E6E6; overflow: hidden; }
+  button, select, input, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  .sb-top { height: 56px; display: flex; align-items: center; gap: 14px; padding: 0 16px; background: #E77613; color: #fff; }
+  .sb-top img { width: 32px; height: 32px; clip-path: inset(4%); }
+  .sb-top .nm { font-weight: 700; font-size: 17px; }
+  .sb-top .doc { font-size: 14px; opacity: .9; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sb-top .sp { flex: 1; }
+  .sb-tbtn { height: 36px; padding: 0 14px; border: 1px solid rgba(255,255,255,.7); background: transparent; color: #fff; font-size: 14px; font-weight: 700; }
+  .sb-tbtn:hover { background: rgba(255,255,255,.15); }
+  .sb-tbtn.solid { background: #fff; color: #2A2A2A; border-color: #fff; }
+  .sb-tbtn.solid:hover { background: #f4f4f4; }
+  .sb-tools { height: 48px; display: flex; align-items: center; gap: 4px; padding: 0 12px; background: #fff; border-bottom: 1px solid #cfcfcf; overflow-x: auto; }
+  .sb-tools .grp { display: flex; align-items: center; gap: 2px; padding: 0 8px; border-right: 1px solid #e3e3e3; }
+  .sb-tools .grp:last-child { border-right: 0; }
+  .sb-ib { min-width: 34px; height: 32px; padding: 0 8px; border: 1px solid transparent; background: none; font-size: 14px; }
+  .sb-ib:hover { background: #F1F1F1; border-color: #d9d9d9; }
+  .sb-ib[disabled] { opacity: .4; pointer-events: none; }
+  .sb-tools select { height: 32px; border: 1px solid #d9d9d9; background: #fff; padding: 0 6px; font-size: 14px; }
+  .sb-sw { width: 22px; height: 22px; border: 2px solid #fff; outline: 1px solid #bdbdbd; padding: 0; }
+  .sb-lbl { font-size: 12px; color: #555; margin-right: 4px; }
+  .sb-main { position: absolute; top: 104px; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 220px 1fr 280px; }
+  .sb-thumbs { overflow-y: auto; background: #F1F1F1; border-right: 1px solid #cfcfcf; padding: 12px 10px 40px; }
+  .sb-th { display: grid; grid-template-columns: 22px 1fr; gap: 6px; align-items: start; margin-bottom: 12px; cursor: pointer; }
+  .sb-th .n { font-size: 12px; text-align: right; padding-top: 2px; color: #555; }
+  .sb-th .box { width: 166px; height: 93.4px; overflow: hidden; background: #fff; border: 2px solid transparent; outline: 1px solid #cfcfcf; }
+  .sb-th.on .box { border-color: #E77613; outline-color: #E77613; }
+  .sb-th .box > .lr-deck { zoom: .1297; pointer-events: none; }
+  .sb-th .box .lr-slide { margin: 0; box-shadow: none; }
+  .sb-stage { overflow: auto; display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .sb-canvas { box-shadow: 0 16px 40px -18px rgba(0,0,0,.45); background: #fff; }
+  .sb-canvas .lr-slide { margin: 0; box-shadow: none; }
+  .sb-canvas [contenteditable=true]:focus { outline: none; }
+  .sb-canvas .lr-slide [data-sel] { outline: 2px solid #FF8E2C; outline-offset: 2px; }
+  .sb-side { overflow-y: auto; background: #fff; border-left: 1px solid #cfcfcf; padding: 18px 18px 40px; font-size: 14px; }
+  .sb-side h4 { margin: 0 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: #555; }
+  .sb-side section { padding-bottom: 18px; margin-bottom: 18px; border-bottom: 1px solid #ececec; }
+  .sb-side section:last-child { border-bottom: 0; }
+  .sb-side textarea { width: 100%; min-height: 120px; padding: 8px 10px; border: 1px solid #d9d9d9; resize: vertical; font-size: 14px; }
+  .sb-seg { display: flex; border: 1px solid #d9d9d9; }
+  .sb-seg button { flex: 1; height: 34px; border: 0; background: #fff; font-size: 13px; font-weight: 700; }
+  .sb-seg button.on { background: #2A2A2A; color: #fff; }
+  .sb-check { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+  .sb-check li { display: flex; gap: 8px; align-items: flex-start; line-height: 1.4; }
+  .sb-check li::before { content: ""; flex: none; width: 14px; height: 14px; margin-top: 2px; background: #00465A; }
+  .sb-check li.warn::before { background: #D5640E; }
+  .sb-kv { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; }
+  .sb-kv span { color: #555; }
+  .sb-kv b { text-align: right; }
+  .sb-note { font-size: 12.5px; color: #555; line-height: 1.5; margin: 8px 0 0; }
+  /* Start and loading screens */
+  .sb-cover { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: #E77613; color: #fff; }
+  .sb-cover[hidden] { display: none; }
+  .sb-start { width: min(620px, 92vw); text-align: left; }
+  .sb-start img { width: 72px; height: 72px; clip-path: inset(5%); }
+  .sb-start h1 { font-size: 44px; margin: 22px 0 6px; }
+  .sb-start .bar { display: block; width: 84px; height: 6px; background: #fff; margin: 18px 0; }
+  .sb-start p { font-size: 18px; line-height: 1.55; margin: 0 0 22px; }
+  .sb-drop { display: flex; flex-direction: column; gap: 6px; padding: 22px; border: 2px dashed rgba(255,255,255,.75); cursor: pointer; }
+  .sb-drop:hover, .sb-drop.over { background: rgba(255,255,255,.12); }
+  .sb-drop b { font-size: 18px; } .sb-drop span { font-size: 14px; opacity: .9; }
+  .sb-drop input { display: none; }
+  .sb-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  .sb-big { height: 46px; padding: 0 20px; border: 2px solid #fff; background: #fff; color: #2A2A2A; font-size: 15px; font-weight: 700; }
+  .sb-big.ghost { background: transparent; color: #fff; }
+  .sb-err { margin-top: 14px; padding: 10px 14px; background: #2A2A2A; font-size: 14px; }
+  .sb-err:empty { display: none; }
+  .sb-load { width: min(560px, 90vw); }
+  .sb-load h2 { font-size: 34px; margin: 0 0 6px; }
+  .sb-load .step { font-size: 18px; min-height: 26px; }
+  .sb-load .trk { height: 6px; background: rgba(255,255,255,.3); margin-top: 22px; }
+  .sb-load .trk i { display: block; height: 100%; width: 0; background: #fff; }
+  .sb-load ol { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 8px; font-size: 15px; }
+  .sb-load li { opacity: .45; display: flex; gap: 10px; align-items: center; }
+  .sb-load li::before { content: ""; width: 12px; height: 12px; border: 2px solid #fff; }
+  .sb-load li.now { opacity: 1; font-weight: 700; }
+  .sb-load li.done { opacity: .9; }
+  .sb-load li.done::before { background: #fff; }
+  /* Presenting */
+  .sb-show { position: fixed; inset: 0; z-index: 60; background: #000; display: grid; place-items: center; }
+  .sb-show[hidden] { display: none; }
+  .sb-show .lr-slide { margin: 0; box-shadow: none; }
+  .sb-show .hint { position: fixed; bottom: 12px; right: 16px; color: #999; font-size: 13px; }
+  .sb-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 70; background: #2A2A2A; color: #fff; padding: 10px 16px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .sb-toast.on { opacity: 1; }
+  @media (max-width: 1000px) { .sb-main { grid-template-columns: 150px 1fr; } .sb-side { display: none; } .sb-th .box { width: 110px; height: 62px; } .sb-th .box > .lr-deck { zoom: .0859; } }
+</style>
+</head>
+<body>
+  <header class="sb-top">
+    <img id="sbLogo" src="assets/images/oru/oru-logo.png" alt="">
+    <span class="nm">Slide Expert Builder</span>
+    <span class="doc" id="sbDoc"></span>
+    <span class="sp"></span>
+    <a class="sb-tbtn" href="lab.html" style="display:inline-flex;align-items:center;text-decoration:none">Back to Lab</a>
+    <button class="sb-tbtn" type="button" id="sbPresent">Present</button>
+    <button class="sb-tbtn" type="button" id="sbPptx">Open in PowerPoint</button>
+    <button class="sb-tbtn solid" type="button" id="sbPdf">Export PDF</button>
+  </header>
+
+  <div class="sb-tools" role="toolbar" aria-label="Slide tools">
+    <div class="grp">
+      <button class="sb-ib" data-cmd="undo" title="Undo">&#8630;</button>
+      <button class="sb-ib" data-cmd="redo" title="Redo">&#8631;</button>
+    </div>
+    <div class="grp">
+      <span class="sb-lbl">Arial</span>
+      <select id="sbSize" title="Font size">
+        <option value="">Size</option><option>16</option><option>18</option><option>20</option><option>24</option><option>28</option><option>32</option><option>40</option><option>44</option><option>56</option>
+      </select>
+      <button class="sb-ib" data-cmd="bold" title="Bold"><b>B</b></button>
+      <button class="sb-ib" data-cmd="italic" title="Italic"><i>I</i></button>
+      <button class="sb-ib" data-cmd="underline" title="Underline"><u>U</u></button>
+    </div>
+    <div class="grp" title="Text colour: Orange &amp; Rockland theme only">
+      <span class="sb-lbl">Color</span>
+      <button class="sb-sw" data-color="#2A2A2A" style="background:#2A2A2A" title="Dark Gray"></button>
+      <button class="sb-sw" data-color="#E77613" style="background:#E77613" title="Brand Orange"></button>
+      <button class="sb-sw" data-color="#FF8E2C" style="background:#FF8E2C" title="Energy Orange"></button>
+      <button class="sb-sw" data-color="#00465A" style="background:#00465A" title="Dark Purple"></button>
+      <button class="sb-sw" data-color="#502D6E" style="background:#502D6E" title="Teal"></button>
+      <button class="sb-sw" data-color="#FFFFFF" style="background:#FFFFFF" title="White"></button>
+    </div>
+    <div class="grp">
+      <button class="sb-ib" data-cmd="justifyLeft" title="Align left">&#8676;</button>
+      <button class="sb-ib" data-cmd="justifyCenter" title="Center">&#8596;</button>
+      <button class="sb-ib" data-cmd="insertUnorderedList" title="Bullets">&#8226;&#8226;</button>
+    </div>
+    <div class="grp">
+      <select id="sbAdd" title="New slide">
+        <option value="">+ New Slide</option>
+        <option value="chapter">Chapter Title (orange)</option>
+        <option value="content">Content (white)</option>
+        <option value="thanks">Thank You (orange)</option>
+      </select>
+      <button class="sb-ib" id="sbDup" title="Duplicate slide">Duplicate</button>
+      <button class="sb-ib" id="sbUp" title="Move up">&#9650;</button>
+      <button class="sb-ib" id="sbDown" title="Move down">&#9660;</button>
+      <button class="sb-ib" id="sbDel" title="Delete slide">Delete</button>
+    </div>
+  </div>
+
+  <main class="sb-main">
+    <nav class="sb-thumbs" id="sbThumbs" aria-label="Slides"></nav>
+    <div class="sb-stage" id="sbStage"><div class="sb-canvas" id="sbCanvas"></div></div>
+    <aside class="sb-side">
+      <section>
+        <h4>Slide</h4>
+        <div class="sb-kv"><span>Slide</span><b id="sbPos"></b><span>Layout</span><b id="sbLayout"></b></div>
+        <h4 style="margin-top:14px">Background</h4>
+        <div class="sb-seg" id="sbBg"><button data-bg="orange">Orange</button><button data-bg="white">White</button></div>
+        <p class="sb-note">The template uses orange for title and chapter slides and white for content.</p>
+      </section>
+      <section>
+        <h4>Speaker Notes</h4>
+        <textarea id="sbNotes" placeholder="Notes for this slide"></textarea>
+      </section>
+      <section>
+        <h4>Brand Check</h4>
+        <ul class="sb-check" id="sbCheck"></ul>
+      </section>
+      <section>
+        <h4>Deck</h4>
+        <div class="sb-kv" id="sbDeckInfo"></div>
+        <p class="sb-note">Preview of the Slide Expert Builder. Changes live in this browser tab until you export.</p>
+      </section>
+    </aside>
+  </main>
+
+  <!-- Start: when the Lab did not hand over a report. -->
+  <div class="sb-cover" id="sbStart" hidden>
+    <div class="sb-start">
+      <img src="assets/images/oru/oru-logo.png" alt="">
+      <h1>Slide Expert Builder</h1>
+      <span class="bar"></span>
+      <p>Turn an operations workbook into an Orange &amp; Rockland deck you can edit: cover, chapter slides, charts and findings, on the corporate template.</p>
+      <label class="sb-drop" id="sbDrop" for="sbFile"><b>Drop your Excel file here, or click to choose</b><span>The same workbook the Report Generator reads.</span><input type="file" id="sbFile" accept=".xlsx,.xls,.xlsm"></label>
+      <div class="sb-row">
+        <button class="sb-big" type="button" id="sbSample">Use Sample Data</button>
+        <a class="sb-big ghost" href="lab.html" style="display:inline-flex;align-items:center;text-decoration:none">Back to Lab</a>
+      </div>
+      <div class="sb-err" id="sbErr"></div>
+    </div>
+  </div>
+
+  <!-- Building the deck. -->
+  <div class="sb-cover" id="sbLoad" hidden>
+    <div class="sb-load">
+      <h2>Building your slides...</h2>
+      <div class="step" id="sbStep"></div>
+      <div class="trk"><i id="sbTrk"></i></div>
+      <ol id="sbSteps"></ol>
+    </div>
+  </div>
+
+  <div class="sb-show" id="sbShow" hidden><div id="sbShowIn"></div><span class="hint">Arrow keys to move · Esc to leave</span></div>
+  <div class="sb-toast" id="sbToast"></div>
+
+  <script src="assets/js/site-config.js"></script>
+  <script src="assets/js/xlsx.mini.min.js"></script>
+  <script src="assets/js/pptxgen.bundle.js"></script>
+  <script src="assets/js/lab-report.js"></script>
+  <script>
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    LabReport.ensureStyles(document);
+    $("sbShow").querySelector(".hint").textContent = "Arrow keys to move · Esc to leave";
+    var logo = $("sbLogo").src, slides = [], notes = [], cur = 0, docName = "", report = null;
+
+    function toast(t) { var e = $("sbToast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(function () { e.classList.remove("on"); }, 1800); }
+
+    /* ---- building ------------------------------------------------------- */
+    var STEPS = ["Reading the report", "Applying the Orange & Rockland template", "Laying out the slides", "Drawing the charts",
+                 "Checking brand rules: Arial and theme colours", "Writing speaker notes", "Opening the editor"];
+    function build(html, name) {
+      $("sbStart").hidden = true; $("sbLoad").hidden = false;
+      $("sbSteps").innerHTML = STEPS.map(function (s) { return "<li>" + s + "</li>"; }).join("");
+      var items = $("sbSteps").children, t0 = Date.now(), DUR = 7000;
+      (function tick() {
+        var p = Math.min(1, (Date.now() - t0) / DUR), k = Math.min(STEPS.length - 1, Math.floor(p * STEPS.length));
+        $("sbTrk").style.width = Math.round(p * 100) + "%";
+        $("sbStep").textContent = STEPS[k] + "...";
+        for (var i = 0; i < items.length; i++) items[i].className = i < k ? "done" : i === k ? "now" : "";
+        if (p < 1) return requestAnimationFrame(tick);
+        open(html, name); $("sbLoad").hidden = true;
+      })();
+    }
+    function open(html, name) {
+      var tmp = document.createElement("div"); tmp.innerHTML = html;
+      slides = [].slice.call(tmp.querySelectorAll(".lr-slide")).map(function (s) { return s.outerHTML; });
+      notes = slides.map(function (s) { return autoNote(s); });
+      docName = name; $("sbDoc").textContent = name;
+      cur = 0; renumber(); paintThumbs(); show(0); deckInfo();
+    }
+    /* A first draft of the notes, from the slide's own title. */
+    function autoNote(html) {
+      var d = document.createElement("div"); d.innerHTML = html;
+      var t = d.querySelector(".lr-t1, h1, h2"); t = t ? t.textContent.trim() : "";
+      return t ? "Walk through " + t.toLowerCase() + "." : "";
+    }
+    function fromWorkbook(wb, name) {
+      try {
+        var R = LabReport.analyse(LabReport.parseWorkbook(XLSX, wb)); report = R;
+        var by = ""; try { by = localStorage.getItem("lab.preparedBy") || ""; } catch (e) {}
+        build(LabReport.renderSlides(R, { fileName: name, preparedBy: by, logo: logo }), name);
+      } catch (err) { $("sbErr").textContent = err.message || "That file could not be read."; }
+    }
+
+    /* ---- editor --------------------------------------------------------- */
+    function canvasSlide() { return $("sbCanvas").querySelector(".lr-slide"); }
+    function save() { var s = canvasSlide(); if (s) { s.removeAttribute("contenteditable"); slides[cur] = s.outerHTML; s.setAttribute("contenteditable", "true"); } notes[cur] = $("sbNotes").value; }
+    function fit() {
+      var st = $("sbStage"), z = Math.min((st.clientWidth - 48) / 1280, (st.clientHeight - 48) / 720);
+      $("sbCanvas").style.zoom = Math.max(.2, z);
+    }
+    function show(i) {
+      if (canvasSlide()) save();
+      cur = Math.max(0, Math.min(slides.length - 1, i));
+      $("sbCanvas").innerHTML = '<div class="lr-deck">' + slides[cur] + "</div>";
+      var s = canvasSlide(); s.setAttribute("contenteditable", "true"); s.setAttribute("spellcheck", "false");
+      $("sbNotes").value = notes[cur] || "";
+      [].forEach.call($("sbThumbs").children, function (t, k) { t.classList.toggle("on", k === cur); });
+      var th = $("sbThumbs").children[cur]; if (th) th.scrollIntoView({ block: "nearest" });
+      var orange = s.classList.contains("lr-orange");
+      $("sbPos").textContent = (cur + 1) + " of " + slides.length;
+      $("sbLayout").textContent = s.querySelector(".lr-cover") ? "Opening" : s.querySelector(".lr-title") ? "Title" : s.querySelector(".lr-ch") ? "Chapter Title" : s.querySelector(".lr-thanks") ? "Thank You" : "Content";
+      [].forEach.call($("sbBg").children, function (b) { b.classList.toggle("on", (b.getAttribute("data-bg") === "orange") === orange); });
+      brandCheck(s, orange); fit();
+    }
+    function paintThumbs() {
+      $("sbThumbs").innerHTML = slides.map(function (s, i) {
+        return '<div class="sb-th' + (i === cur ? " on" : "") + '" data-i="' + i + '"><span class="n">' + (i + 1) + '</span><div class="box"><div class="lr-deck">' + s + "</div></div></div>";
+      }).join("");
+    }
+    function refreshThumb() { var t = $("sbThumbs").children[cur]; if (t) t.querySelector(".box").innerHTML = '<div class="lr-deck">' + slides[cur] + "</div>"; }
+    function renumber() {
+      slides = slides.map(function (h, i) { return h.replace(/(<span class="lr-pg">)\d+(<\/span>)/, "$1" + (i + 1) + "$2"); });
+    }
+    function deckInfo() {
+      var orange = slides.filter(function (h) { return /lr-orange/.test(h); }).length;
+      $("sbDeckInfo").innerHTML = "<span>Slides</span><b>" + slides.length + "</b><span>Title and chapter</span><b>" + orange + "</b><span>Content</span><b>" + (slides.length - orange) + "</b><span>Size</span><b>16:9</b>";
+    }
+    var THEME = ["#2a2a2a", "#e77613", "#ff8e2c", "#00465a", "#502d6e", "#6a0da0", "#d5640e", "#ffffff", "#e6e6e6", "#f1f1f1"];
+    function brandCheck(s, orange) {
+      var off = 0, fonts = 0;
+      [].forEach.call(s.querySelectorAll("[style*='color']"), function (e) {
+        var m = (e.getAttribute("style") || "").match(/(?:^|;)\s*color\s*:\s*(#[0-9a-f]{6})/i);
+        if (m && THEME.indexOf(m[1].toLowerCase()) < 0) off++;
+      });
+      [].forEach.call(s.querySelectorAll("font[face], [style*='font-family']"), function () { fonts++; });
+      var title = s.querySelector(".lr-t1, h1, h2, .lr-cvname");
+      $("sbCheck").innerHTML = [
+        [fonts === 0, fonts ? fonts + " text runs use another font" : "Arial only"],
+        [off === 0, off ? off + " colours outside the theme" : "Theme colours only"],
+        [true, orange ? "White text on orange" : "Dark Gray text on white"],
+        [!!(title && title.textContent.trim()), title && title.textContent.trim() ? "Slide has a title" : "Add a title to this slide"],
+        [/lr-ft/.test(s.innerHTML) || orange, orange ? "No footer on title slides" : "Footer with logo, INTERNAL and page number"]
+      ].map(function (c) { return '<li class="' + (c[0] ? "" : "warn") + '">' + c[1] + "</li>"; }).join("");
+    }
+    function blank(kind) {
+      var eb = (slides[2] || "").match(/<div class="lr-eb">([\s\S]*?)<\/div>/), ebt = eb ? eb[1] : "";
+      if (kind === "chapter") return '<section class="lr-slide lr-orange"><div class="lr-ch"><div class="lr-chn">00</div><h2>Chapter Title</h2><span class="lr-wbar"></span><p>A line that introduces the chapter</p></div></section>';
+      if (kind === "thanks") return '<section class="lr-slide lr-orange"><div class="lr-thanks"><h2>Thank You</h2><p>Questions and next steps</p></div></section>';
+      return '<section class="lr-slide"><div class="lr-eb">' + ebt + '</div><h2 class="lr-t1">Slide Title</h2><span class="lr-bar"></span><div class="lr-body"><ul class="lr-find"><li>First point</li><li>Second point</li><li>Third point</li></ul></div>' +
+        '<footer class="lr-ft"><span class="lr-ftl"><img class="lr-ftlogo" src="' + logo + '" alt=""><b>Orange &amp; Rockland</b></span><span class="lr-int">INTERNAL</span><span class="lr-pg">0</span></footer></section>';
+    }
+    function restructure(nextCur) { renumber(); paintThumbs(); cur = nextCur; $("sbCanvas").innerHTML = ""; show(cur); deckInfo(); }
+
+    $("sbThumbs").addEventListener("click", function (e) { var t = e.target.closest(".sb-th"); if (t) { save(); refreshThumb(); show(+t.getAttribute("data-i")); } });
+    $("sbCanvas").addEventListener("input", function () { save(); clearTimeout(this.h); this.h = setTimeout(refreshThumb, 250); });
+    $("sbNotes").addEventListener("input", function () { notes[cur] = this.value; });
+    document.querySelectorAll("[data-cmd]").forEach(function (b) { b.addEventListener("mousedown", function (e) { e.preventDefault(); document.execCommand(b.getAttribute("data-cmd")); save(); refreshThumb(); }); });
+    document.querySelectorAll("[data-color]").forEach(function (b) { b.addEventListener("mousedown", function (e) { e.preventDefault(); document.execCommand("styleWithCSS", false, true); document.execCommand("foreColor", false, b.getAttribute("data-color")); save(); refreshThumb(); }); });
+    $("sbSize").addEventListener("change", function () {
+      var px = this.value; this.value = ""; if (!px) return;
+      var sel = window.getSelection(); if (!sel.rangeCount || sel.isCollapsed) { toast("Select some text first"); return; }
+      var span = document.createElement("span"); span.style.fontSize = px + "px";
+      try { sel.getRangeAt(0).surroundContents(span); } catch (e) { span.appendChild(sel.getRangeAt(0).extractContents()); sel.getRangeAt(0).insertNode(span); }
+      save(); refreshThumb();
+    });
+    $("sbBg").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-bg]"); if (!b) return;
+      var s = canvasSlide(), orange = b.getAttribute("data-bg") === "orange";
+      s.classList.toggle("lr-orange", orange); save(); refreshThumb(); show(cur);
+    });
+    $("sbAdd").addEventListener("change", function () { var k = this.value; this.value = ""; if (!k) return; save(); slides.splice(cur + 1, 0, blank(k)); notes.splice(cur + 1, 0, ""); restructure(cur + 1); toast("Slide added"); });
+    $("sbDup").addEventListener("click", function () { save(); slides.splice(cur + 1, 0, slides[cur]); notes.splice(cur + 1, 0, notes[cur]); restructure(cur + 1); toast("Slide duplicated"); });
+    $("sbDel").addEventListener("click", function () { if (slides.length < 2) return; save(); slides.splice(cur, 1); notes.splice(cur, 1); restructure(Math.min(cur, slides.length - 1)); toast("Slide deleted"); });
+    function move(d) { var j = cur + d; if (j < 0 || j >= slides.length) return; save(); var t = slides[cur]; slides[cur] = slides[j]; slides[j] = t; t = notes[cur]; notes[cur] = notes[j]; notes[j] = t; restructure(j); }
+    $("sbUp").addEventListener("click", function () { move(-1); });
+    $("sbDown").addEventListener("click", function () { move(1); });
+    window.addEventListener("resize", fit);
+
+    /* ---- present and export ---------------------------------------------- */
+    var showAt = 0;
+    function paintShow() {
+      var z = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      $("sbShowIn").innerHTML = '<div class="lr-deck" style="zoom:' + z + '">' + slides[showAt] + "</div>";
+    }
+    $("sbPresent").addEventListener("click", function () {
+      save(); showAt = cur; $("sbShow").hidden = false; paintShow();
+      if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function () {});
+    });
+    function leaveShow() { $("sbShow").hidden = true; if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {}); }
+    document.addEventListener("keydown", function (e) {
+      if ($("sbShow").hidden) return;
+      if (e.key === "Escape") leaveShow();
+      else if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") { showAt = Math.min(slides.length - 1, showAt + 1); paintShow(); }
+      else if (e.key === "ArrowLeft" || e.key === "PageUp") { showAt = Math.max(0, showAt - 1); paintShow(); }
+    });
+    $("sbShow").addEventListener("click", function () { if (showAt < slides.length - 1) { showAt++; paintShow(); } else leaveShow(); });
+    window.addEventListener("resize", function () { if (!$("sbShow").hidden) paintShow(); });
+
+    /* PowerPoint: the report as a native .pptx on the O&R template, built from
+       the report's data, with this deck's speaker notes. */
+    $("sbPptx").addEventListener("click", function () {
+      if (!report || !window.PptxGenJS) { toast("PowerPoint export needs the workbook: open the builder from the Lab"); return; }
+      save();
+      var by = ""; try { by = localStorage.getItem("lab.preparedBy") || ""; } catch (e) {}
+      var P = LabReport.buildPptx(PptxGenJS, report, { fileName: docName, preparedBy: by, logo: logo });
+      toast("Building the PowerPoint file...");
+      P.writeFile({ fileName: LabReport.pptxName(report) }).then(function () { toast("Saved. Open it from your downloads to keep editing in PowerPoint"); },
+        function () { toast("The PowerPoint file could not be saved here"); });
+    });
+    $("sbPdf").addEventListener("click", function () {
+      save();
+      var f = document.createElement("iframe"); f.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0";
+      document.body.appendChild(f);
+      var d = f.contentWindow.document;
+      d.open(); d.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>' + (docName || "Slides").replace(/</g, "&lt;") + "</title><style>" + LabReport.CSS +
+        '</style></head><body style="margin:0"><div class="lr-deck">' + slides.join("").replace(/ contenteditable="true"/g, "") + "</div></body></html>"); d.close();
+      setTimeout(function () { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) { toast("Printing is not available here"); } setTimeout(function () { f.remove(); }, 1500); }, 300);
+    });
+
+    /* ---- start ------------------------------------------------------------- */
+    $("sbFile").addEventListener("change", function () {
+      var file = this.files[0]; this.value = ""; if (!file) return;
+      var fr = new FileReader();
+      fr.onload = function () { try { fromWorkbook(XLSX.read(new Uint8Array(fr.result), { type: "array" }), file.name); } catch (e) { $("sbErr").textContent = file.name + " could not be opened as an Excel workbook."; } };
+      fr.readAsArrayBuffer(file);
+    });
+    var drop = $("sbDrop");
+    ["dragenter", "dragover"].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add("over"); }); });
+    ["dragleave", "drop"].forEach(function (ev) { drop.addEventListener(ev, function () { drop.classList.remove("over"); }); });
+    drop.addEventListener("drop", function (e) { e.preventDefault(); var f = e.dataTransfer.files[0]; if (f) { $("sbFile").files = e.dataTransfer.files; $("sbFile").dispatchEvent(new Event("change")); } });
+    $("sbSample").addEventListener("click", function () { fromWorkbook(LabReport.makeSample(XLSX), "Sample data (November 2026)"); });
+
+    /* The Lab hands over the report it just made; otherwise ask for a file. */
+    var handed = null;
+    try { handed = JSON.parse(sessionStorage.getItem("lab.deck") || "null"); sessionStorage.removeItem("lab.deck"); } catch (e) {}
+    if (handed && handed.html) {
+      if (handed.wb) { try { report = LabReport.analyse(LabReport.parseWorkbook(XLSX, XLSX.read(handed.wb, { type: "base64" }))); } catch (e) {} }
+      build(handed.html, handed.name || "Report");
+    }
+    else $("sbStart").hidden = false;
+  })();
+  </script>
+</body>
+</html>
