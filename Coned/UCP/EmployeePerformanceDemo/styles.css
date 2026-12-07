@@ -275,3 +275,12 @@ tr:hover td{background:var(--bg)}
 .header-action-btn:hover{background:#6D28D9;border-color:#5B21B6;transform:translateY(-1px);box-shadow:0 4px 12px rgba(124,58,237,.45);color:#fff}
 .header-action-btn:active{transform:translateY(0);box-shadow:0 1px 3px rgba(124,58,237,.35)}
 @media (max-width:768px){.header-action-btn{padding:7px 12px;font-size:11.5px}}
+/* Phones: the title and the button share one row, so the button text may wrap
+   to two lines instead of running off the right edge. */
+@media (max-width:480px){
+  .header{padding:12px 14px;gap:10px}
+  .header-left{min-width:0}
+  .header h1{font-size:16px;gap:8px}
+  .header h1 svg{width:26px;height:26px}
+  .header-action-btn{white-space:normal;text-align:center;line-height:1.25;padding:6px 10px;flex-shrink:1;max-width:136px}
+}
