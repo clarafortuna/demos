@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Employee Performance (Demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="vacation.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<div class="demo-strip">
+  <span class="demo-tag">DEMO</span>
+  <span>Fictional people and numbers. Nothing is saved: changes live in this browser tab only and reset on reload.</span>
+  <span class="spacer"></span>
+  <label for="roleSelect">Viewing as</label>
+  <select id="roleSelect"></select>
+  <button type="button" id="resetBtn" title="Restore the starting demo data">Reset demo</button>
+</div>
+
+<div class="header">
+  <div class="header-left">
+    <h1>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" fill="#fff" fill-opacity=".16"/><rect x="8" y="17" width="4" height="8" rx="1.5" fill="#fff"/><rect x="14" y="12" width="4" height="13" rx="1.5" fill="#fff"/><rect x="20" y="7" width="4" height="18" rx="1.5" fill="#fff"/></svg>
+      Employee Performance
+    </h1>
+  </div>
+  <button type="button" class="header-action-btn" id="leaveBtn">Employee Leave Request</button>
+  <div class="header-user" id="headerUser"></div>
+</div>
+<div class="tabs" id="tabs"></div>
+
+<main id="view"></main>
+
+<div class="modal-overlay" id="modal" role="dialog" aria-modal="true">
+  <div class="modal" id="modalBox"></div>
+</div>
+<div class="toast-host" id="toasts"></div>
+
+<script src="data.js"></script>
+<script src="leave.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
