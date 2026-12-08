@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Sign in | O&amp;R Innovation Hub</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #2A2A2A;
+      color: #2A2A2A;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .card {
+      background: #fff;
+      width: 100%;
+      max-width: 420px;
+      border-top: 6px solid #E77613;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+    }
+    .card-body { padding: 36px 32px 28px; }
+    .logo { height: 44px; display: block; margin-bottom: 24px; }
+    h1 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+    .sub { font-size: 14px; color: #666; margin-bottom: 24px; }
+    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      font: inherit;
+      font-size: 15px;
+      border: 2px solid #E6E6E6;
+      outline: none;
+    }
+    input:focus { border-color: #E77613; }
+    button {
+      width: 100%;
+      margin-top: 16px;
+      padding: 13px;
+      background: #E77613;
+      color: #fff;
+      border: 0;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover { background: #D5640E; }
+    .error { display: none; color: #B42318; font-size: 13px; margin-top: 12px; }
+    .error.show { display: block; }
+    .foot {
+      background: #E6E6E6;
+      padding: 10px 32px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      color: #6FA8DC;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="card-body">
+      <img class="logo" src="assets/images/oru/oru-logo.png" alt="Orange and Rockland">
+      <h1>O&amp;R Innovation Hub</h1>
+      <p class="sub">This demo is private. Enter the password to continue.</p>
+      <form id="f">
+        <label for="pw">Password</label>
+        <input type="password" id="pw" autocomplete="current-password" autofocus>
+        <button type="submit">Sign in</button>
+        <p class="error" id="err">Incorrect password. Please try again.</p>
+      </form>
+    </div>
+    <div class="foot">INTERNAL</div>
+  </div>
+  <script>
+    var KEY = 'oruhub.auth';
+    var HASH = '1cbc819b29097f16507337766b9d4f1495a5731901086fdf94f60da6e9b76b10';
+    function next() {
+      var n = new URLSearchParams(location.search).get('next') || 'index.html';
+      return /^[\w.-]+\.html([?#].*)?$/.test(n) ? n : 'index.html';
+    }
+    function sha256(s) {
+      return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(function (b) {
+        return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+      });
+    }
+    try { if (localStorage.getItem(KEY) === HASH) location.replace(next()); } catch (e) {}
+    document.getElementById('f').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var pw = document.getElementById('pw');
+      sha256(pw.value).then(function (h) {
+        if (h === HASH) {
+          try { localStorage.setItem(KEY, h); } catch (e) {}
+          location.replace(next());
+        } else {
+          document.getElementById('err').classList.add('show');
+          pw.value = '';
+          pw.focus();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
