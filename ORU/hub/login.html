@@ -90,13 +90,15 @@
         return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
       });
     }
-    try { if (localStorage.getItem(KEY) === HASH) location.replace(next()); } catch (e) {}
+    // A sign-in is kept for one week: the stored value is the hash and the time it was entered.
+    var WEEK = 6048e5;
+    try { var v = (localStorage.getItem(KEY) || '').split('|'); if (v[0] === HASH && Date.now() - (+v[1] || 0) < WEEK) location.replace(next()); } catch (e) {}
     document.getElementById('f').addEventListener('submit', function (e) {
       e.preventDefault();
       var pw = document.getElementById('pw');
       sha256(pw.value).then(function (h) {
         if (h === HASH) {
-          try { localStorage.setItem(KEY, h); } catch (e) {}
+          try { localStorage.setItem(KEY, h + '|' + Date.now()); } catch (e) {}
           location.replace(next());
         } else {
           document.getElementById('err').classList.add('show');
