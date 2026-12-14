@@ -232,10 +232,10 @@
                 </div>
               </div>
 
-              <!-- Welcome video: a short, clickable tour of the portal (welcome-video.html),
-                   over the right side of the hero photo; below it on small screens. -->
+              <!-- Welcome video: a short intro to the hub, over the right side of
+                   the hero photo; below it on small screens. -->
               <div class="oru-hero-video" id="welcome">
-                <iframe id="oruWelcomeVideo" src="welcome-video.html" title="Welcome tour of the portal" scrolling="no"></iframe>
+                <video id="oruWelcomeVideo" src="assets/video/or-innovation-hub-intro.mp4" controls playsinline preload="metadata" title="Welcome to the O&amp;R Innovation Hub"></video>
               </div>
             </div>
           </section>
@@ -1019,22 +1019,6 @@
         }
       })();
 
-      // The welcome video reports its height on resize, so the frame fits it at
-      // any width. Its first report can come before this runs, so the height is
-      // also read once the frame has loaded.
-      (function () {
-        var frame = document.getElementById("oruWelcomeVideo");
-        if (!frame) return;
-        var fit = function (h) { if (h) frame.style.height = Math.ceil(h) + "px"; };
-        window.addEventListener("message", function (e) {
-          if (e.source === frame.contentWindow && e.data && e.data.type === "oru-welcome-height") fit(e.data.height);
-        });
-        var measure = function () {
-          try { fit(frame.contentDocument.body.scrollHeight); } catch (err) { /* cross-origin: rely on messages */ }
-        };
-        frame.addEventListener("load", measure);
-        try { if (frame.contentDocument && frame.contentDocument.readyState === "complete") measure(); } catch (err) {}
-      })();
     </script>
   </body>
 </html>
