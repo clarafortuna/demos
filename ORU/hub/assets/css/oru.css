@@ -595,6 +595,8 @@ html.oru-modal-open { overflow: hidden; }
 .oru-train-card:hover .oru-train-go { color: var(--primary-color); gap: 12px; }
 .oru-train-card.is-ps:hover .oru-train-go { color: #e0145f; }
 @media (min-width: 1200px) { .oru-train-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .oru-train-card { padding: 32px 26px 28px; } .oru-train-card h3 { font-size: 24px; line-height: 30px; } }
+/* Three cards on wide screens: one row, full width. */
+@media (min-width: 1200px) { .oru-train-grid.is-three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 992px) and (max-width: 1199.98px) { .oru-train-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 991.98px) { .oru-train-grid { grid-template-columns: minmax(0, 1fr); } .oru-train-card { min-height: 0; } }
 /* AI Training cards: the icons keep their hover colours all the time. */
@@ -711,3 +713,250 @@ html.oru-modal-open { overflow: hidden; }
 @media (max-width: 1100px) { .oru-ik-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 575px) { .oru-ik-steps { grid-template-columns: 1fr; } }
 .oru-ik-steps-sec { padding-bottom: 80px; }
+
+/*============================================================================================
+  ORURCT1-86 — one centred banner across the site.
+
+  Initiatives already centres its banner: .oru-neural-hero is a grid with
+  place-items:center. The Training and Lab banners use the template's
+  .oru-page-head, which is left aligned, so the two pages read as different
+  products. These rules bring .oru-page-head to the same centred direction.
+
+  They sit at the end of the sheet on purpose: .oru-page-head is redefined in
+  five earlier blocks, so anything written beside one of those would be
+  overridden by the next. Centring is the whole change; the type scale and
+  spacing those banners also disagree on are ORURCT1-87.
+==============================================================================================*/
+.oru-page-head .breadcrumb-content { text-align: center; }
+/* The subtitle is capped at 520px, so without auto margins it stays pinned left. */
+.oru-page-head .oru-page-sub { margin-left: auto; margin-right: auto; }
+/* The eyebrow carries a .left modifier from the template. */
+.oru-page-head .oru-eyebrow.left { text-align: center; display: block; }
+/* The crumb list. An earlier block in this sheet sets text-align:left on the
+   same selector, and the list is display:block, so justify-content alone does
+   nothing: the alignment has to be text-align, and this block comes last. */
+.oru-page-head .bredcrumb-menu.style2 { text-align: center; justify-content: center; }
+
+/*============================================================================================
+  ORURCT1-70 — no single word on a heading's or paragraph's last line.
+
+  Done with the browser's own line breaker rather than by hand-tuning each
+  string, so it keeps working when the copy changes:
+    balance — spreads a heading's words evenly over its lines, so the last one
+              is never left alone. Chromium applies it up to 6 lines, which
+              every heading here is well inside.
+    pretty  — leaves the last line of a paragraph with company, at the cost of
+              a little more work per reflow.
+  Both degrade to normal wrapping where unsupported, so nothing breaks.
+==============================================================================================*/
+h1, h2, h3, h4, h5,
+.title, .sm-title, .section-head .title, .oru-eyebrow { text-wrap: balance; }
+p, .text, .oru-page-sub { text-wrap: pretty; }
+
+/*============================================================================================
+  ORURCT1-75 — the two Our Story photographs end on the same line.
+
+  Their containers already align: the grid stretches both columns to the same
+  height. What did not line up was the left photograph itself, which stopped
+  287px short of the right one because the image kept its intrinsic height
+  while its cell was stretched. Filling the cell and cropping to cover closes
+  that gap. Centred, so the operator stays in frame.
+
+  Only above 992px, where the two columns exist; below it the grid is a single
+  column and each photograph should keep its natural height.
+==============================================================================================*/
+@media only screen and (min-width: 992px) {
+  .about-inner .about-img-block { height: 100%; }
+  .about-inner .about-img-block img { height: 100%; object-fit: cover; object-position: center; }
+}
+
+/*============================================================================================
+  ORURCT1-88 — one banner treatment, edge to edge.
+
+  The neural banner now runs on Initiatives, Intake Requests, Training and Lab.
+  It used to sit inside the page container as a rounded card, so it stopped
+  short of both edges. These rules let it span the viewport: the container
+  around it gives up its width cap and side padding, and the hero drops the
+  radius that only made sense while it was a card.
+
+  Scoped to .oru-neural-wrap, so every other .container on the page keeps its
+  normal width.
+==============================================================================================*/
+.oru-neural-wrap > .container { max-width: none; width: 100%; padding-left: 0; padding-right: 0; }
+.oru-neural-hero { border-radius: 0; }
+@media (max-width: 720px) { .oru-neural-hero { border-radius: 0; } }
+
+/* ORURCT1-45 — a story block with more than one paragraph.
+   .oru-story-block p sets margin:0, which was fine while every block held a
+   single paragraph; the AI Certification story is the first with two, and they
+   ran together. Only consecutive paragraphs are spaced, so no existing block
+   moves. */
+.oru-story-block p + p { margin-top: 14px; }
+
+/* The loading screen showed the template's own favicon.svg in the middle of
+   the spinner. It is the O&R mark now. Only the image is overridden: the
+   original rule sets the size, position and centring after its shorthand, so
+   those still apply, and the 388x388 mark sits square in the 50px slot. */
+.preloader .animation-preloader::after {
+  background-image: url(../images/oru/oru-logo.png);
+  /* The mark is a solid orange square that runs to its own edges, so inside
+     the round spinner it read as a box in a ring. The radius clips it to a
+     disc; the white glyph sits well inside the inscribed circle, so nothing
+     of the mark itself is cut. */
+  border-radius: 50%;
+}
+
+/* ORURCT1-45 — photo deck in a story's media slot, in place of the dashed
+   placeholder. The slides are deliberately narrower than the track, so the
+   next one always shows at the edge: that sliver is what tells you it
+   scrolls, with no arrows or dots to maintain. Scroll snapping makes it
+   settle on a photo rather than anywhere. */
+.oru-media-deck { display: flex; flex-direction: column; gap: 8px; min-height: 190px; }
+.oru-deck-track {
+  display: flex; gap: 10px;
+  overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  padding-bottom: 6px;
+  scrollbar-width: thin; scrollbar-color: #d8cec7 transparent;
+}
+.oru-deck-track:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 3px; border-radius: 12px; }
+.oru-deck-track::-webkit-scrollbar { height: 6px; }
+.oru-deck-track::-webkit-scrollbar-thumb { background: #d8cec7; border-radius: 3px; }
+.oru-deck-track::-webkit-scrollbar-track { background: transparent; }
+/* 86% + the gap leaves roughly an eighth of the next photo showing */
+.oru-deck-slide { flex: 0 0 86%; scroll-snap-align: start; margin: 0; }
+.oru-deck-slide img {
+  display: block; width: 100%; height: auto; aspect-ratio: 3 / 2;
+  object-fit: cover; border-radius: 12px; background: #efeae7;
+}
+.oru-deck-cap { margin: 0; font-size: 13px; line-height: 20px; color: var(--paragraph-color); }
+.oru-deck-cap span { color: var(--primary-color); font-weight: 600; }
+/* On a narrow screen the peek has to stay, so the slide only gives up a little */
+@media (max-width: 575px) { .oru-deck-slide { flex: 0 0 90%; } }
+
+/* Arrows over the photo deck. They sit on the stage, not the deck, so the
+   caption below is not part of what they centre on; the 3px lift accounts
+   for the track's scrollbar gutter. Disabled at either end rather than
+   wrapping around, so the reader can tell where the run of photos stops. */
+.oru-deck-stage { position: relative; }
+.oru-deck-nav {
+  position: absolute; top: calc(50% - 3px); transform: translateY(-50%);
+  display: grid; place-items: center;
+  width: 38px; height: 38px; padding: 0;
+  border: 0; border-radius: 50%;
+  background: rgba(255, 255, 255, .94); color: var(--title-color);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .18);
+  font-size: 15px; line-height: 0; cursor: pointer;
+  transition: opacity .2s ease, visibility .2s ease, background .2s ease, color .2s ease;
+}
+.oru-deck-prev { left: 10px; }
+.oru-deck-next { right: 10px; }
+.oru-deck-nav i { line-height: 0; }
+.oru-deck-nav:hover { background: var(--primary-color); color: #fff; }
+.oru-deck-nav:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
+.oru-deck-nav:disabled { opacity: 0; visibility: hidden; pointer-events: none; }
+@media (max-width: 575px) { .oru-deck-nav { width: 32px; height: 32px; font-size: 13px; } }
+
+/* The story pop-up was 920px, which left the three columns inside it
+   squeezed into narrow ribbons of text on a normal desktop. The grid, the
+   stat tiles and the photo deck all read better with the room. */
+.oru-modal-card { width: min(1440px, 100%); }
+
+/* Copy link sits in the pop-up's footer next to the other two actions, so
+   it is built as a button but has to read as the link beside it. */
+button.oru-modal-link {
+  padding: 0; border: 0; background: none; font-family: inherit; cursor: pointer;
+  transition: color .2s ease;
+}
+button.oru-modal-link.ok { color: var(--primary-color); text-decoration-color: transparent; }
+
+/* ===========================================================================
+   Hero: photo left, video right, orange band under the video.
+
+   It used to be one full-width photo with the video floating over its top
+   right corner and the band stretched across the bottom, so the band lined up
+   with nothing. Now the block is a grid: the video sets the height (16/9 at
+   its column width), the photo is cropped to match it, and the band sits in
+   the video's column on the row below, the same width and flush against it.
+
+   The video keeps its own proportions and is never cropped: it is the
+   content. The photo is the one that gives, which is what object-fit does
+   here, and it re-crops itself at every width instead of being cut once.
+   =========================================================================== */
+@media (min-width: 992px) {
+  .oru-hero-image {
+    display: grid;
+    /* the video leads; the photo takes what is left */
+    grid-template-columns: minmax(0, 1fr) minmax(0, 54%);
+    grid-template-areas:
+      "foto  video"
+      "foto  banda";
+    align-items: stretch;
+  }
+
+  /* --- the photo, cropped to the video's height --- */
+  .oru-hero-image .hero-img {
+    grid-area: foto;
+    height: 100%;
+    margin: 0;
+    border-radius: 0;
+  }
+  .oru-hero-image .hero-img.oru-zoom { border-radius: 0; }
+  .oru-hero-image .hero-img img {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    /* the fixed 1890/900 would stop it matching the video */
+    aspect-ratio: auto;
+    object-fit: cover;
+    /* now that the photo spans both rows the crop is almost square, and
+       centred it cut the sign: the sign sits left of centre in the source */
+    object-position: 20% 42%;
+    border-radius: 0;
+  }
+
+  /* --- the video, square and in flow --- */
+  .oru-hero-image .oru-hero-video {
+    grid-area: video;
+    position: static;
+    top: auto; right: auto;
+    width: auto;
+    max-width: none;
+    margin: 0;
+  }
+  .oru-hero-image .oru-hero-video video {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  /* --- the band, directly under the video and no wider --- */
+  .oru-hero-image .hero-features-wrapper {
+    grid-area: banda;
+    position: static;
+    bottom: auto; right: auto;
+    width: auto;
+    /* the template pulls it up 8px to tuck under the old full-width photo;
+       here that would overlap the video it is supposed to sit against */
+    margin: 0;
+    border-radius: 0;
+    gap: 22px;
+    padding: 28px 30px;
+  }
+  /* the column is narrower than the old full-width band, so the three
+     items are given a size that still fits three across */
+  .oru-hero-image .features-item { padding-top: 18px; }
+  .oru-hero-image .features-item .title { font-size: 16px; line-height: 20px; margin-bottom: 9px; }
+  .oru-hero-image .features-item .text { font-size: 13.5px; line-height: 20px; }
+}
+
+/* Between 992 and 1199 the video column is narrow enough that three items
+   across need the padding back off them, or the text runs to one word a line. */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .oru-hero-image .hero-features-wrapper { gap: 14px; padding: 22px 20px; }
+  .oru-hero-image .features-item { padding-top: 14px; }
+  .oru-hero-image .features-item .title { font-size: 15px; line-height: 19px; margin-bottom: 7px; }
+  .oru-hero-image .features-item .text { font-size: 12.5px; line-height: 18px; }
+}

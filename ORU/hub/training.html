@@ -53,11 +53,6 @@
     </div>
     <!-- End Preloader -->
 
-    <!-- Custom Cursor Start -->
-    <div id="custom-mouse">
-      <div id="cursor-ball"></div>
-    </div>
-    <!-- Custom Cursor End -->
 
     <!-- Mobile Menu Modal -->
     <div
@@ -151,21 +146,19 @@
       <div id="smooth-content">
         <main class="mg-top-100">
           <!-- Start Page Header -->
-          <div class="bredcrumbs style2 oru-page-head">
+          <!-- Start Page Header: centred title over a slowly moving neural network.
+               Same treatment as Initiatives and Intake Requests (ORURCT1-88). -->
+          <div class="oru-neural-wrap">
             <div class="container">
-              <div class="oru-page-grid oru-page-solo">
-                <div class="breadcrumb-content oru-page-text">
-                  <span class="oru-eyebrow left has_fade_anim" data-fade-from="bottom" data-delay="0.2">Learning Together</span>
-                  <h1 class="title has_word_anim" data-delay="0.3">Training</h1>
-                  <p class="oru-page-sub has_fade_anim" data-fade-from="bottom" data-delay="0.5">
-                    Upskilling for every employee: build the skills to work with new tools, at your own pace.
-                  </p>
-                  <ul class="bredcrumb-menu style2">
-                    <li><a href="index.html">Home</a></li>
-                    <li class="active"><a href="training.html">Training</a></li>
-                  </ul>
+              <section class="oru-neural-hero" aria-labelledby="oru-neural-title">
+                <canvas id="oru-neural" aria-hidden="true"></canvas>
+                <div class="oru-neural-content">
+                  <span class="oru-eyebrow has_fade_anim" data-fade-from="bottom" data-delay="0.2">Learning Together</span>
+                  <h1 class="oru-neural-title has_word_anim" id="oru-neural-title" data-delay="0.3">Training</h1>
+                  <p class="oru-neural-sub has_fade_anim" data-fade-from="bottom" data-delay="0.5">Upskilling for every employee: build the skills to work with new tools, at your own pace.</p>
+                  <ul class="bredcrumb-menu style2 oru-neural-crumbs"><li><a href="index.html">Home</a></li> <li class="active"><a href="training.html">Training</a></li></ul>
                 </div>
-              </div>
+              </section>
             </div>
           </div>
           <!-- End Page Header -->
@@ -179,32 +172,24 @@
                 <h3>Grow your skills as the tools around you change.</h3>
                 <p>
                   New tools only help when people feel confident using them.
-                  These courses are open to every employee: start with the
-                  basics, then go deeper when you are ready to apply what
-                  you have learned in your own work.
+                  These hands-on modules and the learning library are open to
+                  every employee, so you can practise at your own pace.
                 </p>
               </div>
 
-              <div class="oru-train-grid">
-                <a href="#" class="oru-train-card wow fadeInUp" data-soon data-wow-delay=".1s">
-                  <span class="oru-train-icon"><i class="fi fi-rr-graduation-cap"></i></span>
-                  <span class="oru-train-kind">Corporate Course</span>
-                  <h3>AI for Everyone</h3>
-                  <p>A starting point for every employee: what these tools can do, and how to use them well and responsibly.</p>
-                  <span class="oru-train-go">Go to the Course <i class="fi fi-rr-arrow-small-right"></i></span>
-                </a>
-                <a href="#" class="oru-train-card wow fadeInUp" data-soon data-wow-delay=".2s">
-                  <span class="oru-train-icon"><i class="fi fi-rr-chalkboard-user"></i></span>
-                  <span class="oru-train-kind">Corporate Course</span>
-                  <h3>AI Practitioner</h3>
-                  <p>For people ready to apply these tools to their own work, step by step and with real examples.</p>
-                  <span class="oru-train-go">Go to the Course <i class="fi fi-rr-arrow-small-right"></i></span>
-                </a>
+              <div class="oru-train-grid is-three">
                 <a href="#interactive" class="oru-train-card wow fadeInUp" data-wow-delay=".25s">
                   <span class="oru-train-icon"><i class="fi fi-rr-play-alt"></i></span>
                   <span class="oru-train-kind">Interactive · 4 Minutes</span>
                   <h3>Raise a Request That Gets Answered</h3>
                   <p>Practise picking the type, the system and a clear one line summary, with real examples from the reporting desk.</p>
+                  <span class="oru-train-go">Start Now <i class="fi fi-rr-arrow-small-right"></i></span>
+                </a>
+                <a href="#interactive-report" class="oru-train-card wow fadeInUp" data-wow-delay=".27s">
+                  <span class="oru-train-icon"><i class="fi fi-rr-clipboard-list-check"></i></span>
+                  <span class="oru-train-kind">Interactive · 7 Minutes</span>
+                  <h3>Ask for a Report That’s Ready to Build</h3>
+                  <p>Practise splitting requests, writing exact selection criteria and completing the CIC request checklist before the build.</p>
                   <span class="oru-train-go">Start Now <i class="fi fi-rr-arrow-small-right"></i></span>
                 </a>
                 <a href="https://app.pluralsight.com/" target="_blank" rel="noopener" class="oru-train-card is-ps wow fadeInUp" data-wow-delay=".3s">
@@ -214,15 +199,6 @@
                   <p>Courses and hands-on labs on data and digital skills, available to O&amp;R employees.</p>
                   <span class="oru-train-go">Open Pluralsight <i class="fi fi-rr-arrow-up-right-from-square"></i></span>
                 </a>
-              </div>
-
-              <div class="oru-next wow fadeInUp">
-                <span class="oru-next-label">Coming Next</span>
-                <ul>
-                  <li><i class="fi fi-rr-play-alt"></i>Short Videos</li>
-                  <li><i class="fi fi-rr-book-open-cover"></i>Prompting Guide</li>
-                  <li><i class="fi fi-rr-interrogation"></i>Information &amp; FAQ</li>
-                </ul>
               </div>
             </div>
           </section>
@@ -247,6 +223,25 @@
             </div>
           </section>
           <!-- End Interactive Training -->
+
+          <!-- Start Interactive Training: report requests (training-report.html) -->
+          <section class="bg-color-1 z-index2 oru-train-sec oru-interactive" id="interactive-report">
+            <div class="container">
+              <div class="oru-upskill wow fadeInUp">
+                <span class="oru-eyebrow left">Interactive Training</span>
+                <h3>Ask once, get the right report.</h3>
+                <p>
+                  One report per request, criteria a programmer can code, a
+                  complete checklist and sign-off before the build. Fewer
+                  meetings, no rewrites.
+                </p>
+              </div>
+              <div class="oru-module-frame">
+                <iframe id="oruTrainingReport" src="training-report.html" title="Interactive training: ask for a report that is ready to build" scrolling="no"></iframe>
+              </div>
+            </div>
+          </section>
+          <!-- End Interactive Training: report requests -->
         </main>
 
         <!-- Start Footer Area -->
@@ -271,6 +266,9 @@
                     <li><a href="initiatives.html">Initiatives</a></li>
                     <li><a href="training.html">Training</a></li>
                     <li><a href="share.html">Share an Idea</a></li>
+<li>
+<a href="lab.html">The Lab</a>
+</li>
                   </ul>
                 </div>
 
@@ -279,6 +277,9 @@
                   <h4 class="widget-title">Support</h4>
                   <ul class="list-links">
                     <li><a href="intake.html">Intake Requests</a></li>
+<li>
+<a href="portal.html#intake">Get Help / Report an Issue</a>
+</li>
                   </ul>
                 </div>
               </div>
@@ -348,6 +349,9 @@
 
     <!-- Main JS -->
     <script src="assets/plugins/js/active.js"></script>
+
+    <!-- O&R: the shared neural banner background -->
+    <script src="assets/js/oru-neural.js"></script>
 
     <!-- O&R: in-page links through the smooth scroller, and the idea form -->
     <script>
@@ -496,8 +500,8 @@
     <!-- The interactive module reports its height, so its frame fits it at any
          width and step; the smooth scroller is told the page grew or shrank. -->
     <script>
-      (function () {
-        var frame = document.getElementById("oruTrainingRequest");
+      ["oruTrainingRequest", "oruTrainingReport"].forEach(function (id) {
+        var frame = document.getElementById(id);
         if (!frame) return;
         var timer = null;
         function fit(height) {
@@ -514,7 +518,7 @@
         function measure() { try { fit(frame.contentDocument.body.scrollHeight); } catch (err) { /* cross-origin: rely on messages */ } }
         frame.addEventListener("load", measure);
         try { if (frame.contentDocument && frame.contentDocument.readyState === "complete") measure(); } catch (err) {}
-      })();
+      });
     </script>
   </body>
 </html>

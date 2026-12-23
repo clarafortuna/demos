@@ -13,6 +13,13 @@ window.ORU_SITE = {
   name: 'O&R Innovation Hub',
   tagline: 'Where Ideas Become Impact',
 
+  /* Where the portal is published. The pop-up builds its Copy link URL from
+     this: inside Power Apps the portal runs in an iframe, so it cannot read
+     the address bar the reader would actually copy. Pasting that URL with
+     #story-<id> on the end opens straight at the initiative. Empty falls
+     back to the page the portal is served from. */
+  shareBase: 'https://apps.powerapps.com/play/e/5c344ac0-7294-e6e9-8c4e-0ad374893c12/app/0a0c6fa7-a7ff-4976-b967-dbec9ad797b2?tenantId=c99ea5cd-d25c-4d09-b7be-5ec537eedeed',
+
   copy: {
     /* Hero */
     'home.hero.eyebrow': 'Innovation at O&R',
@@ -77,11 +84,20 @@ window.ORU_SITE = {
    Intake Requests, where they raise requests and follow their own. Admins
    also see the Admin Portal: the register, the reporting desk and managing
    requests. The switch sits in the site header on every page and is kept in
-   this browser. It decides what is shown, not who may see it: real
-   permissions come with sign-in roles. Pages react to the `oru-role` event. */
+   this browser. It decides what is shown, not who may see it: the Dataverse
+   security roles decide what each person can read and change. Pages react to
+   the `oru-role` event.
+
+   Inside Power Apps the host (pa-host.js) checks the signed in person's role.
+   A requester is always shown the User view and gets no switch; the switch is
+   for the reporting team, to see the portal as a requester does. */
 (function () {
   var KEY = 'oru.role';
+  function requester() {
+    try { return sessionStorage.getItem('oru.requester') === '1'; } catch (e) { return false; }
+  }
   function get() {
+    if (requester()) return 'user';
     try { return localStorage.getItem(KEY) === 'admin' ? 'admin' : 'user'; } catch (e) { return 'user'; }
   }
   // Links into the admin side: the Admin Portal and its deep links, on the
@@ -92,6 +108,8 @@ window.ORU_SITE = {
   function apply() {
     var role = get();
     document.documentElement.setAttribute('data-oru-role', role);
+    if (requester()) document.documentElement.setAttribute('data-oru-requester', '');
+    else document.documentElement.removeAttribute('data-oru-requester');
     [].forEach.call(document.querySelectorAll(ADMIN_LINKS), function (a) {
       var item = a.closest('li') || a;
       item.style.display = role === 'admin' ? '' : 'none';
@@ -113,6 +131,7 @@ window.ORU_SITE = {
     '.oru-role button{border:0;background:transparent;color:inherit;font:inherit;font-size:13px;font-weight:600;line-height:1;' +
     'padding:8px 14px;border-radius:999px;cursor:pointer;opacity:.7}' +
     '.oru-role button[aria-pressed="true"]{background:var(--primary-color,#c24e17);color:#fff;opacity:1}' +
+    'html[data-oru-requester] .oru-role{display:none!important}' +
     '.oru-role button:focus-visible{outline:2px solid var(--primary-color,#c24e17);outline-offset:2px}' +
     '.mobile-menu-modal-main-body .oru-role,.sn-mob .oru-role{margin:18px 0 0;align-self:flex-start}' +
     // The portal's own header has no room on a phone; its menu carries the switch.

@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow"><script>(function(){var ok=false;try{var v=(localStorage.getItem("oruhub.auth")||"").split("|");ok=v[0]==="1cbc819b29097f16507337766b9d4f1495a5731901086fdf94f60da6e9b76b10"&&Date.now()-(+v[1]||0)<6048e5}catch(e){}if(!ok){document.documentElement.style.display="none";location.replace("login.html?next="+encodeURIComponent(location.pathname.split("/").pop()+location.search+location.hash)+"")}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>Ask for a Report That’s Ready to Build</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="assets/js/site-config.js"></script>
+<!--
+  Interactive training: how to ask the reporting team for a report they can
+  build straight away, based on the CIC request checklist.
+  Embedded on training.html; also works on its own.
+
+  Four exercises (split a multi-report email, make selection criteria exact,
+  check a draft against the checklist, sign off before the build) and a
+  five-question quiz, led by Rocky, the guide (same design as the other
+  training modules). Progress is kept in this browser.
+
+  When embedded, the page reports its height to the parent
+  ({type:'oru-frame-height'}) so the frame fits it without a scrollbar.
+-->
+<style>
+:root {
+  --brand: #c24e17; --brand-dark: #a3410f; --brand-tint: #fdf1ea; --brand-line: #f3cdb6;
+  --ink: #222222; --ink-2: #404249; --ink-3: #6b6f78;
+  --line: #e6dfda; --surface: #ffffff; --ground: #f6f2ef;
+  --ok: #047857; --ok-tint: #e7f6ee; --no: #b42318; --no-tint: #fdecec;
+  --radius: 16px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: transparent; color: var(--ink); font-family: Outfit, 'Segoe UI', Arial, sans-serif; }
+body { padding: 8px; }
+button { font: inherit; color: inherit; }
+button:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+
+.tm { max-width: 1040px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
+  box-shadow: 0 24px 60px -30px rgba(60, 30, 10, .35); overflow: hidden; }
+
+/* Top bar: title, step dots, progress */
+.tm-top { display: flex; align-items: center; gap: 16px; padding: 18px 26px; border-bottom: 1px solid var(--line); background: var(--ground); flex-wrap: wrap; }
+.tm-title { font-weight: 700; font-size: 16px; }
+.tm-title small { display: block; font-weight: 500; font-size: 12px; color: var(--ink-3); letter-spacing: .08em; text-transform: uppercase; }
+.tm-steps { display: flex; gap: 6px; margin-left: auto; }
+.tm-steps button { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--line); background: #fff; font-size: 12px; font-weight: 700; color: var(--ink-3); cursor: pointer; }
+.tm-steps button[aria-current="step"] { border-color: var(--brand); color: var(--brand); box-shadow: 0 0 0 3px var(--brand-tint); }
+.tm-steps button.done { background: var(--brand); border-color: var(--brand); color: #fff; }
+.tm-steps button:disabled { cursor: default; opacity: .55; }
+.tm-bar { height: 4px; background: var(--line); }
+.tm-bar i { display: block; height: 100%; width: 0; background: var(--brand); transition: width .45s cubic-bezier(.2,.8,.2,1); }
+
+/* Body: guide on the left, the exercise on the right */
+.tm-body { display: grid; grid-template-columns: 250px 1fr; min-height: 470px; }
+.tm-guide { background: linear-gradient(180deg, var(--brand-tint), #fff 70%); border-right: 1px solid var(--line); padding: 26px 22px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.rocky { width: 150px; height: 150px; }
+.rocky .blink { animation: blink 4.5s infinite; transform-origin: center; transform-box: fill-box; }
+.rocky.cheer { animation: hop .6s ease; }
+.rocky.hmm { animation: tilt .6s ease; }
+@keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+@keyframes hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-14px); } }
+@keyframes tilt { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-7deg); } 70% { transform: rotate(5deg); } }
+.bubble { position: relative; background: #fff; border: 1.5px solid var(--brand-line); border-radius: 14px; padding: 14px 16px; font-size: 15px; line-height: 1.5; color: var(--ink-2); width: 100%; }
+.bubble::before { content: ''; position: absolute; top: -9px; left: 50%; width: 16px; height: 16px; background: #fff; border-left: 1.5px solid var(--brand-line); border-top: 1.5px solid var(--brand-line); transform: translateX(-50%) rotate(45deg); }
+.bubble b { color: var(--ink); }
+.guide-name { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--brand); }
+
+.tm-main { padding: 30px 34px 26px; display: flex; flex-direction: column; }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--brand); }
+h2 { margin: 6px 0 8px; font-size: 26px; line-height: 1.2; font-weight: 700; }
+.lede { margin: 0 0 20px; font-size: 16px; line-height: 1.55; color: var(--ink-2); max-width: 60ch; }
+.scene { animation: rise .35s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Scenario card */
+.case { border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; background: var(--ground); margin-bottom: 16px; }
+.case .who { font-size: 12px; font-weight: 700; color: var(--ink-3); letter-spacing: .06em; text-transform: uppercase; }
+.case .what { margin-top: 6px; font-size: 18px; font-weight: 600; line-height: 1.4; }
+.count { font-size: 13px; color: var(--ink-3); font-weight: 600; margin-bottom: 8px; }
+
+/* Choices */
+.choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.choice { text-align: left; border: 1.5px solid var(--line); background: #fff; border-radius: 12px; padding: 12px 14px; cursor: pointer; font-size: 15px; font-weight: 600; line-height: 1.3; transition: border-color .15s, background .15s, transform .1s; }
+.choice small { display: block; margin-top: 3px; font-size: 13px; font-weight: 500; color: var(--ink-3); }
+.choice:hover:not(:disabled) { border-color: var(--brand); background: var(--brand-tint); }
+.choice:active:not(:disabled) { transform: scale(.99); }
+.choice:disabled { cursor: default; }
+.choice.right { border-color: var(--ok); background: var(--ok-tint); }
+.choice.wrong { border-color: var(--no); background: var(--no-tint); }
+.choice.dim { opacity: .5; }
+.choices.one { grid-template-columns: minmax(0, 1fr); }
+
+.feedback { margin-top: 14px; border-radius: 12px; padding: 12px 16px; font-size: 15px; line-height: 1.5; display: none; }
+.feedback.on { display: block; animation: rise .25s ease both; }
+.feedback.ok { background: var(--ok-tint); color: #064e3b; border-left: 4px solid var(--ok); }
+.feedback.no { background: var(--no-tint); color: #7a1a12; border-left: 4px solid var(--no); }
+
+/* Matching: pick a need, then its system */
+.match { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.match h4 { margin: 0 0 8px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.match .col { display: flex; flex-direction: column; gap: 8px; }
+.pill { text-align: left; border: 1.5px solid var(--line); background: #fff; border-radius: 12px; padding: 11px 14px; cursor: pointer; font-size: 15px; font-weight: 600; transition: border-color .15s, background .15s; }
+.pill small { display: block; font-weight: 500; font-size: 12.5px; color: var(--ink-3); }
+.pill:hover:not(:disabled) { border-color: var(--brand); }
+.pill.sel { border-color: var(--brand); background: var(--brand-tint); box-shadow: 0 0 0 3px var(--brand-tint); }
+.pill.paired { border-color: var(--ok); background: var(--ok-tint); cursor: default; }
+.pill.shake { animation: shake .35s; border-color: var(--no); }
+@keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.pill .tagged { display: inline-block; margin-left: 6px; font-size: 12px; color: var(--ok); }
+
+/* Timeline */
+.steps { display: grid; gap: 10px; }
+.stp { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; text-align: left; border: 1.5px solid var(--line); background: #fff; border-radius: 14px; padding: 12px 14px; cursor: pointer; }
+.stp .n { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--brand-tint); color: var(--brand); font-weight: 800; }
+.stp b { display: block; font-size: 16px; }
+.stp span { font-size: 14px; color: var(--ink-3); }
+.stp .more { display: none; margin-top: 6px; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+.stp[aria-expanded="true"] { border-color: var(--brand); }
+.stp[aria-expanded="true"] .n { background: var(--brand); color: #fff; }
+.stp[aria-expanded="true"] .more { display: block; }
+
+/* Badge */
+.finish { text-align: center; padding-top: 10px; }
+.badge { width: 150px; height: 150px; margin: 0 auto 8px; }
+.badge .ring { animation: spin 14s linear infinite; transform-origin: 75px 75px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.score { font-size: 15px; color: var(--ink-2); margin: 0 0 18px; }
+.score b { color: var(--brand); font-size: 22px; }
+.recap { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; text-align: left; margin: 0 0 20px; }
+.recap div { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 14px; line-height: 1.45; color: var(--ink-2); background: var(--ground); }
+.recap b { display: block; color: var(--ink); font-size: 14.5px; margin-bottom: 2px; }
+
+/* Footer controls */
+.tm-foot { margin-top: auto; padding-top: 22px; display: flex; gap: 10px; align-items: center; }
+.btn { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 10px; padding: 12px 20px; font-size: 15px; font-weight: 700; cursor: pointer; text-decoration: none; }
+.btn-primary { background: var(--brand); color: #fff; }
+.btn-primary:hover { background: var(--brand-dark); }
+.btn-primary:disabled { background: #e4cfc4; cursor: default; }
+.btn-ghost { background: #fff; color: var(--ink); border: 1.5px solid var(--line); }
+.btn-ghost:hover { border-color: var(--ink-3); }
+.spacer { flex: 1; }
+.hint { font-size: 13px; color: var(--ink-3); }
+
+@media (max-width: 760px) {
+  .tm-body { grid-template-columns: minmax(0, 1fr); }
+  .tm-guide { border-right: 0; border-bottom: 1px solid var(--line); flex-direction: row; align-items: center; padding: 16px; }
+  .rocky { width: 84px; height: 84px; flex: none; }
+  .bubble::before { top: 50%; left: -9px; transform: translateY(-50%) rotate(-45deg); }
+  .guide-name { display: none; }
+  .tm-main { padding: 22px 18px; }
+  .choices, .match, .recap { grid-template-columns: minmax(0, 1fr); }
+  .tm-steps { margin-left: 0; }
+  h2 { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+/* Sort: sensitive or fine */
+.sort { display: grid; gap: 10px; }
+.sort-row { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px 10px 16px; background: #fff; }
+.sort-row.ok-done { border-color: var(--ok); background: var(--ok-tint); }
+.sort-row .txt { font-size: 15px; font-weight: 600; line-height: 1.35; }
+.sort-row .txt small { display: block; font-weight: 500; font-size: 13px; color: var(--ink-2); margin-top: 3px; }
+.sort-row .btns { display: flex; gap: 6px; }
+.mini { border: 1.5px solid var(--line); background: #fff; border-radius: 9px; padding: 7px 12px; font-size: 13px; font-weight: 700; cursor: pointer; }
+.mini:hover:not(:disabled) { border-color: var(--brand); background: var(--brand-tint); }
+.mini.shake { animation: shake .35s; border-color: var(--no); }
+.mini:disabled { cursor: default; opacity: .5; }
+.tag-sens { color: var(--no); }
+.tag-ok { color: var(--ok); }
+
+/* Redact: click the sensitive parts of a prompt */
+.redact { border: 1px solid var(--line); border-radius: var(--radius); background: var(--ground); padding: 18px 20px; font-size: 17px; line-height: 2; }
+.seg { display: inline; border: 0; background: none; padding: 2px 3px; border-radius: 6px; font: inherit; cursor: pointer; }
+.seg:hover:not(:disabled) { background: var(--brand-tint); box-shadow: inset 0 -2px 0 var(--brand-line); }
+.seg.gone { background: #222; color: #fff; font: 600 13px/1 Consolas, 'Courier New', monospace; padding: 4px 7px; cursor: default; }
+.seg.fine { animation: shake .35s; background: var(--ok-tint); }
+.found { margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--ink-3); }
+</style>
+</head>
+<body>
+<div class="tm" id="tm">
+  <div class="tm-top">
+    <div class="tm-title"><small>Interactive Training · 7 minutes</small>Ask for a Report That’s Ready to Build</div>
+    <nav class="tm-steps" id="dots" aria-label="Steps"></nav>
+  </div>
+  <div class="tm-bar"><i id="bar"></i></div>
+  <div class="tm-body">
+    <aside class="tm-guide" aria-live="polite">
+      <svg class="rocky" id="rocky" viewBox="0 0 160 160" role="img" aria-label="Rocky, your guide">
+        <ellipse cx="80" cy="150" rx="42" ry="6" fill="#000" opacity=".08"/>
+        <rect x="38" y="62" width="84" height="84" rx="38" fill="#c24e17"/>
+        <rect x="52" y="104" width="56" height="30" rx="12" fill="#a3410f" opacity=".35"/>
+        <g transform="translate(66 108)" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9">
+          <path d="M28 4 H14 a10 10 0 0 0 0 20 H28"/><path d="M28 10 H15 a4 4 0 0 0 0 8 H28"/>
+        </g>
+        <circle cx="80" cy="74" r="32" fill="#f7d9c4"/>
+        <g class="blink"><circle cx="69" cy="74" r="4" fill="#222"/><circle cx="91" cy="74" r="4" fill="#222"/></g>
+        <circle cx="62" cy="83" r="4" fill="#f0a98a" opacity=".7"/><circle cx="98" cy="83" r="4" fill="#f0a98a" opacity=".7"/>
+        <path id="mouth" d="M71 87 Q80 95 89 87" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round"/>
+        <path d="M44 62 Q46 30 80 28 Q114 30 116 62 Z" fill="#f2a516"/>
+        <rect x="38" y="58" width="84" height="9" rx="4.5" fill="#e0920a"/>
+        <rect x="76" y="30" width="8" height="30" rx="4" fill="#ffc94a"/>
+      </svg>
+      <div class="guide-name">Rocky · Your Guide</div>
+      <div class="bubble" id="say"></div>
+    </aside>
+    <main class="tm-main" id="main"></main>
+  </div>
+</div>
+
+<script>
+(function () {
+  /* ---- content: report requests to the reporting team ------------------- */
+  /* One email, three reports: each ask carries the request it becomes. */
+  var SEGS = [
+    { t: 'Hi team, the rate case is coming up and I need a few things. ' },
+    { t: 'Can you send me a monthly count of new service connections by town for 2025?', r: 'Request 1 · New report' },
+    { t: ' Also, ' },
+    { t: 'a list of accounts on a payment arrangement that missed a payment last quarter', r: 'Request 2 · New report' },
+    { t: ' would really help. Oh, and ' },
+    { t: 'could the Meter Read Exceptions report show the route number too?', r: 'Request 3 · Modify a report' },
+    { t: ' Thanks so much!' }
+  ];
+  var CRIT = [
+    { label: 'Date range', problem: 'The requester wrote: “Show me <b>recent</b> payments.”',
+      opts: [
+        { k: 'a', t: 'Payments from the last few weeks or so' },
+        { k: 'b', t: 'Payments posted between a start date and an end date the user picks on the screen' },
+        { k: 'c', t: 'All payments, so nothing is missed' }
+      ], good: 'b',
+      why: '“Recent” means something different to everyone. Give the <b>exact dates</b>, or say the user picks them on the screen.' },
+    { label: 'Filters', problem: 'The requester wrote: “Only the <b>important</b> accounts.”',
+      opts: [
+        { k: 'a', t: 'Accounts the manager usually asks about' },
+        { k: 'b', t: 'Large accounts' },
+        { k: 'c', t: 'Commercial accounts with a balance over $500' }
+      ], good: 'c',
+      why: 'A programmer can only code a rule: <b>which accounts, and the cut-off</b>.' },
+    { label: 'Fields', problem: 'The requester wrote: “The <b>usual columns</b>.”',
+      opts: [
+        { k: 'a', t: 'Account number, town, rate class, balance and last payment date' },
+        { k: 'b', t: 'The same columns as the old spreadsheet' },
+        { k: 'c', t: 'Whatever fits on the page' }
+      ], good: 'a',
+      why: 'Name <b>every column</b>, in order. The programmer may never have seen the old spreadsheet.' },
+    { label: 'Sort order', problem: 'The requester wrote: “Sort it <b>sensibly</b>.”',
+      opts: [
+        { k: 'a', t: 'The same order as last time' },
+        { k: 'b', t: 'Highest balance first, then by account number' },
+        { k: 'c', t: 'Any order: the user can sort it' }
+      ], good: 'b',
+      why: 'Say the <b>first sort and the tie-breaker</b>. If users should re-sort it themselves, ask for sortable columns too.' }
+  ];
+  /* A draft request on the CIC request checklist: is each line ready? */
+  var CHECK = [
+    { f: 'User making the request', v: 'Ana Ruiz, Customer Accounting', ok: true, why: 'Named, with the team.' },
+    { f: 'New or modify report', v: 'Modify the existing Payment Arrangements report', ok: true, why: 'Clear, and names the report.' },
+    { f: 'Location of report', v: '(blank)', ok: false, why: 'Say where the report goes, for example which menu or folder users open it from.' },
+    { f: 'Report title', v: 'Payment Arrangements by Town', ok: true, why: 'A clear title users will recognise.' },
+    { f: 'Select criteria / parameters', v: 'The usual ones', ok: false, why: 'List each one: date range, filters and what the user picks on the screen.' },
+    { f: 'Output of report', v: 'Account, town, arrangement date, amount, status. Mock-up with a sample row attached.', ok: true, why: 'Columns in order, plus a sample row: the programmer can see the result.' },
+    { f: 'Ability to export', v: '(blank)', ok: false, why: 'Say whether users need to export it, and to what, for example Excel.' },
+    { f: 'Sortable columns', v: 'Yes: town and amount', ok: true, why: 'Says which columns.' },
+    { f: 'Paging', v: '(blank)', ok: false, why: 'Say how many rows per page, or that it shows all rows on one page.' },
+    { f: 'Date', v: '(blank)', ok: false, why: 'Date every version, especially when you add information, so everyone works from the latest one.' }
+  ];
+  var SIGN = [
+    { t: 'Fill in the checklist', s: 'Requester', more: 'One request per report, with every line of the checklist answered. Leave nothing as “the usual”.' },
+    { t: 'Turn it into specs', s: 'Tech writer and requester', more: 'The tech writer writes the specs and the SQL, and sends back the screen and the output mock-up. Questions are answered in writing, on the request, not only in a meeting.' },
+    { t: 'Sign off before the build', s: 'Requester and their manager', more: 'Both agree to the specs and the mock-up, and the date is recorded. Programming starts only after sign-off.' },
+    { t: 'A change after sign-off is a new request', s: 'Anyone', more: 'If someone wants a change once it is signed off, raise a new, dated request. It is not a fix, and not the programmer’s fault.' }
+  ];
+  var QUIZ = [
+    { q: 'One email asks for three different reports. What is the best way to handle it?',
+      opts: ['One request covering all three', 'Three requests, one per report', 'Build the easiest one and wait for the others'], a: 1,
+      why: 'One report per request, so each one can be specified, signed off and tracked on its own.' },
+    { q: 'Which selection criteria can a programmer code?',
+      opts: ['“Accounts with a large balance”', '“The same as last month”', '“Residential accounts with a balance over $250, for the dates the user picks”'], a: 2,
+      why: 'A rule with exact values and dates. Vague words need a phone call before anyone can code them.' },
+    { q: 'When should the requester’s manager agree to the report?',
+      opts: ['Before programming starts', 'After it is in Production', 'Only if something goes wrong'], a: 0,
+      why: 'Sign-off before the build avoids rewriting the specs later.' },
+    { q: 'The report is programmed, and the requester’s manager now wants an extra column. What is it?',
+      opts: ['A bug for the programmer to fix', 'A new, dated request', 'Something to add quietly before go-live'], a: 1,
+      why: 'A change after sign-off is a new request. The programmer built what was agreed.' },
+    { q: 'Which of these belongs on the request?',
+      opts: ['Where the report goes', 'Export, sortable columns and paging', 'Both of them'], a: 2,
+      why: 'Location, export, sorting and paging are all on the checklist. Leave one out and someone has to ask.' }
+  ];
+  var PASS = 4;
+
+  var STEPS = ['welcome', 'split', 'criteria', 'checklist', 'signoff', 'quiz', 'finish'];
+  var KEY = 'oru.training.report';
+  var fresh = function () { return { step: 0, done: {}, score: { split: 0, criteria: 0, checklist: 0 }, sorted: {}, miss: {}, gone: [], quiz: [] }; };
+  var st = fresh();
+  try { var saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved && saved.done) { st = saved; st.quiz = st.quiz || []; } } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+
+  var $ = function (id) { return document.getElementById(id); };
+  var main = $('main'), say = $('say'), rocky = $('rocky'), mouth = $('mouth');
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  var ASKS = SEGS.filter(function (g) { return g.r; }).length;
+
+  function speak(html, mood) {
+    say.innerHTML = html;
+    rocky.classList.remove('cheer', 'hmm');
+    void rocky.offsetWidth;
+    if (mood) rocky.classList.add(mood);
+    mouth.setAttribute('d', mood === 'hmm' ? 'M71 90 Q80 86 89 90' : 'M71 87 Q80 95 89 87');
+  }
+  function dots() {
+    $('dots').innerHTML = STEPS.map(function (s, i) {
+      var reach = i <= st.step || st.done[STEPS[i - 1]] || i === 0;
+      return '<button type="button" data-go="' + i + '"' + (i === st.step ? ' aria-current="step"' : '') +
+        (st.done[s] ? ' class="done"' : '') + (reach ? '' : ' disabled') +
+        ' aria-label="Step ' + (i + 1) + '">' + (st.done[s] ? '&#10003;' : i + 1) + '</button>';
+    }).join('');
+    var doneCount = STEPS.filter(function (s) { return st.done[s]; }).length;
+    $('bar').style.width = Math.round(doneCount / STEPS.length * 100) + '%';
+  }
+  function foot(nextLabel, enabled, back) {
+    return '<div class="tm-foot">' + (back !== false && st.step > 0 ? '<button class="btn btn-ghost" type="button" data-back>Back</button>' : '') +
+      '<span class="spacer"></span><span class="hint" id="hint"></span>' +
+      '<button class="btn btn-primary" type="button" data-next' + (enabled ? '' : ' disabled') + '>' + nextLabel + ' &rarr;</button></div>';
+  }
+  function enableNext() { var b = main.querySelector('[data-next]'); if (b) b.disabled = false; }
+
+  /* ---- scenes ----------------------------------------------------------- */
+  var scenes = {
+    welcome: function () {
+      speak('Hi, I’m <b>Rocky</b>. A clear report request gets built faster, with fewer meetings and no rewrites. Let’s practise.', 'cheer');
+      return '<div class="scene"><span class="eyebrow">Welcome</span><h2>Ask once, get the right report.</h2>' +
+        '<p class="lede">Most report delays start with the request: several reports in one email, criteria nobody can code, ' +
+        'or a change after the programming is done. Learn to write a request the team can build straight away.</p>' +
+        '<div class="recap">' +
+          '<div><b>1. Split it</b>One report per request.</div>' +
+          '<div><b>2. Be exact</b>Dates, filters, fields and sort order a programmer can code.</div>' +
+          '<div><b>3. Complete the checklist</b>Where it goes, the output, export, sorting and paging.</div>' +
+          '<div><b>4. Sign off first</b>Agree before the build. A later change is a new request.</div>' +
+        '</div></div>' + foot('Start', true, false);
+    },
+
+    split: function () {
+      var n = st.gone.length;
+      if (!n) speak('This email hides <b>three reports</b> in one message. <b>Click each one</b> to turn it into its own request.');
+      return '<div class="scene"><span class="eyebrow">Exercise 1 · Split It</span><h2>How many reports are in this email?</h2>' +
+        '<p class="lede">Each report needs its own request, so it can be specified, signed off and tracked on its own.</p>' +
+        '<div class="redact">' + SEGS.map(function (g, i) {
+          var gone = st.gone.indexOf(i) > -1;
+          return '<button class="seg' + (gone ? ' gone' : '') + '" type="button" data-seg="' + i + '"' + (gone ? ' disabled' : '') + '>' + esc(gone ? g.r : g.t) + '</button>';
+        }).join('') + '</div>' +
+        '<div class="found">' + n + ' of ' + ASKS + ' requests found</div>' +
+        '<div class="feedback' + (n === ASKS ? ' on ok' : '') + '" id="fb" role="status">' + (n === ASKS ? '<b>Three requests.</b> Two new reports and one change to an existing report. Each now gets its own checklist.' : '') + '</div></div>' +
+        foot('Continue', n === ASKS);
+    },
+
+    criteria: function () {
+      var i = st.critI || 0, c = CRIT[i];
+      speak(i === 0 ? 'A programmer can’t code “recent” or “important”. Pick the version they <b>can build</b>.' : 'Next: <b>' + c.label.toLowerCase() + '</b>. Which one can be coded?');
+      return '<div class="scene"><span class="eyebrow">Exercise 2 · Be Exact</span><h2>' + c.label + '</h2>' +
+        '<div class="count">' + (i + 1) + ' of ' + CRIT.length + '</div>' +
+        '<div class="case"><div class="who">The request</div><div class="what">' + c.problem + '</div></div>' +
+        '<div class="choices one" id="opts">' + c.opts.map(function (o) {
+          return '<button class="choice" type="button" data-crit="' + o.k + '">' + esc(o.t) + '</button>';
+        }).join('') + '</div><div class="feedback" id="fb" role="status"></div></div>' +
+        foot(i < CRIT.length - 1 ? 'Next' : 'Continue', false);
+    },
+
+    checklist: function () {
+      var left = CHECK.length - Object.keys(st.sorted).length;
+      if (left === CHECK.length) speak('Here is a draft on the <b>CIC request checklist</b>. Mark each line <b>Ready</b> or <b>Needs work</b>.');
+      return '<div class="scene"><span class="eyebrow">Exercise 3 · Complete the Checklist</span><h2>Is this request ready to build?</h2>' +
+        '<p class="lede">Could a programmer start from this line without asking a question?</p>' +
+        '<div class="sort">' + CHECK.map(function (it, i) {
+          var d = st.sorted[i];
+          return '<div class="sort-row' + (d ? ' ok-done' : '') + '"><div class="txt">' + esc(it.f) +
+            '<small>' + esc(it.v) + '</small>' +
+            (d ? '<small><b class="' + (it.ok ? 'tag-ok' : 'tag-sens') + '">' + (it.ok ? 'Ready.' : 'Needs work.') + '</b> ' + it.why + '</small>' : '') + '</div>' +
+            '<div class="btns">' + (d ? '' :
+              '<button class="mini" type="button" data-sort="' + i + '" data-v="1">Ready</button>' +
+              '<button class="mini" type="button" data-sort="' + i + '" data-v="0">Needs work</button>') + '</div></div>';
+        }).join('') + '</div></div>' +
+        foot('Continue', !left);
+    },
+
+    signoff: function () {
+      speak('Last step before the build: <b>everyone agrees</b>. Open each step.');
+      st.opened = st.opened || {};
+      return '<div class="scene"><span class="eyebrow">Step 4 · Sign Off First</span><h2>From request to build</h2>' +
+        '<p class="lede">Four steps, in this order. Sign-off is what stops the specs being rewritten later.</p>' +
+        '<div class="steps">' + SIGN.map(function (n, i) {
+          return '<button class="stp" type="button" data-step="' + i + '" aria-expanded="' + !!st.opened[i] + '"><span class="n">' + (i + 1) + '</span>' +
+            '<span><b>' + n.t + '</b><span>' + n.s + '</span><span class="more">' + n.more + '</span></span></button>';
+        }).join('') + '</div></div>' +
+        foot('Take the quiz', Object.keys(st.opened).length === SIGN.length);
+    },
+
+    quiz: function () {
+      var i = st.quizI || 0, c = QUIZ[i], picked = st.quiz[i];
+      var right = st.quiz.filter(function (p, n) { return p === QUIZ[n].a; }).length;
+      if (picked === undefined) speak(i === 0 ? 'Quiz time! <b>One try</b> per question. Get ' + PASS + ' of ' + QUIZ.length + ' right to earn your badge.' : 'Question ' + (i + 1) + '. You have ' + right + ' right so far.');
+      return '<div class="scene"><span class="eyebrow">Quiz</span><h2>' + c.q + '</h2>' +
+        '<div class="count">Question ' + (i + 1) + ' of ' + QUIZ.length + '</div>' +
+        '<div class="choices one" id="opts">' + c.opts.map(function (o, n) {
+          var cls = picked === undefined ? '' : n === c.a ? ' right' : n === picked ? ' wrong' : ' dim';
+          return '<button class="choice' + cls + '" type="button" data-quiz="' + n + '"' + (picked === undefined ? '' : ' disabled') + '>' + esc(o) + '</button>';
+        }).join('') + '</div>' +
+        '<div class="feedback' + (picked === undefined ? '' : ' on ' + (picked === c.a ? 'ok' : 'no')) + '" id="fb" role="status">' +
+          (picked === undefined ? '' : '<b>' + (picked === c.a ? 'Correct.' : 'Not this time.') + '</b> ' + c.why) + '</div></div>' +
+        foot(i < QUIZ.length - 1 ? 'Next question' : 'See my result', picked !== undefined);
+    },
+
+    finish: function () {
+      var total = st.score.split + st.score.criteria + st.score.checklist, max = ASKS + CRIT.length + CHECK.length;
+      var qs = st.quiz.filter(function (p, n) { return p === QUIZ[n].a; }).length;
+      if (qs < PASS) {
+        delete st.done.finish; delete st.done.quiz;
+        speak('So close! You need <b>' + PASS + ' of ' + QUIZ.length + '</b>. Review the answers and try the quiz again.', 'hmm');
+        return '<div class="scene finish"><span class="eyebrow">Quiz Result</span><h2>Almost there</h2>' +
+          '<p class="score">You got <b>' + qs + ' of ' + QUIZ.length + '</b> in the quiz. You need ' + PASS + ' to earn the badge.</p>' +
+          '<div class="recap">' + QUIZ.map(function (q, n) {
+            return '<div><b>' + (st.quiz[n] === q.a ? '&#10003; ' : '&#10007; ') + 'Question ' + (n + 1) + '</b>' + q.why + '</div>';
+          }).join('') + '</div>' +
+          '<div class="tm-foot" style="justify-content:center">' +
+            '<button class="btn btn-ghost" type="button" data-restart>Start over</button>' +
+            '<button class="btn btn-primary" type="button" data-retake>Retake the quiz &rarr;</button>' +
+          '</div></div>';
+      }
+      st.done.finish = true;
+      speak(qs === QUIZ.length ? 'A perfect quiz! You are <b>Build Ready</b>. Use the checklist on your next request.' :
+        'Well done! You are <b>Build Ready</b>. Use the checklist on your next request.', 'cheer');
+      return '<div class="scene finish">' +
+        '<svg class="badge" viewBox="0 0 150 150" aria-hidden="true">' +
+          '<g class="ring"><circle cx="75" cy="75" r="68" fill="none" stroke="#f3cdb6" stroke-width="4" stroke-dasharray="6 7"/></g>' +
+          '<circle cx="75" cy="75" r="56" fill="#c24e17"/><circle cx="75" cy="75" r="47" fill="none" stroke="#fff" stroke-width="2" opacity=".5"/>' +
+          '<rect x="51" y="44" width="48" height="62" rx="7" fill="none" stroke="#fff" stroke-width="6"/>' +
+          '<rect x="63" y="38" width="24" height="12" rx="4" fill="#fff"/>' +
+          '<path d="M62 78 l9 9 l17 -18" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '</svg>' +
+        '<span class="eyebrow">Badge Earned</span><h2>Build Ready</h2>' +
+        '<p class="score">Quiz: <b>' + qs + ' of ' + QUIZ.length + '</b> &nbsp;·&nbsp; Exercises: <b>' + total + ' of ' + max + '</b> right on the first try.</p>' +
+        '<div class="recap">' +
+          '<div><b>Your request checklist</b>Requester · new or modify · location · title · selection criteria · SQL · output · export · sortable columns · paging · who wrote it · date.</div>' +
+          '<div><b>Be exact</b>Dates, filters, fields and sort order a programmer can code, plus a mock-up with a sample row.</div>' +
+          '<div><b>Sign off first</b>Requester and manager agree before the build. A later change is a new, dated request.</div>' +
+        '</div>' +
+        '<div class="tm-foot" style="justify-content:center">' +
+          '<button class="btn btn-ghost" type="button" data-restart>Try again</button>' +
+        '</div></div>';
+    }
+  };
+
+  function render() {
+    main.innerHTML = scenes[STEPS[st.step]]();
+    dots(); save(); report();
+  }
+  function go(i) { st.step = Math.max(0, Math.min(STEPS.length - 1, i)); render(); }
+
+  /* ---- interaction ------------------------------------------------------ */
+  main.addEventListener('click', function (e) {
+    var el;
+    if ((el = e.target.closest('[data-next]'))) {
+      var s = STEPS[st.step];
+      if (s === 'criteria' && (st.critI || 0) < CRIT.length - 1) { st.critI = (st.critI || 0) + 1; return render(); }
+      if (s === 'quiz' && (st.quizI || 0) < QUIZ.length - 1) { st.quizI = (st.quizI || 0) + 1; return render(); }
+      st.done[s] = true; return go(st.step + 1);
+    }
+    if (e.target.closest('[data-back]')) return go(st.step - 1);
+    if (e.target.closest('[data-restart]')) { st = fresh(); return render(); }
+    if (e.target.closest('[data-retake]')) { st.quiz = []; st.quizI = 0; return go(STEPS.indexOf('quiz')); }
+
+    if ((el = e.target.closest('[data-seg]'))) {
+      var k = +el.getAttribute('data-seg'), g = SEGS[k];
+      if (g.r) {
+        if (st.gone.indexOf(k) < 0) { st.gone.push(k); st.score.split++; }
+        var n = st.gone.length;
+        render();
+        speak(n < ASKS ? 'That’s one. ' + (ASKS - n) + ' more to find.' : 'All three found. <b>One report, one request.</b>', n < ASKS ? null : 'cheer');
+      } else {
+        el.classList.remove('fine'); void el.offsetWidth; el.classList.add('fine');
+        speak('That part isn’t a report. Look for what she is <b>asking for</b>.', 'hmm');
+      }
+      return;
+    }
+
+    if ((el = e.target.closest('[data-crit]'))) {
+      var c = CRIT[st.critI || 0], ok = el.getAttribute('data-crit') === c.good;
+      var first = !main.querySelector('.choice.wrong');
+      if (ok && first) st.score.criteria++;
+      el.classList.add(ok ? 'right' : 'wrong');
+      var fb = $('fb'); fb.className = 'feedback on ' + (ok ? 'ok' : 'no');
+      fb.innerHTML = ok ? '<b>' + (first ? 'Exactly.' : 'There you go.') + '</b> ' + c.why : '<b>Not quite.</b> Could a programmer code that without asking a question?';
+      if (ok) {
+        [].forEach.call(main.querySelectorAll('.choice'), function (b) { b.disabled = true; if (b !== el) b.classList.add('dim'); });
+        speak(['Exact dates.', 'A rule with a cut-off.', 'Every column, by name.', 'First sort, then the tie-breaker.'][st.critI || 0], 'cheer'); enableNext();
+      } else { el.disabled = true; speak('Hmm. Someone would have to call the requester to ask what that means.', 'hmm'); }
+      save(); report(); return;
+    }
+
+    if ((el = e.target.closest('[data-sort]'))) {
+      var i = +el.getAttribute('data-sort'), it = CHECK[i], said = el.getAttribute('data-v') === '1';
+      if (said === it.ok) {
+        if (!st.miss[i]) st.score.checklist++;
+        st.sorted[i] = true;
+        var left = CHECK.length - Object.keys(st.sorted).length;
+        render();
+        speak(left ? 'Right. ' + left + ' to go.' : 'Done. Five lines to fix <b>before</b> it goes to the programmer.', left ? null : 'cheer');
+      } else {
+        st.miss[i] = true; save();
+        el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake');
+        speak(it.ok ? 'Look again: this line answers the question.' : 'Look again: would the programmer have to ask about this?', 'hmm');
+      }
+      return;
+    }
+
+    if ((el = e.target.closest('[data-quiz]'))) {
+      var qi = st.quizI || 0, qq = QUIZ[qi];
+      if (st.quiz[qi] !== undefined) return;
+      st.quiz[qi] = +el.getAttribute('data-quiz');
+      render();
+      speak(st.quiz[qi] === qq.a ? 'Correct!' : 'Not this time. The right answer is highlighted.', st.quiz[qi] === qq.a ? 'cheer' : 'hmm');
+      return;
+    }
+
+    if ((el = e.target.closest('[data-step]'))) {
+      var sk = el.getAttribute('data-step'), open = el.getAttribute('aria-expanded') === 'true';
+      el.setAttribute('aria-expanded', String(!open));
+      st.opened[sk] = true; save();
+      var seen = Object.keys(st.opened).length;
+      speak(seen < SIGN.length ? SIGN[sk].t + '. ' + (SIGN.length - seen) + ' more to open.' : 'That’s the path. Now the <b>quiz</b>.', seen === SIGN.length ? 'cheer' : null);
+      if (seen === SIGN.length) enableNext();
+      report(); return;
+    }
+  });
+  $('dots').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-go]'); if (b && !b.disabled) go(+b.getAttribute('data-go'));
+  });
+
+  /* ---- embedding: fit the frame ----------------------------------------- */
+  var embedded = window.parent !== window;
+  function report() { if (embedded) window.parent.postMessage({ type: 'oru-frame-height', height: document.body.scrollHeight }, '*'); }
+  window.addEventListener('resize', report); window.addEventListener('load', report);
+  if (embedded && window.ResizeObserver) new ResizeObserver(report).observe(document.body);
+
+  render();
+})();
+</script>
+</body>
+</html>
