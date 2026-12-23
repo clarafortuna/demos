@@ -44,15 +44,36 @@
     <style>
       .lr-app .oru-upskill { margin-bottom: 26px; }
       .lab-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-bottom: 34px; }
-      .lab-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 28px; background: #fff; border: 1px solid #e6e1dd; transition: border-color .2s, box-shadow .2s; }
-      .lab-card:hover { border-color: #c24e17; box-shadow: 0 18px 40px -26px rgba(0,0,0,.35); }
+      /* ORURCT1-84 — the Lab cards follow the same rules as the rest of the site.
+         They were the only square cards in the portal: no radius, hardcoded
+         greys, and a hover that changed the border but did not lift. They now
+         take the shared card radius, the palette variables, the 6px lift and
+         the accent bar that scales in on hover, the same as the Training and
+         Initiatives cards. */
+      .lab-card { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 28px; background: var(--white-color, #fff); border: 1px solid #e6e1dd; border-radius: var(--oru-img-radius, 16px); transition: border-color .2s, box-shadow .2s, transform .3s ease; }
+      .lab-card::before { content: ""; position: absolute; left: 0; top: 0; height: 3px; width: 100%; background: var(--primary-color, #c24e17); transform: scaleX(0); transform-origin: left; transition: transform .45s ease; }
+      .lab-card:hover { transform: translateY(-6px); border-color: rgba(194,78,23,.35); box-shadow: 0 18px 40px -26px rgba(0,0,0,.35); }
+      .lab-card:hover::before { transform: scaleX(1); }
       .lab-card h3 { margin: 0; font-size: 22px; }
       .lab-card p { margin: 0; flex: 1; font-size: 15px; line-height: 1.65; color: #6b6f78; }
-      .lab-ico { width: 52px; height: 52px; display: grid; place-items: center; background: #c24e17; color: #fff; }
-      .lab-tag { position: absolute; top: 28px; right: 28px; padding: 4px 10px; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; background: #fff4e0; color: #b45309; border: 1px solid #fde3b5; }
+      /* The icons carry no tile: the glyph itself is the mark, in the palette dark.
+         The SVGs stroke with currentColor, so colour here drives them. The 52px
+         box stays so the spacing above each title is unchanged; the radius is
+         gone because with no fill there is nothing left to round. */
+      /* No fixed box: it was 56px wide with the glyph centred inside, which left
+         a sliver of space on the left and pushed the icon out of line with the
+         title below it. The span now shrinks to the glyph and sits flush with
+         the card padding. line-height:0 stops the inline gap underneath. */
+      .lab-ico { display: block; line-height: 0; background: none; color: var(--primary-color, #c24e17); }
+      /* The SVGs carry width/height attributes of their own, so the size has to
+         be set here to win. The viewBox scales the stroke with them, so the
+         line weight stays in proportion. */
+      .lab-ico svg { width: 46px; height: 46px; }
+      .lab-tag { position: absolute; top: 28px; right: 28px; padding: 4px 10px; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; background: #fff4e0; color: #b45309; border: 1px solid #fde3b5; border-radius: 999px; }
       .lab-tag.live { background: #e7f6ef; color: #047857; border-color: #b8e7cf; }
-      .lab-card.soon .lab-ico { background: #9aa0aa; }
-      .lab-card.soon:hover { border-color: #e6e1dd; box-shadow: none; }
+      .lab-card.soon .lab-ico { color: #9aa0aa; }
+      .lab-card.soon:hover { transform: none; border-color: #e6e1dd; box-shadow: none; }
+      .lab-card.soon:hover::before { transform: scaleX(0); }
       .lab-tool[hidden] { display: none; }
       .lr-gen { display: flex; align-items: center; gap: 18px; margin-top: 22px; padding: 22px 24px; background: #14213d; color: #fff; border-left: 4px solid #f07f2d; }
       .lr-gen[hidden] { display: none; }
@@ -113,11 +134,6 @@
     </div>
     <!-- End Preloader -->
 
-    <!-- Custom Cursor Start -->
-    <div id="custom-mouse">
-      <div id="cursor-ball"></div>
-    </div>
-    <!-- Custom Cursor End -->
 
     <!-- Mobile Menu Modal -->
     <div
@@ -211,21 +227,19 @@
       <div id="smooth-content">
         <main class="mg-top-100">
           <!-- Start Page Header -->
-          <div class="bredcrumbs style2 oru-page-head">
+          <!-- Start Page Header: centred title over a slowly moving neural network.
+               Same treatment as Initiatives and Intake Requests (ORURCT1-88). -->
+          <div class="oru-neural-wrap">
             <div class="container">
-              <div class="oru-page-grid oru-page-solo">
-                <div class="breadcrumb-content oru-page-text">
-                  <span class="oru-eyebrow left has_fade_anim" data-fade-from="bottom" data-delay="0.2">Innovation Lab</span>
-                  <h1 class="title has_word_anim" data-delay="0.3">Lab</h1>
-                  <p class="oru-page-sub has_fade_anim" data-fade-from="bottom" data-delay="0.5">
-                    A space for what the team is trying next.
-                  </p>
-                  <ul class="bredcrumb-menu style2">
-                    <li><a href="index.html">Home</a></li>
-                    <li class="active"><a href="lab.html">Lab</a></li>
-                  </ul>
+              <section class="oru-neural-hero" aria-labelledby="oru-neural-title">
+                <canvas id="oru-neural" aria-hidden="true"></canvas>
+                <div class="oru-neural-content">
+                  <span class="oru-eyebrow has_fade_anim" data-fade-from="bottom" data-delay="0.2">Innovation Lab</span>
+                  <h1 class="oru-neural-title has_word_anim" id="oru-neural-title" data-delay="0.3">Lab</h1>
+                  <p class="oru-neural-sub has_fade_anim" data-fade-from="bottom" data-delay="0.5">A space for what the team is trying next.</p>
+                  <ul class="bredcrumb-menu style2 oru-neural-crumbs"><li><a href="index.html">Home</a></li> <li class="active"><a href="lab.html">Lab</a></li></ul>
                 </div>
-              </div>
+              </section>
             </div>
           </div>
           <!-- End Page Header -->
@@ -241,14 +255,14 @@
                   <span class="lab-tag live">Available</span>
                   <h3>Report Generator</h3>
                   <p>Upload an Excel workbook and get a finished report with charts: reliability against target, outage analysis, worst performing feeders, load and solar, and work orders, ready to save as PDF. The file never leaves your browser.</p>
-                  <button class="lr-btn" type="button" id="labOpenReport">Open the Generator</button>
+                  <button class="lr-btn" type="button" id="labOpenReport" aria-label="Create a report">Create</button>
                 </article>
                 <article class="lab-card wow fadeInUp" data-wow-delay=".1s">
                   <span class="lab-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4M7 12l3-3 2 2 4-4"/></svg></span>
                   <span class="lab-tag">Preview</span>
                   <h3>Slide Expert Builder</h3>
                   <p>Open the same report as an Orange &amp; Rockland deck in an editor: change the text and colours, reorder and add slides, write speaker notes, present it full screen or export it to PDF.</p>
-                  <a class="lr-btn" href="slide-builder.html" style="text-decoration:none">Open the Builder</a>
+                  <a class="lr-btn" href="slide-builder.html" style="text-decoration:none" aria-label="Create a deck">Create</a>
                 </article>
               </div>
 
@@ -335,6 +349,9 @@
                     <li><a href="initiatives.html">Initiatives</a></li>
                     <li><a href="training.html">Training</a></li>
                     <li><a href="share.html">Share an Idea</a></li>
+<li>
+<a href="lab.html">The Lab</a>
+</li>
                   </ul>
                 </div>
 
@@ -343,6 +360,9 @@
                   <h4 class="widget-title">Support</h4>
                   <ul class="list-links">
                     <li><a href="intake.html">Intake Requests</a></li>
+<li>
+<a href="portal.html#intake">Get Help / Report an Issue</a>
+</li>
                   </ul>
                 </div>
               </div>
@@ -412,6 +432,9 @@
 
     <!-- Main JS -->
     <script src="assets/plugins/js/active.js"></script>
+
+    <!-- O&R: the shared neural banner background -->
+    <script src="assets/js/oru-neural.js"></script>
 
     <!-- O&R: in-page links through the smooth scroller, and the idea form -->
     <script>
@@ -649,6 +672,7 @@
           var deck = LabReport.renderSlides(last.R, { fileName: last.name, preparedBy: $("lrBy").value.trim(), logo: logo });
           var wb64 = ""; try { wb64 = XLSX.write(last.wb, { bookType: "xlsx", type: "base64" }); } catch (e) {}
           try { sessionStorage.setItem("lab.deck", JSON.stringify({ html: deck, name: last ? last.name : "Report", wb: wb64 })); } catch (e) {}
+          try { sessionStorage.setItem("oru.here", "slide-builder.html"); } catch (e) {}
           location.href = "slide-builder.html";
         }
         /* The report as a native PowerPoint file on the O&R template. The
