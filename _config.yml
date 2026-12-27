@@ -1,0 +1,5 @@
+# Paths left out of the published website. Source files are not changed.
+exclude:
+  - Innovation/tecnica/DOC-CSR-PORTAL-v1.0.html
+  - Innovation/erd/ERD-CSR-PORTAL-v1.0.html
+  - Coned/UCP
