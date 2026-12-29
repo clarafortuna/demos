@@ -332,9 +332,14 @@ textarea.field { min-height: 84px; resize: vertical; }
 .vtabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
 /* CR-16: the Executive Landscape's two rows of choices. The band tabs sit
    under the opening figures; the card chooser sits inside the open band. */
-.rp-tabs { flex-wrap: wrap; gap: 4px; max-width: 1180px; margin: 0 auto 6px; padding: 0 clamp(16px, 4vw, 52px); border-bottom: 0; }
-.rp-tabs button { padding: 11px 16px; font-size: 14px; }
+.rp-tabs { flex-wrap: wrap; gap: 4px; max-width: 1180px; margin: 0 auto 10px; padding: 0 clamp(16px, 4vw, 52px); border-bottom: 0; }
 .rp-seg { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
+/* Both rows of choices are given room above and below their text. The two
+   class names are needed on each: the later .vtabs and .seg rules further
+   down this stylesheet match just as tightly and would otherwise win, and
+   .seg sets a fixed height that no amount of padding can grow past. */
+.vtabs.rp-tabs button { padding-top: 18px; padding-bottom: 18px; font-size: 14px; }
+.seg.rp-seg button { height: auto; padding-top: 11px; padding-bottom: 11px; font-size: 13px; }
 
 /* CR-16: in tabs the landscape has to hold to two screens, so the report's
    generous full-page spacing is tightened. Scoped to the tabbed state, so
