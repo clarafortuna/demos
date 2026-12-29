@@ -334,6 +334,10 @@ textarea.field { min-height: 84px; resize: vertical; }
    under the opening figures; the card chooser sits inside the open band. */
 .rp-tabs { flex-wrap: wrap; gap: 4px; max-width: 1180px; margin: 0 auto 10px; padding: 0 clamp(16px, 4vw, 52px); border-bottom: 0; }
 .rp-seg { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
+/* ORURCT1-96 and 97: the card that closes a request out. */
+.co-card { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 18px; background: var(--surface); }
+.co-h { font-size: 14.5px; font-weight: 700; margin-bottom: 4px; }
+.co-card textarea.field { margin-top: 10px; }
 /* Both rows of choices are given room above and below their text. The two
    class names are needed on each: the later .vtabs and .seg rules further
    down this stylesheet match just as tightly and would otherwise win, and
@@ -5008,6 +5012,116 @@ var EV_META = {
   completed: ['var(--ok)',        I.check, function(e){ return e.to ? 'Closed, recorded as ' + e.to.toLowerCase() : 'Marked complete'; }]
 };
 
+/* ===========================================================================
+   CLOSING A REQUEST OUT: ORURCT1-97, the requester confirms, and ORURCT1-96,
+   the requester rates the service. Both fall at the same point in a
+   request's life, so they are asked one after the other on one card rather
+   than in two places, and everything after the confirmation is optional.
+
+   Held on the request as t.closeout = { confirm, askedAt, from, confirmedAt,
+   note, rating, ratedAt }, written to ptrl_closeout as JSON the way
+   ptrl_reference already is. Four decisions were taken here; none is forced
+   by the code and each is cheap to change:
+
+   - The scale is three steps, the vocabulary the register already uses for
+     value and effort, and it can be skipped. A request closes rated or not.
+   - An unanswered question does not expire. The request stays in Done,
+     marked as waiting on the requester, where the analyst can see it.
+     Closing it for them after a timeout would record an agreement nobody
+     gave.
+   - Not resolved sends the request back to the column it came from, keeping
+     its analyst. The note is optional.
+   - Confirming is final. Reopening is raising a new request, so what was
+     agreed, and when, stays legible.
+   =========================================================================== */
+var RATINGS = [['poor', 'Poor'], ['fine', 'Fine'], ['good', 'Very good']];
+function ratingLabel(v){
+  var hit = RATINGS.filter(function(r){ return r[0] === v; })[0];
+  return hit ? hit[1] : '';
+}
+function askedOf(t){ return !!(t.closeout && t.closeout.confirm); }
+
+function confirmTicket(key, yes){
+  var t = TBY[key], c = t && t.closeout;
+  if (!t || !c || c.confirm !== 'pending' || t.reporter !== ME) return;
+  c.confirm = yes ? 'yes' : 'no';
+  c.confirmedAt = new Date().toISOString();
+  c.note = String((document.getElementById('coNote') || {}).value || '').slice(0, 600);
+  if (!yes){
+    t.col = COL[c.from] ? c.from : 'dev';
+    t.completedAt = null; t.resolution = null;
+    hydrate(); indexAll();
+  }
+  render(); renderDrawer();
+  var said = yes ? key + ' is confirmed resolved' : key + ' is back with ' + (pname(t.assignee) || 'the desk');
+  if (!PH){ toast(said + ', in this session only'); return; }
+  saveTicket(t).then(function(){
+      toast(said);
+      if (t.assignee) notify(t.assignee, 'confirm', t,
+        yes ? key + ' was confirmed resolved' : key + ' was not resolved and is back with you',
+        c.note || t.title);
+    },
+    function(err){ toast(key + ' could not be saved. Try again in a moment'); if (window.console) console.error(err); });
+}
+
+function rateTicket(key, v){
+  var t = TBY[key], c = t && t.closeout;
+  if (!t || !c || c.confirm !== 'yes' || c.rating || t.reporter !== ME) return;
+  c.rating = v || 'skipped';
+  c.ratedAt = new Date().toISOString();
+  render(); renderDrawer();
+  if (!PH){ toast(v ? 'Thank you, noted in this session only' : 'Closed without a rating'); return; }
+  saveTicket(t).then(function(){
+      toast(v ? 'Thank you' : 'Closed without a rating');
+      if (v && t.assignee) notify(t.assignee, 'rated', t, key + ' was rated ' + ratingLabel(v).toLowerCase(), t.title);
+    },
+    function(err){ toast('That could not be saved. Try again in a moment'); if (window.console) console.error(err); });
+}
+
+/* The card. It is the requester's to answer, so to anyone else it only
+   reports where the question stands. */
+function closeoutBlock(t){
+  var c = t.closeout;
+  if (!c) return '';
+  var mine = t.reporter === ME, who = pname(t.reporter) || 'the requester';
+  var on = c.confirmedAt ? ' on ' + fmtDate(c.confirmedAt.slice(0, 10)) : '';
+
+  if (c.confirm === 'pending'){
+    if (!mine) return '<div class="co-card"><div class="co-h">Waiting on ' + esc(who) + '</div>' +
+      '<p class="small muted">Marked finished, and not closed until ' + esc(who) + ' says it is resolved.</p></div>';
+    return '<div class="co-card"><div class="co-h">Is this resolved?</div>' +
+      '<p class="small muted">' + esc(pname(t.assignee) || 'The desk') + ' has marked this finished. ' +
+        'It closes once you say so; if it is not resolved it goes back.</p>' +
+      '<textarea class="field" id="coNote" rows="2" maxlength="600" placeholder="Anything to add (optional)"></textarea>' +
+      '<div class="row gap-8 wrap" style="margin-top:10px">' +
+        '<button class="btn btn-primary btn-sm" data-cf="' + t.key + ':yes">Yes, resolved</button>' +
+        '<button class="btn btn-ghost btn-sm" data-cf="' + t.key + ':no">Not resolved</button>' +
+      '</div></div>';
+  }
+
+  if (c.confirm === 'no') return '<div class="co-card"><div class="co-h">Sent back as not resolved</div>' +
+    '<p class="small muted">' + esc(who) + ' said this was not resolved' + on + '.</p>' +
+    (c.note ? '<div class="ftext" style="margin-top:8px">' + esc(c.note) + '</div>' : '') + '</div>';
+
+  if (!c.rating){
+    if (!mine) return '<div class="co-card"><div class="co-h">Confirmed resolved</div>' +
+      '<p class="small muted">' + esc(who) + ' confirmed this' + on + '. Not rated.</p></div>';
+    return '<div class="co-card"><div class="co-h">How was the service?</div>' +
+      '<p class="small muted">Optional, and it closes either way.</p>' +
+      '<div class="row gap-8 wrap" style="margin-top:10px">' +
+        RATINGS.map(function(r){
+          return '<button class="btn btn-ghost btn-sm" data-rate="' + t.key + ':' + r[0] + '">' + esc(r[1]) + '</button>';
+        }).join('') +
+        '<button class="btn btn-quiet btn-sm" data-rate="' + t.key + ':">Skip</button>' +
+      '</div></div>';
+  }
+
+  return '<div class="co-card"><div class="co-h">Closed</div>' +
+    '<p class="small muted">' + esc(who) + ' confirmed this' + on + '. ' +
+      (c.rating === 'skipped' ? 'No rating given.' : 'Rated ' + esc(ratingLabel(c.rating).toLowerCase()) + '.') + '</p>' +
+    (c.note ? '<div class="ftext" style="margin-top:8px">' + esc(c.note) + '</div>' : '') + '</div>';
+}
+
 function ticketDrawer(key){
   var t = TBY[key]; if (!t) return '';
   var ini = t.ini ? initiative(t.ini) : null;
@@ -5059,6 +5173,7 @@ function ticketDrawer(key){
           (!can('library.edit') ? '' : '<button class="btn btn-ghost btn-sm' + (t.ref ? ' on-lib' : '') + '" data-ref-edit="' + t.key + '">' + I.bookmark +
             (t.ref ? 'In the Reference Library' : 'Save for Reference') + '</button>') +
         '</div>' +
+        closeoutBlock(t) +
         (!can('view.library') && !can('library.edit') ? '' : refBlock(t)) +
 
         (t.contra ? '<div class="note" style="border-left-color:var(--risk);background:var(--risk-tint);margin-bottom:16px">' +
@@ -7245,6 +7360,14 @@ document.addEventListener('click', function(e){
   if ((el = e.target.closest('[data-fn]'))){
     S.view = 'portfolio'; S.pf.fn = el.getAttribute('data-fn'); S.pf.mode = 'cards'; closeDrawer(); render(); return;
   }
+  if ((el = e.target.closest('[data-cf]'))){
+    var cf = el.getAttribute('data-cf').split(':');
+    confirmTicket(cf[0], cf[1] === 'yes'); return;
+  }
+  if ((el = e.target.closest('[data-rate]'))){
+    var rt = el.getAttribute('data-rate').split(':');
+    rateTicket(rt[0], rt[1] || ''); return;
+  }
   if ((el = e.target.closest('[data-extab]'))){ S.ex.tab = el.getAttribute('data-extab'); render(); return; }
   if ((el = e.target.closest('[data-excard]'))){
     var ec = el.getAttribute('data-excard').split(':');
@@ -7424,9 +7547,25 @@ document.addEventListener('drop', function(e){
    says as much rather than implying a save. */
 function moveTicket(key, to, fromDrawer){
   var t = TBY[key]; if (!t || t.col === to) return;
+  var from = t.col;
   t.col = to;
   if (COL[to].done && !t.completedAt){ t.completedAt = new Date().toISOString().slice(0,10); t.resolution = 'Complete'; }
   if (!COL[to].done && t.resolution === 'Complete'){ t.completedAt = null; t.resolution = null; }
+  /* ORURCT1-97. Reaching the done column is the analyst saying the work is
+     finished, not the request being closed: the requester is asked first. A
+     request with nobody to ask closes as it always did.
+
+     The question is put again to a request that was sent back and has now
+     been finished a second time, because the earlier "not resolved" was
+     about work that has since been done; only a "yes" is final. It is put
+     again on the way in rather than on the way out, so that while the
+     analyst is working the card still shows what the requester said was
+     wrong. An unanswered question does get dropped on the way out, since
+     there is nothing to keep. */
+  if (COL[to].done && !COL[from].done && t.reporter && (!askedOf(t) || t.closeout.confirm === 'no')){
+    t.closeout = { confirm:'pending', askedAt:new Date().toISOString(), from:from };
+  }
+  if (!COL[to].done && t.closeout && t.closeout.confirm === 'pending') t.closeout = null;
   hydrate(); indexAll();
   render();
   if (fromDrawer) renderDrawer();
@@ -7434,6 +7573,9 @@ function moveTicket(key, to, fromDrawer){
   saveTicket(t).then(function(){
       toast(key + ' moved to ' + COL[to].label);
       tellOthers(t, 'stage', key + ' moved to ' + COL[to].label, t.title);
+      if (t.closeout && t.closeout.confirm === 'pending'){
+        notify(t.reporter, 'confirm', t, 'Is ' + key + ' resolved?', t.title);
+      }
     },
     function(err){ toast(key + ' could not be saved. Try again in a moment'); if (window.console) console.error(err); });
 }
@@ -7450,6 +7592,7 @@ function analystOptions(cur){
 }
 function assignTicket(key, who){
   var t = TBY[key]; if (!t || t.assignee === who) return;
+  var had = t.assignee;
   t.assignee = who;
   hydrate(); indexAll();
   render(); renderDrawer();
@@ -7460,6 +7603,17 @@ function assignTicket(key, who){
       if (who){
         notify(who, 'assigned', t, key + ' is assigned to you', t.title);
         if (t.reporter !== who) notify(t.reporter, 'picked', t, pname(who) + ' is working on ' + key, t.title);
+      } else {
+        /* ORURCT1-98. Being handed to someone else is an assignment, and is
+           told as one just above; only dropping to nobody is told here,
+           because that is the case where a request can sit in the queue with
+           no one aware it is nobody's. The requester hears that their request
+           lost its analyst, the intake queue hears that it needs picking up,
+           and the analyst taken off hears unless they did it themselves,
+           which notify() already takes care of. */
+        notify(t.reporter, 'dropped', t, key + ' has no analyst', t.title);
+        notify('team', 'dropped', t, key + ' is back in the queue with no analyst', t.title);
+        if (had) notify(had, 'dropped', t, 'You are no longer on ' + key, t.title);
       }
     },
     function(err){ toast(key + ' could not be saved. Try again in a moment'); if (window.console) console.error(err); });
@@ -7502,7 +7656,8 @@ var NT_TEAM_READ = 'oru.notify.teamread';
 function teamReadMap(){ try { return JSON.parse(localStorage.getItem(NT_TEAM_READ) || '{}'); } catch(err){ return {}; } }
 function ntRead(n){ return NT.read[n.ptrl_notificationid] ? true : n.ptrl_recipientid === 'team' ? !!teamReadMap()[n.ptrl_notificationid] : +n.ptrl_read === 1; }
 function ntUnread(){ return NT.rows.filter(function(n){ return !ntRead(n); }).length; }
-var NT_ICON = { request:'plus', comment:'chat', file:'doc', stage:'list', assigned:'user', picked:'user' };
+var NT_ICON = { request:'plus', comment:'chat', file:'doc', stage:'list', assigned:'user', picked:'user',
+                dropped:'user', confirm:'list', rated:'chat' };
 
 function notify(to, kind, t, title, body){
   if (!PH || !to || to === ME || !t) return;
@@ -8027,6 +8182,7 @@ function rowFromTicket(t){
     ptrl_resolution: t.resolution || '', ptrl_blocked: t.blocked || '', ptrl_initiative: t.ini || '',
     ptrl_contradiction: t.contra || '',
     ptrl_reference: t.ref ? JSON.stringify(t.ref) : '',
+    ptrl_closeout: t.closeout ? JSON.stringify(t.closeout) : '',
     ptrl_attachments: JSON.stringify(t.attachments || []),
     ptrl_notes: JSON.stringify(notesFor(t.key))
   };
@@ -8049,6 +8205,7 @@ function ticketFromRow(r){
   if (r.ptrl_requesttype) t.reqType = r.ptrl_requesttype;
   if (r.ptrl_department) t.dept = r.ptrl_department;
   if (r.ptrl_reference){ try { t.ref = JSON.parse(r.ptrl_reference); } catch(err){} }
+  if (r.ptrl_closeout){ try { t.closeout = JSON.parse(r.ptrl_closeout); } catch(err){} }
   try { t.attachments = JSON.parse(r.ptrl_attachments || '[]'); } catch(err){ t.attachments = []; }
   try { JSON.parse(r.ptrl_notes || '[]').forEach(function(c){ COMMENTS.push(c); }); } catch(err){}
   ROW_ID[t.key] = r.ptrl_requestid;
