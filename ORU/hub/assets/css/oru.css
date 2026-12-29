@@ -14,6 +14,8 @@
   /* O&R navy, the secondary colour. */
   --oru-navy: #1f3a7a;
   --oru-navy-deep: #142852;
+  /* ORURCT1-71 — one radius for every card surface (was 10, 12 and 14px). */
+  --oru-card-radius: 12px;
 }
 
 /* Hard coded template blues, re-pointed to the brand. */
@@ -84,7 +86,7 @@
 .oru-opps { list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
 .oru-opps li {
   display: flex; gap: 16px; align-items: flex-start; padding: 18px 20px;
-  background: var(--white-color); border: 1px solid var(--border-color); border-radius: 10px;
+  background: var(--white-color); border: 1px solid var(--border-color); border-radius: var(--oru-card-radius);
   transition: border-color .3s ease, transform .3s ease;
 }
 .oru-opps li:hover { border-color: var(--primary-color); transform: translateX(4px); }
@@ -184,7 +186,7 @@ html.oru-zoom-ready .oru-zoom.in img { opacity: 1; transform: scale(1.08); }
 .oru-ini-row::-webkit-scrollbar { height: 6px !important; }
 .oru-ini-card {
   scroll-snap-align: start; position: relative; display: flex; flex-direction: column; gap: 12px;
-  min-height: 330px; padding: 28px 26px 24px; border-radius: 14px;
+  min-height: 330px; padding: 28px 26px 24px; border-radius: var(--oru-card-radius);
   background: var(--white-color); border: 1px solid var(--border-color); color: var(--paragraph-color);
   transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
 }
@@ -215,7 +217,7 @@ html.oru-zoom-ready .oru-zoom.in img { opacity: 1; transform: scale(1.08); }
 .oru-story-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .oru-story-meta .oru-status { margin-top: 0; }
 .oru-story-body { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-.oru-story-block { padding: 24px 22px; background: var(--white-color); border: 1px solid var(--border-color); border-radius: 12px; }
+.oru-story-block { padding: 24px 22px; background: var(--white-color); border: 1px solid var(--border-color); border-radius: var(--oru-card-radius); }
 .oru-story-block h4 { margin: 0 0 10px; font-family: var(--font-family); font-size: 15px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: var(--primary-color); }
 .oru-story-block p { margin: 0; font-size: 16px; line-height: 26px; color: var(--paragraph-color); }
 .oru-story:target .oru-story-head h3 { color: var(--primary-color); }
@@ -422,7 +424,7 @@ html.oru-modal-open { overflow: hidden; }
 .oru-kinds-text p { font-size: 17px; line-height: 28px; color: var(--paragraph-color); margin: 0 0 18px; }
 .oru-kinds-note { border-left: 3px solid var(--primary-color); padding-left: 16px; color: var(--title-color) !important; }
 .oru-kinds-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.oru-kinds-list li { display: flex; gap: 16px; background: var(--white-color); border-radius: 14px; padding: 26px 24px; }
+.oru-kinds-list li { display: flex; gap: 16px; background: var(--white-color); border-radius: var(--oru-card-radius); border: 1px solid var(--border-color); padding: 26px 24px; }
 .oru-kinds-list i { flex: 0 0 48px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: #efeae7; color: var(--primary-color); font-size: 20px; line-height: 0; }
 .oru-kinds-list h4 { margin: 2px 0 8px; font-size: 19px; line-height: 26px; font-weight: 600; color: var(--title-color); }
 .oru-kinds-list p { margin: 0; font-size: 15px; line-height: 24px; color: var(--paragraph-color); }
@@ -557,7 +559,7 @@ html.oru-modal-open { overflow: hidden; }
 
 /* Initiative pop-up: value, effort and impacted users, as recorded in the portal. */
 .oru-story-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
-.oru-stat { display: flex; flex-direction: column; gap: 4px; padding: 18px 20px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--white-color); }
+.oru-stat { display: flex; flex-direction: column; gap: 4px; padding: 18px 20px; border: 1px solid var(--border-color); border-radius: var(--oru-card-radius); background: var(--white-color); }
 .oru-stat .k { font-size: 14px; line-height: 20px; color: var(--paragraph-color); }
 .oru-stat b { font-family: var(--font-family); font-size: 24px; line-height: 30px; font-weight: 600; color: var(--title-color); }
 .oru-stat .sub { font-size: 13px; line-height: 18px; color: var(--paragraph-color); opacity: .8; }
@@ -642,7 +644,7 @@ html.oru-modal-open { overflow: hidden; }
 .oru-media-ico { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 6px; border-radius: 50%; background: var(--primary-color); color: #fff; font-size: 20px; line-height: 0; }
 .oru-media-slot b { font-size: 16px; color: var(--title-color); }
 .oru-media-slot span:last-child { max-width: 320px; font-size: 14px; line-height: 21px; color: var(--paragraph-color); }
-.oru-contacts { padding: 20px; border: 1px solid var(--border-color); border-radius: 12px; }
+.oru-contacts { padding: 20px; border: 1px solid var(--border-color); border-radius: var(--oru-card-radius); }
 .oru-contacts h4 { margin: 0 0 14px; font-size: 16px; font-weight: 600; color: var(--primary-color); }
 .oru-contact { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--border-color); }
 .oru-contact:first-of-type { border-top: 0; padding-top: 0; }
@@ -960,3 +962,35 @@ button.oru-modal-link.ok { color: var(--primary-color); text-decoration-color: t
   .oru-hero-image .features-item .title { font-size: 15px; line-height: 19px; margin-bottom: 7px; }
   .oru-hero-image .features-item .text { font-size: 12.5px; line-height: 18px; }
 }
+
+/*============================================================================================
+  ORURCT1-71 - the primary button's hover state.
+
+  The template turns .theme-btn from orange to --secondary-color (#222) on
+  hover, so the brand colour drops out at the moment the user commits to the
+  click and the button reads as disabled. --primary-hover is the deepened
+  orange already declared at the top of this sheet for exactly this purpose;
+  white on it clears 4.5:1. It has to be overridden here because reset.css
+  loads first and the two rules have the same specificity.
+==============================================================================================*/
+.theme-btn:hover { background: var(--primary-hover); color: var(--white-color); }
+
+/*============================================================================================
+  ORURCT1-77 - the section-head diamond, lighter.
+
+  The template draws it as a 13px square of --secondary-color (#222) turned
+  135deg: a solid dark lozenge that carries more weight than the 16px label it
+  introduces. Smaller, hollow and in the identity orange, it still marks where
+  the line starts without competing with it. The rotation comes from the
+  template rule and is left alone. The .color and .white variants each set
+  their own background, so each has to be cleared on its own.
+==============================================================================================*/
+.section-head .sm-title { padding-left: 22px; }
+.section-head .sm-title::before {
+  box-sizing: border-box;
+  width: 9px; height: 9px; left: 3px; top: 5px;
+  background: transparent;
+  border: 1.5px solid var(--oru-orange);
+}
+.section-head .sm-title.color::before { background: transparent; border-color: var(--primary-color); }
+.section-head .sm-title.white::before { background: transparent; border-color: var(--white-color); }
