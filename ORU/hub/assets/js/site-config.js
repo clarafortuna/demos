@@ -38,6 +38,22 @@ window.ORU_SITE = {
     'home.band.3.title': 'Shared Ideas',
     'home.band.3.text': 'Every employee can suggest a better way to work and serve our customers.',
 
+    /* CR-16: the tile band under the hero. Six destinations, one click. */
+    'home.go.label': 'Navigation',
+    'home.go.title': 'Go straight to what you need',
+    'home.go.1.title': 'Initiatives',
+    'home.go.1.text': 'What teams have proposed, what each is worth and how many people it reaches.',
+    'home.go.2.title': 'Training',
+    'home.go.2.text': 'Courses, AI certifications and who has completed them.',
+    'home.go.3.title': 'Intake Requests',
+    'home.go.3.text': 'Raise a reporting request and follow where it stands.',
+    'home.go.4.title': 'Lab',
+    'home.go.4.text': 'Tools that take the manual work out of reports, slides and summaries.',
+    'home.go.5.title': 'Share an Idea',
+    'home.go.5.text': 'Suggest a better way to work and serve our customers.',
+    'home.go.6.title': 'Admin Portal',
+    'home.go.6.text': 'The full register, the reporting desk and every sortable list.',
+
     /* Our story */
     'home.story.label': 'Our Story',
     'home.story.title': 'How we put technology to work.',
@@ -163,4 +179,72 @@ window.ORU_SITE = {
   var mobile = document.querySelector('.mobile-menu-modal-main-body, .sn-mob');
   if (mobile) mobile.appendChild(control());
   apply();
+})();
+
+/* CR-16 (Janette Espino, 23 Dec 2026): "a visual cue when content continues
+   below". The Admin Portal's report hero already has one; the public pages had
+   none, so on a tall page the first screen looked like the whole page. This
+   adds one cue, bottom centre, on any page that actually scrolls. It fades out
+   as soon as the reader has started, and clicking it moves down one screen.
+
+   Built here, with its own CSS, for the same reason the role switch is: it is
+   a control this file creates, so nothing has to be added to six pages. It
+   sits below the tour (z-index 100000) and the back-to-top control.
+
+   Everything waits for the DOM: this script is included before the end of the
+   body on every page, so neither the page height nor the Admin Portal's rail
+   is there yet at the moment it runs. */
+(function () {
+  if (!window.matchMedia) return;
+
+  function start() {
+    /* Not in the Admin Portal: it is an application view with its own left
+       rail and its own "Scroll" cue in the report hero, so a floating pill
+       would sit on top of a table and say nothing new. */
+    if (document.getElementById('rail')) return;
+
+    var CSS = '.oru-cue{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:900;' +
+      'display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border:0;border-radius:999px;' +
+      'font:inherit;font-size:13px;font-weight:600;letter-spacing:.2px;cursor:pointer;' +
+      'color:#fff;background:rgba(26,26,26,.72);box-shadow:0 4px 14px rgba(0,0,0,.18);' +
+      'opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s ease}' +
+      '.oru-cue[data-show="1"]{opacity:1;visibility:visible}' +
+      '.oru-cue:hover{background:var(--primary-color,#c24e17)}' +
+      '.oru-cue:focus-visible{outline:2px solid #fff;outline-offset:2px}' +
+      '.oru-cue i{width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;' +
+      'transform:rotate(45deg);margin-top:-3px;animation:oruCue 1.8s ease-in-out infinite}' +
+      '@keyframes oruCue{0%,100%{transform:rotate(45deg) translate(0,0)}50%{transform:rotate(45deg) translate(2px,2px)}}' +
+      '@media print{.oru-cue{display:none}}' +
+      '@media (prefers-reduced-motion:reduce){.oru-cue{transition:none}.oru-cue i{animation:none}}';
+
+    var style = document.createElement('style');
+    style.textContent = CSS;
+    document.head.appendChild(style);
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'oru-cue';
+    btn.setAttribute('aria-label', 'Scroll down for more on this page');
+    btn.innerHTML = '<span>More below</span><i aria-hidden="true"></i>';
+    btn.addEventListener('click', function () {
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: window.scrollY + window.innerHeight * 0.85, behavior: reduce ? 'auto' : 'smooth' });
+    });
+    document.body.appendChild(btn);
+
+    /* Shown only while the reader is still at the top of a page that has a
+       meaningful amount below the fold. 1.4 screens is the threshold: less
+       than that and the cue would point at a sliver. */
+    function update() {
+      var tall = document.documentElement.scrollHeight > window.innerHeight * 1.4;
+      btn.setAttribute('data-show', tall && window.scrollY < 120 ? '1' : '0');
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    window.addEventListener('load', update);
+    update();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
 })();

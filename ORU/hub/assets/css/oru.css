@@ -931,3 +931,53 @@ button.oru-modal-link.ok { color: var(--primary-color); text-decoration-color: t
 }
 .section-head .sm-title.color::before { background: transparent; border-color: var(--primary-color); }
 .section-head .sm-title.white::before { background: transparent; border-color: var(--white-color); }
+
+/* ---- CR-16: the way in, at the top of the home page --------------------- */
+/* Janette Espino, 23 Dec 2026: larger, clearer tiles at the top, and any
+   information within about two levels. These six tiles sit directly under the
+   hero so every destination is one click from the landing screen, without
+   opening the menu. auto-fit means the grid still reads well when the Admin
+   Portal tile is hidden for non-admins and only five remain. */
+.oru-go { padding: 64px 0 8px; }
+.oru-go .section-head { margin-bottom: 28px; }
+.oru-go-grid {
+  display: grid; gap: 18px; margin: 0; padding: 0; list-style: none;
+  grid-template-columns: repeat(auto-fit, minmax(258px, 1fr));
+}
+.oru-go-tile {
+  display: flex; flex-direction: column; gap: 8px; height: 100%;
+  padding: 24px 24px 26px;
+  background: var(--white-color, #fff);
+  border: 1px solid rgba(31, 58, 122, 0.10);
+  border-radius: var(--oru-card-radius);
+  text-decoration: none;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.oru-go-name {
+  font-size: 21px; font-weight: 700; line-height: 1.25;
+  color: var(--title-color, #1a1a1a);
+}
+/* The arrow is the affordance: these are destinations, not statements. */
+.oru-go-name::after {
+  content: "\2192"; margin-left: 8px; color: var(--primary-color);
+  display: inline-block; transition: transform .18s ease;
+}
+.oru-go-text { font-size: 15px; line-height: 1.55; color: var(--text-color, #55595f); }
+.oru-go-tile:hover,
+.oru-go-tile:focus-visible {
+  transform: translateY(-3px);
+  border-color: rgba(194, 78, 23, 0.35);
+  box-shadow: 0 10px 26px rgba(31, 58, 122, 0.10);
+}
+.oru-go-tile:hover .oru-go-name::after,
+.oru-go-tile:focus-visible .oru-go-name::after { transform: translateX(4px); }
+.oru-go-tile:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .oru-go-tile, .oru-go-name::after { transition: none; }
+  .oru-go-tile:hover, .oru-go-tile:focus-visible { transform: none; }
+}
+/* Three across from tablet up: six tiles fall 3 + 3, and the five a
+   non-admin sees fall 3 + 2. auto-fit alone gave four and left the second
+   row with one or two tiles adrift. */
+@media (min-width: 992px) { .oru-go-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 575px) { .oru-go { padding-top: 44px; } .oru-go-tile { padding: 20px; } }
