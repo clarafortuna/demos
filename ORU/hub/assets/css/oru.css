@@ -154,17 +154,6 @@ html.oru-zoom-ready .oru-zoom.in img { opacity: 1; transform: scale(1.08); }
   this page tells each initiative's story.
 ==============================================================================================*/
 
-/* ---- page header: template banner on the control room photo, slow zoom ---- */
-.oru-page-head { position: relative; overflow: hidden; background: #141414; isolation: isolate; }
-.oru-page-bg {
-  position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(180deg, rgba(10,10,10,.55), rgba(10,10,10,.78)), url('../images/oru/photo-grid-display.jpg') center / cover no-repeat;
-  transform: scale(1); animation: oruSlowZoom 11s cubic-bezier(.25,.46,.45,.94) forwards;
-}
-@keyframes oruSlowZoom { to { transform: scale(1.08); } }
-.oru-page-head .title { margin-top: 10px; }
-.oru-page-sub { max-width: 640px; margin: 0 auto 26px; font-size: 18px; line-height: 29px; color: rgba(255,255,255,.82); }
-.oru-eyebrow.light { color: #f6a165; }
 .oru-eyebrow.left { text-align: left; margin-bottom: 10px; }
 
 /* ---- the row of initiative cards ------------------------------------------ */
@@ -238,7 +227,7 @@ html.oru-zoom-ready .oru-zoom.in img { opacity: 1; transform: scale(1.08); }
   .oru-story-head h3 { font-size: 32px; line-height: 38px; }
   .oru-ini-cta { padding: 32px 26px; }
 }
-@media (prefers-reduced-motion: reduce) { .oru-page-bg { animation: none; } .oru-ini-card, .oru-ini-card::before { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .oru-ini-card, .oru-ini-card::before { transition: none; } }
 .oru-ini-cta p { color: rgba(255, 255, 255, 0.74); }
 
 /* Hero photo is the building again, with the orange band over its lower
@@ -270,10 +259,6 @@ html.oru-zoom-ready .oru-zoom.in img { opacity: 1; transform: scale(1.08); }
   .contact-img { position: relative; top: auto; bottom: auto; left: auto; width: auto; height: 360px; margin: 24px 16px 0; }
 }
 
-/* AI Initiatives page header: rounded with the same margin as the homepage hero photo. */
-.oru-page-head { margin: 0 8px; border-radius: var(--oru-img-radius); }
-.oru-page-head { margin: 8px 8px 0; }
-
 
 /*============================================================================================
   Title Case instead of capitals everywhere except the hero headline.
@@ -296,26 +281,15 @@ html.oru-zoom-ready .oru-zoom.in img { opacity: 1; transform: scale(1.08); }
 
 
 /*============================================================================================
-  AI Initiatives page header: the animated "AI at work" illustration replaces
-  the photo. Light banner, dark text, illustration as a 16px rounded card.
+  The animated "AI at work" illustration, drawn as an inline SVG and shown
+  inside a rounded card. Its motion is defined further down.
 ==============================================================================================*/
-.oru-page-head { background: transparent; padding: 90px 0 70px; margin: 0; border-radius: 0; overflow: visible; isolation: auto; }
-.oru-page-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; }
-.oru-page-text { text-align: left; }
-.oru-page-head .breadcrumb-content .title { color: var(--title-color); margin: 8px 0 16px; }
-.oru-page-head .oru-page-sub { margin: 0 0 26px; color: var(--paragraph-color); max-width: 520px; }
-.oru-page-head .bredcrumb-menu.style2 li a, .oru-page-head .bredcrumb-menu.style2 li::before { color: var(--title-color); }
-.oru-page-head .bredcrumb-menu.style2 li.active a { color: var(--primary-color); }
 .oru-art {
   position: relative; overflow: hidden; isolation: isolate; aspect-ratio: 1000 / 563;
   border-radius: var(--oru-img-radius, 16px); background: #efeae7;
   box-shadow: 0 24px 50px -30px rgba(126, 101, 84, 0.45);
 }
 .oru-art svg { display: block; width: 100%; height: 100%; }
-@media (max-width: 991.98px) {
-  .oru-page-head { padding: 56px 0 40px; }
-  .oru-page-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-}
 
 /* The illustration's own motion, scoped so no template class is touched. */
 .oru-art .float-a { animation: oruFloatA 12s ease-in-out infinite; }
@@ -358,7 +332,6 @@ html.oru-zoom-ready .oru-zoom.in img { opacity: 1; transform: scale(1.08); }
 @media (max-width: 991.98px) { .oru-ini-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 575.98px) { .oru-ini-row { grid-template-columns: minmax(0, 1fr); } }
 .oru-ini-sec.section-gap { padding-top: 40px; }
-.oru-page-head .bredcrumb-menu.style2 { text-align: left; }
 
 
 /*============================================================================================
@@ -415,19 +388,7 @@ html.oru-modal-open { overflow: hidden; }
 .oru-share-photo { position: relative; overflow: hidden; aspect-ratio: 1000 / 600; border-radius: var(--oru-img-radius, 16px); box-shadow: 0 24px 50px -30px rgba(126, 101, 84, 0.45); }
 .oru-share-photo img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: var(--oru-img-radius, 16px); }
 .oru-how-sec.section-gap { padding-top: 40px; padding-bottom: 90px; }
-.oru-step { cursor: default; min-height: 260px; }
-.oru-step p a { color: var(--primary-color); font-weight: 600; }
 
-.oru-kinds-sec { padding-bottom: 110px; }
-.oru-kinds { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; }
-.oru-kinds-text h3 { margin: 10px 0 18px; font-size: 40px; line-height: 48px; font-weight: 600; color: var(--title-color); }
-.oru-kinds-text p { font-size: 17px; line-height: 28px; color: var(--paragraph-color); margin: 0 0 18px; }
-.oru-kinds-note { border-left: 3px solid var(--primary-color); padding-left: 16px; color: var(--title-color) !important; }
-.oru-kinds-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.oru-kinds-list li { display: flex; gap: 16px; background: var(--white-color); border-radius: var(--oru-card-radius); border: 1px solid var(--border-color); padding: 26px 24px; }
-.oru-kinds-list i { flex: 0 0 48px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: #efeae7; color: var(--primary-color); font-size: 20px; line-height: 0; }
-.oru-kinds-list h4 { margin: 2px 0 8px; font-size: 19px; line-height: 26px; font-weight: 600; color: var(--title-color); }
-.oru-kinds-list p { margin: 0; font-size: 15px; line-height: 24px; color: var(--paragraph-color); }
 
 .oru-routes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-bottom: 100px; }
 .oru-route { background: var(--white-color); border-radius: var(--oru-img-radius, 16px); padding: 36px 34px; border-top: 4px solid #efeae7; }
@@ -439,11 +400,8 @@ html.oru-modal-open { overflow: hidden; }
 .oru-faq .faq-accordion-item .accordion-button { text-transform: none; }
 
 @media (max-width: 991.98px) {
-  .oru-kinds { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-  .oru-kinds-text h3 { font-size: 32px; line-height: 40px; }
   .oru-routes { grid-template-columns: minmax(0, 1fr); margin-bottom: 70px; }
 }
-@media (max-width: 575.98px) { .oru-kinds-list { grid-template-columns: minmax(0, 1fr); } }
 
 
 /*============================================================================================
@@ -501,9 +459,6 @@ html.oru-modal-open { overflow: hidden; }
 .service-img.oru-art-wrap { overflow: visible; border-radius: 0; align-self: flex-end; }
 .service-img.oru-art-wrap .oru-art { width: 100%; }
 /* Share an Idea header: text only, no photo. */
-.oru-page-solo { grid-template-columns: minmax(0, 1fr); }
-.oru-page-solo .oru-page-sub { max-width: 640px; }
-.oru-page-head:has(.oru-page-solo) { padding: 80px 0 40px; }
 
 /*============================================================================================
   AI Training placeholder page.
@@ -716,28 +671,6 @@ html.oru-modal-open { overflow: hidden; }
 @media (max-width: 575px) { .oru-ik-steps { grid-template-columns: 1fr; } }
 .oru-ik-steps-sec { padding-bottom: 80px; }
 
-/*============================================================================================
-  ORURCT1-86 — one centred banner across the site.
-
-  Initiatives already centres its banner: .oru-neural-hero is a grid with
-  place-items:center. The Training and Lab banners use the template's
-  .oru-page-head, which is left aligned, so the two pages read as different
-  products. These rules bring .oru-page-head to the same centred direction.
-
-  They sit at the end of the sheet on purpose: .oru-page-head is redefined in
-  five earlier blocks, so anything written beside one of those would be
-  overridden by the next. Centring is the whole change; the type scale and
-  spacing those banners also disagree on are ORURCT1-87.
-==============================================================================================*/
-.oru-page-head .breadcrumb-content { text-align: center; }
-/* The subtitle is capped at 520px, so without auto margins it stays pinned left. */
-.oru-page-head .oru-page-sub { margin-left: auto; margin-right: auto; }
-/* The eyebrow carries a .left modifier from the template. */
-.oru-page-head .oru-eyebrow.left { text-align: center; display: block; }
-/* The crumb list. An earlier block in this sheet sets text-align:left on the
-   same selector, and the list is display:block, so justify-content alone does
-   nothing: the alignment has to be text-align, and this block comes last. */
-.oru-page-head .bredcrumb-menu.style2 { text-align: center; justify-content: center; }
 
 /*============================================================================================
   ORURCT1-70 — no single word on a heading's or paragraph's last line.
@@ -753,7 +686,7 @@ html.oru-modal-open { overflow: hidden; }
 ==============================================================================================*/
 h1, h2, h3, h4, h5,
 .title, .sm-title, .section-head .title, .oru-eyebrow { text-wrap: balance; }
-p, .text, .oru-page-sub { text-wrap: pretty; }
+p, .text { text-wrap: pretty; }
 
 /*============================================================================================
   ORURCT1-75 — the two Our Story photographs end on the same line.
@@ -974,6 +907,10 @@ button.oru-modal-link.ok { color: var(--primary-color); text-decoration-color: t
   loads first and the two rules have the same specificity.
 ==============================================================================================*/
 .theme-btn:hover { background: var(--primary-hover); color: var(--white-color); }
+
+/* The template ships 4px, which read as a different family next to 12px cards.
+   8px keeps buttons a little tighter than the cards without the hard contrast. */
+.theme-btn { border-radius: 8px; }
 
 /*============================================================================================
   ORURCT1-77 - the section-head diamond, lighter.
