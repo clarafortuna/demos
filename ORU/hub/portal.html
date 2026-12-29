@@ -330,6 +330,43 @@ textarea.field { min-height: 84px; resize: vertical; }
 /* View mode tabs, used by the portfolio. Same shape as the activity tabs in
    the detail drawer so a tab looks like a tab everywhere in the portal. */
 .vtabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+/* CR-16: the Executive Landscape's two rows of choices. The band tabs sit
+   under the opening figures; the card chooser sits inside the open band. */
+.rp-tabs { flex-wrap: wrap; gap: 4px; max-width: 1180px; margin: 0 auto 6px; padding: 0 clamp(16px, 4vw, 52px); border-bottom: 0; }
+.rp-tabs button { padding: 11px 16px; font-size: 14px; }
+.rp-seg { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
+
+/* CR-16: in tabs the landscape has to hold to two screens, so the report's
+   generous full-page spacing is tightened. Scoped to the tabbed state, so
+   taking the tabs away restores the report exactly as it was. */
+.rp-tabbed .rp-hero { min-height: 0; height: auto; max-height: none; }
+.rp-tabbed .rp-hero-in { padding: 1.5rem 3rem 1.7rem; }
+.rp-tabbed .rp-hero h1 { font-size: 1.9rem; }
+.rp-tabbed .rp-hero p { margin-bottom: 1.2rem; font-size: .92rem; line-height: 1.6; }
+.rp-tabbed .rp-scroll { display: none; }
+.rp-tabbed .rp-hstat { padding: .85rem .8rem; }
+.rp-tabbed .rp-hstat .n { font-size: 1.6rem; }
+.rp-tabbed .rp-band { padding: 1.4rem 3rem 1.8rem; gap: .9rem; }
+.rp-tabbed .rp-kpi { padding: .85rem 1rem; }
+.rp-tabbed .rp-kpi .v { font-size: 1.5rem; }
+.rp-tabbed .rp-foot { padding: .7rem 3rem; font-size: .72rem; }
+.rp-tabbed .rp-foot .r { line-height: 1.5; font-size: .7rem; max-width: 76ch; }
+.rp-tabbed .ve2-desc { font-size: .78rem; line-height: 1.45; max-width: 62ch; }
+.rp-tabbed .ve2-big { font-size: 2.6rem; }
+/* The open band's own heading and eyebrow repeat the tab that opened it, so
+   in tabs only its explanatory line is kept. */
+.rp-tabbed .rp-sec > .rp-band > .rp-up > .rp-h2,
+.rp-tabbed .rp-sec > .rp-band > .rp-up > .rp-tag { display: none; }
+/* The report reveals each band as it is scrolled to, by holding it 30px low
+   until it comes into view. In tabs there is nothing to scroll to: the card
+   has to be there the moment it is clicked, and that offset also inflated the
+   page height this pass measures, so cards were trimmed that already fitted. */
+.rp-tabbed .rp-up, .rp-tabbed .rp-stag > * { opacity: 1; transform: none; transition: none; }
+.rp-tabbed .ve2-head { margin-bottom: .4rem; }
+.rp-tabbed .ve2-grid { gap: 2px; }
+@media (max-width: 1100px){
+  .rp-tabbed .rp-hero-in, .rp-tabbed .rp-band, .rp-tabbed .rp-foot { padding-left: 1.6rem; padding-right: 1.6rem; }
+}
 .vtabs button { padding: 9px 15px; font-size: 13.5px; font-weight: 600; color: var(--ink-3);
   border-bottom: 2px solid transparent; margin-bottom: -1px; }
 .vtabs button:hover { color: var(--ink); }
@@ -489,6 +526,13 @@ textarea.field { min-height: 84px; resize: vertical; }
   background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.22); border-radius: 16px; overflow: hidden;
 }
 .rp-hstat { padding: 1.5rem 1rem; text-align: center; background: rgba(0,0,0,.34); backdrop-filter: blur(2px); }
+/* CR-16: the four figures open the list they count. They are anchors now, so
+   they are reachable by keyboard and say where they go; they must not read as
+   body links. */
+a.rp-hstat { display: block; text-decoration: none; color: inherit; transition: background .18s ease; }
+a.rp-hstat:hover, a.rp-hstat:focus-visible { background: rgba(0,0,0,.52); }
+a.rp-hstat:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+@media (prefers-reduced-motion: reduce){ a.rp-hstat { transition: none; } }
 .rp-hstat .n { font-family: var(--font-display); font-size: 2.1rem; font-weight: 800; color: #fff; letter-spacing: -1.4px; line-height: 1; }
 .rp-hstat .l { font-size: .66rem; color: rgba(255,255,255,.78); margin-top: .5rem; line-height: 1.4; font-weight: 600; }
 /* Narrow: the banner gives up its fixed height, so the stat strip wraps to
@@ -4270,10 +4314,10 @@ function viewExec(){
       '<h1>Unified Innovation<br><em class="ai-text">and Intake Portal</em></h1>' +
       '<p>The initiatives and the reporting request intake in one place, so the work being proposed can be read against the work being asked for.</p>' +
       '<div class="rp-hstats">' +
-        '<div class="rp-hstat"><div class="n" data-count="' + TICKETS.length + '">' + TICKETS.length + '</div><div class="l">Reporting Requests</div></div>' +
-        '<div class="rp-hstat"><div class="n" data-count="' + d.open + '">' + d.open + '</div><div class="l">Still Open</div></div>' +
-        '<div class="rp-hstat"><div class="n" data-count="' + d.aged + '">' + d.aged + '</div><div class="l">Open Over ' + AGED_DAYS + ' Days</div></div>' +
-        '<div class="rp-hstat"><div class="n" data-count="' + r.total + '">' + r.total + '</div><div class="l">Initiatives</div></div>' +
+        '<a class="rp-hstat" href="#queue"><div class="n" data-count="' + TICKETS.length + '">' + TICKETS.length + '</div><div class="l">Reporting Requests</div></a>' +
+        '<a class="rp-hstat" href="#queue?st=open"><div class="n" data-count="' + d.open + '">' + d.open + '</div><div class="l">Still Open</div></a>' +
+        '<a class="rp-hstat" href="#queue?st=aged"><div class="n" data-count="' + d.aged + '">' + d.aged + '</div><div class="l">Open Over ' + AGED_DAYS + ' Days</div></a>' +
+        '<a class="rp-hstat" href="#portfolio"><div class="n" data-count="' + r.total + '">' + r.total + '</div><div class="l">Initiatives</div></a>' +
       '</div>' +
     '</div>' +
     '<div class="rp-scroll">Scroll</div>' +
@@ -4536,6 +4580,9 @@ var S = {
         qf:{ mine:false, aged:false, blocked:false, unassigned:false, linked:false } },
   qv: { q:'', col:'all', st:'all', who:'all', req:'all', sys:'all', fn:'all', sort:'created', dir:-1, page:1 },
   lib: { q:'', sys:'all' }, refEdit: null,
+  /* Executive Landscape: which band is open, which card inside each band, and
+     which bands have had their table opened out in full. */
+  ex: { tab:'', card:{}, all:{} },
   open: null, openKind: null, act: 'comments'
 };
 var PAGE = 15;
@@ -6781,8 +6828,44 @@ window.addEventListener('resize', function(){ railLastTop = null; var r = docume
 
 /* Site navbar: the current view is the address (portal.html#board), the
    Portal dropdown marks it, and the mobile menu opens and closes. */
+/* CR-16 (Janette Espino, 23 Dec 2026): "direct click-through to sortable
+   lists". Every list here already filters and sorts; what was missing was a
+   way to arrive at one already filtered. The address now accepts
+   portal.html#queue?sys=CCB or #portfolio?fn=suppops&sort=value, so a figure
+   or a tile anywhere can open the list in the state the reader asked for.
+   Only keys the view already owns are read, and syncSiteNav tidies the
+   address back to #view once they are applied. */
+function parseHash(){
+  var raw = location.hash.slice(1), i = raw.indexOf('?');
+  if (i < 0) return { view: raw, params: null };
+  var p = {}, any = false;
+  raw.slice(i + 1).split('&').forEach(function(pair){
+    var eq = pair.indexOf('=');
+    if (eq < 1) return;
+    try { p[decodeURIComponent(pair.slice(0, eq))] = decodeURIComponent(pair.slice(eq + 1)); any = true; }
+    catch (err){}
+  });
+  return { view: raw.slice(0, i), params: any ? p : null };
+}
+var HASH_FILTERS = {
+  portfolio: { slice:'pf',  keys:['q','fn','value','effort','status','mode','sort'] },
+  board:     { slice:'bd',  keys:['q','sys','fn','assignee','group'] },
+  queue:     { slice:'qv',  keys:['q','col','st','who','req','sys','fn','sort'] },
+  library:   { slice:'lib', keys:['q','sys'] },
+  exec:      { slice:'ex',  keys:['tab'] }
+};
+function applyHashParams(view, params){
+  if (!params) return;
+  var spec = HASH_FILTERS[view];
+  if (!spec) return;
+  var target = S[spec.slice];
+  spec.keys.forEach(function(k){
+    if (Object.prototype.hasOwnProperty.call(params, k)) target[k] = params[k];
+  });
+  if (view === 'queue') target.page = 1;
+}
 function syncSiteNav(){
-  if (location.hash.slice(1) !== S.view){
+  if (parseHash().view !== S.view){
     try { history.replaceState(null, '', '#' + S.view); } catch(err){}
   }
   Array.prototype.forEach.call(document.querySelectorAll('#sn [data-v]'), function(el){
@@ -6794,9 +6877,10 @@ function syncSiteNav(){
   });
 }
 window.addEventListener('hashchange', function(){
-  var v = location.hash.slice(1);
+  var h = parseHash(), v = h.view;
   if (v === 'intake') S.ack = null;
-  if (VIEWS[v] && v !== S.view){ S.view = v; closeDrawer(); render(); }
+  if (VIEWS[v] && v !== S.view){ S.view = v; applyHashParams(v, h.params); closeDrawer(); render(); }
+  else if (VIEWS[v] && h.params){ applyHashParams(v, h.params); render(); }
   setMobileMenu(false);
 });
 function setMobileMenu(open){
@@ -6952,6 +7036,128 @@ function wireReveal(){
 }
 
 var pendingType = null;
+/* CR-16 follow-up (Janette Espino, 23 Dec 2026): the Executive Landscape ran
+   to roughly twenty screens. She asked for a ceiling of two, reached by
+   clicking rather than scrolling. The report now opens as the figures, a row
+   of tabs, and one band at a time; inside a band its cards are shown one at a
+   time; and a table longer than the space is trimmed to what fits, with the
+   rest one click away.
+
+   This is a pass over the rendered report, not a change to the builders, so
+   every band's markup is untouched and the report still reads straight down
+   if this is ever removed. Hidden cards keep their place in the DOM: none of
+   the chart wiring measures geometry, it only watches for intersection, so a
+   card animates in the moment it is shown. */
+function exSlug(s){ return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+
+/* The ceiling is on the page, not on the card, so that is what this measures:
+   rows come off the bottom of the card's table until the page fits two
+   screens, never below two rows, and the card says how many it is holding
+   back. Asking for all of them is a deliberate choice to go past the ceiling,
+   so from then on the card is left whole. */
+function exTrim(card, key){
+  if (!card) return;
+  var doc = document.documentElement, ceiling = window.innerHeight * 2;
+  var rows = S.ex.all[key] ? [] : $$('tbody tr', card), hidden = 0, guard = 0;
+  if (rows.length >= 3 && doc.scrollHeight > ceiling){
+    /* The button goes on the card with the first row held back, not after the
+       trimming: its own height is part of what the remaining rows measure
+       against, or the card settles just over the ceiling. */
+    var more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'btn ghost sm';
+    more.style.marginTop = '10px';
+    more.setAttribute('data-exall', key);
+    more.textContent = 'Show all ' + rows.length;
+    var shown = rows.length;
+    while (shown > 2 && doc.scrollHeight > ceiling && guard++ < 200){
+      rows[--shown].style.display = 'none';
+      if (!hidden++) card.appendChild(more);
+    }
+  }
+  /* Nothing left to hold back and still over: a chart or a matrix, with no
+     rows to take off. Scale it to fit, but never past four fifths, below
+     which its own labels stop being readable. */
+  if (hidden || S.ex.all[key]) return;
+  var over = doc.scrollHeight - ceiling;
+  if (over <= 0) return;
+  var h = card.getBoundingClientRect().height;
+  if (h <= 0) return;
+  var k = (h - over) / h;
+  if (k < 0.995) card.style.zoom = Math.max(0.75, k).toFixed(3);
+}
+
+function exCards(tab){
+  var band = tab.sec.querySelector('.rp-band') || tab.sec;
+  var head = null, cards = [];
+  $$('*', band).filter(function(el){ return el.parentNode === band; }).forEach(function(el){
+    if (!head && el.querySelector && el.querySelector('.rp-h2')){ head = el; return; }
+    if (el.classList && el.classList.contains('rp-kpis')) return;   /* the figures stay */
+    cards.push(el);
+  });
+  if (cards.length < 2){ exTrim(cards[0], tab.key); return; }
+
+  var cur = S.ex.card[tab.key];
+  if (cur == null || cur < 0 || cur >= cards.length) cur = 0;
+  S.ex.card[tab.key] = cur;
+
+  var seg = document.createElement('div');
+  seg.className = 'seg rp-seg';
+  seg.setAttribute('role', 'tablist');
+  seg.setAttribute('aria-label', tab.label);
+  seg.innerHTML = cards.map(function(el, i){
+    /* A card without its own .rp-h3 keeps its name elsewhere: the value and
+       effort matrix carries it in the first line of .ve2-head. */
+    var h = el.querySelector('.rp-h3, h3, h4, .ve2-eyebrow');
+    var label = h ? h.textContent.trim() : 'View ' + (i + 1);
+    if (label.length > 34) label = label.slice(0, 33).replace(/\s+\S*$/, '') + '\u2026';
+    return '<button type="button" role="tab" data-excard="' + tab.key + ':' + i +
+      '" aria-pressed="' + (i === cur) + '">' + esc(label) + '</button>';
+  }).join('');
+  band.insertBefore(seg, cards[0]);
+
+  cards.forEach(function(el, i){ el.style.display = i === cur ? '' : 'none'; });
+  exTrim(cards[cur], tab.key);
+}
+
+function wireLandscape(scope){
+  if (S.view !== 'exec') return;
+  var root = (scope || document).querySelector('.rp');
+  if (!root) return;
+  var secs = $$('.rp-sec', root).filter(function(el){ return el.parentNode === root; });
+  if (secs.length < 2) return;
+
+  root.classList.add('rp-tabbed');
+
+  /* The narrative paragraph between two bands belongs to neither. */
+  $$('.rp-break', root).forEach(function(el){ el.style.display = 'none'; });
+
+  var tabs = secs.map(function(sec){
+    var h = sec.querySelector('.rp-h2');
+    var label = h ? h.textContent.trim() : 'Section';
+    return { sec: sec, label: label, key: exSlug(label) };
+  });
+  if (!tabs.filter(function(x){ return x.key === S.ex.tab; })[0]) S.ex.tab = tabs[0].key;
+
+  var bar = document.createElement('div');
+  bar.className = 'vtabs rp-tabs';
+  bar.setAttribute('role', 'tablist');
+  bar.setAttribute('aria-label', 'Executive Landscape');
+  bar.innerHTML = tabs.map(function(x){
+    return '<button type="button" role="tab" data-extab="' + x.key + '" aria-pressed="' +
+      (x.key === S.ex.tab) + '">' + esc(x.label) + '</button>';
+  }).join('');
+  var hero = root.querySelector('.rp-hero');
+  if (hero) root.insertBefore(bar, hero.nextSibling); else root.insertBefore(bar, root.firstChild);
+
+  /* Two passes, not one: the cards measure the page against the two-screen
+     ceiling, so every other band has to be out of the way before the open one
+     is laid out. Done in a single pass, opening the first band measured it
+     with the other four still on the page. */
+  tabs.forEach(function(x){ x.sec.style.display = x.key === S.ex.tab ? '' : 'none'; });
+  tabs.forEach(function(x){ if (x.key === S.ex.tab) exCards(x); });
+}
+
 function render(){
   S.as = audience();
   if (!allowed(S.view)) S.view = S.as === 'user' ? 'intake' :
@@ -6972,6 +7178,7 @@ function render(){
   wireDS(main);
   markEnter(main);
   decoratePageHead(main);
+  wireLandscape(main);
   syncSiteNav();
   renderDrawer();
   /* The guide reads the form, so it is filled once the form is on the page. */
@@ -7033,6 +7240,12 @@ document.addEventListener('click', function(e){
   if ((el = e.target.closest('[data-fn]'))){
     S.view = 'portfolio'; S.pf.fn = el.getAttribute('data-fn'); S.pf.mode = 'cards'; closeDrawer(); render(); return;
   }
+  if ((el = e.target.closest('[data-extab]'))){ S.ex.tab = el.getAttribute('data-extab'); render(); return; }
+  if ((el = e.target.closest('[data-excard]'))){
+    var ec = el.getAttribute('data-excard').split(':');
+    S.ex.card[ec[0]] = +ec[1]; render(); return;
+  }
+  if ((el = e.target.closest('[data-exall]'))){ S.ex.all[el.getAttribute('data-exall')] = true; render(); return; }
   if ((el = e.target.closest('[data-mode]'))){ S.pf.mode = el.getAttribute('data-mode'); render(); return; }
   if ((el = e.target.closest('[data-qf]'))){ var q = el.getAttribute('data-qf'); S.bd.qf[q] = !S.bd.qf[q]; render(); return; }
   if ((el = e.target.closest('[data-act]'))){ S.act = el.getAttribute('data-act'); renderDrawer(); return; }
@@ -8289,8 +8502,8 @@ function signIn(user){
       if (hit) ME = hit.id;
     } catch(err){}
   }
-  var start = location.hash.slice(1);
-  if (VIEWS[start]) S.view = start;
+  var start = parseHash();
+  if (VIEWS[start.view]){ S.view = start.view; applyHashParams(start.view, start.params); }
 
   function show(){ hydrate(); indexAll(); render(); }
   if (!PH){ show(); return; }

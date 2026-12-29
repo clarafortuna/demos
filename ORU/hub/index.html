@@ -192,6 +192,48 @@
                 </h1>
               </div>
             </div>
+            <!-- CR-16 (Janette Espino, 23 Dec 2026): the way in, at the top.
+                 Every destination is one click from here, so no one has to
+                 scroll the page or open the menu to find out what exists.
+                 Each tile IS the <a>, wrapped in an <li>: site-config.js
+                 hides any link to portal.html for non-admins by hiding the
+                 closest <li>, so the Admin Portal tile follows that rule
+                 without a second mechanism. -->
+            <section class="oru-go bg-color-1 z-index2" id="go" aria-labelledby="go-title">
+              <div class="container">
+                <div class="section-head m-0">
+                  <span class="sm-title color" data-copy="home.go.label">Navigation</span>
+                  <h3 class="title" id="go-title" data-copy="home.go.title">Go straight to what you need</h3>
+                </div>
+                <ul class="oru-go-grid">
+                  <li><a class="oru-go-tile" href="initiatives.html">
+                    <span class="oru-go-name" data-copy="home.go.1.title">Initiatives</span>
+                    <span class="oru-go-text" data-copy="home.go.1.text">What teams have proposed, what each is worth and how many people it reaches.</span>
+                  </a></li>
+                  <li><a class="oru-go-tile" href="training.html">
+                    <span class="oru-go-name" data-copy="home.go.2.title">Training</span>
+                    <span class="oru-go-text" data-copy="home.go.2.text">Courses, AI certifications and who has completed them.</span>
+                  </a></li>
+                  <li><a class="oru-go-tile" href="intake.html">
+                    <span class="oru-go-name" data-copy="home.go.3.title">Intake Requests</span>
+                    <span class="oru-go-text" data-copy="home.go.3.text">Raise a reporting request and follow where it stands.</span>
+                  </a></li>
+                  <li><a class="oru-go-tile" href="lab.html">
+                    <span class="oru-go-name" data-copy="home.go.4.title">Lab</span>
+                    <span class="oru-go-text" data-copy="home.go.4.text">Tools that take the manual work out of reports, slides and summaries.</span>
+                  </a></li>
+                  <li><a class="oru-go-tile" href="share.html">
+                    <span class="oru-go-name" data-copy="home.go.5.title">Share an Idea</span>
+                    <span class="oru-go-text" data-copy="home.go.5.text">Suggest a better way to work and serve our customers.</span>
+                  </a></li>
+                  <li><a class="oru-go-tile" href="portal.html#exec">
+                    <span class="oru-go-name" data-copy="home.go.6.title">Admin Portal</span>
+                    <span class="oru-go-text" data-copy="home.go.6.text">The full register, the reporting desk and every sortable list.</span>
+                  </a></li>
+                </ul>
+              </div>
+            </section>
+
 
             <!-- Hero image: people at the centre of the work -->
             <div class="hero-image-block oru-hero-image">
